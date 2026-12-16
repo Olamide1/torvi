@@ -6,6 +6,10 @@ import { cn } from "@/lib/utils/cn";
 
 const FAQS = [
   {
+    q: "What if it does not work for me?",
+    a: "You have 7 days to ask for a full refund, no questions asked. Open the first guide, try the prompts on a real task, and decide. If you would rather try something first, the free role kit gives you a prompt pack and a tool brief template.",
+  },
+  {
     q: "What exactly happens after I pay?",
     a: "You land on a mission screen immediately. It shows your first task and a short setup checklist, and your guides are unlocked. The system tells you what to do next. There is nothing to schedule and no one to wait for.",
   },
@@ -47,11 +51,11 @@ export function FAQ() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="py-[120px] border-t border-[#E7E5E4] bg-[#FBF8F1]">
+    <section id="faq" className="py-[120px] border-t border-[#E7E5E4] bg-white">
       <div className="max-w-page mx-auto px-6 sm:px-10">
         <div className="grid lg:grid-cols-[280px_1fr] gap-16">
           <div>
-            <p className="text-[11px] font-semibold text-[#78716C] uppercase tracking-[0.1em] mb-6">FAQ</p>
+            <p className="text-[11px] font-semibold text-[#B45309] uppercase tracking-[0.1em] mb-6">FAQ</p>
             <h2 className="text-[2.25rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-[1.15] mb-4">
               Common questions
             </h2>

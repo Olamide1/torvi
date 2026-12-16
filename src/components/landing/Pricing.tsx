@@ -15,6 +15,15 @@ export function Pricing() {
           No cohort to wait for and no subscription. Pick a plan, get access straight away, and follow the guides for your role.
         </p>
 
+        <div className="flex items-start gap-3 max-w-xl mb-8 rounded-lg border border-[#E7E5E4] bg-white px-5 py-4">
+          <span className="mt-0.5 text-[#15803D]" aria-hidden="true">✓</span>
+          <p className="text-sm text-[#1C1917] leading-[1.7]">
+            <span className="font-semibold">7-day full refund, no questions asked.</span>{" "}
+            <span className="text-[#57534E]">Open the first guide, try the prompts, and if it is not for you, ask for your money back.</span>{" "}
+            <Link href="/refund" className="underline underline-offset-2 text-[#1D4ED8]">Policy</Link>
+          </p>
+        </div>
+
         <TierCheckout location="home" />
 
         <p className="text-sm text-[#57534E] mt-10">

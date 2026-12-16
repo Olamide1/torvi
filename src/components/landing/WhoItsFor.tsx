@@ -6,7 +6,7 @@ export function WhoItsFor() {
 
           {/* WHO */}
           <div>
-            <p className="text-[11px] font-semibold text-[#78716C] uppercase tracking-[0.1em] mb-8">WHO</p>
+            <p className="text-[11px] font-semibold text-[#B45309] uppercase tracking-[0.1em] mb-8">WHO</p>
             <h2 className="text-[2.25rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-[1.15] mb-8">
               Senior professionals who own outcomes
             </h2>
@@ -22,7 +22,7 @@ export function WhoItsFor() {
                 ].map((item) => (
                   <tr key={item.role} className="border-b border-[#E7E5E4]">
                     <td className="py-3.5 pr-6 font-semibold text-[#1C1917] whitespace-nowrap">
-                      <span className="text-[#1D4ED8] mr-2 text-xs">&#8594;</span>{item.role}
+                      <span className="text-[#B45309] mr-2 text-xs">&#8594;</span>{item.role}
                     </td>
                     <td className="py-3.5 text-[#78716C]">{item.note}</td>
                   </tr>
@@ -39,7 +39,7 @@ export function WhoItsFor() {
 
           {/* WHO NOT */}
           <div>
-            <p className="text-[11px] font-semibold text-[#78716C] uppercase tracking-[0.1em] mb-8">WHO NOT</p>
+            <p className="text-[11px] font-semibold text-[#B45309] uppercase tracking-[0.1em] mb-8">WHO NOT</p>
             <h2 className="text-[2.25rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-[1.15] mb-8">
               Not a general AI course
             </h2>

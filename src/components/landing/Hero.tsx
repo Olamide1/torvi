@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HomeCta } from "./HomeCta";
 
 export function Hero() {
   return (
@@ -13,40 +13,49 @@ export function Hero() {
           {/* Left */}
           <div>
             <h1
-              className="font-semibold text-[#1C1917] leading-[0.97] tracking-[-0.04em] mb-7"
-              style={{ fontSize: "clamp(3rem, 7vw, 5.5rem)" }}
+              className="font-semibold text-[#1C1917] leading-[1.02] tracking-[-0.04em] mb-6"
+              style={{ fontSize: "clamp(2.5rem, 5.6vw, 4.5rem)" }}
             >
-              Ship the tool<br />
-              you&apos;ve been<br />
-              putting off.
+              Build the internal tool you keep waiting on engineering for.
             </h1>
 
-            <p className="text-[1.0625rem] text-[#78716C] leading-[1.75] max-w-lg mb-8">
-              Step-by-step build guides for senior professionals. Buy once, start immediately, go at your own pace. An AI coach unblocks you. One shipped tool at the end.
+            <p className="text-[1.0625rem] text-[#57534E] leading-[1.75] max-w-lg mb-8">
+              Step-by-step guides for product, ops and consulting leaders. Pick the tool you need, follow the steps with Claude, and ship a working version. No coding background needed. An AI coach answers questions about your actual build.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-start gap-3 mb-10">
-              <Link
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6">
+              <HomeCta
+                href="#pricing"
+                location="hero_buy"
+                className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-7 text-[0.9375rem] font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors tracking-[-0.01em] min-h-[44px]"
+              >
+                Get the guides — €49
+              </HomeCta>
+              <HomeCta
                 href="/quiz"
-                className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors tracking-[-0.01em] min-h-[44px]"
+                location="hero_free_kit"
+                className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-6 text-[0.9375rem] font-medium rounded border border-[#1C1917]/20 text-[#1C1917] hover:bg-white transition-colors min-h-[44px]"
               >
-                Get your free role kit
-              </Link>
-              <Link
-                href="#how-it-works"
-                className="inline-flex items-center gap-1.5 h-11 px-1 text-sm font-medium text-[#78716C] hover:text-[#1C1917] transition-colors min-h-[44px]"
-              >
-                How it works
-                <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-                  <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </Link>
+                Try the free role kit first
+              </HomeCta>
             </div>
 
-            {/* Open enrolment strip */}
-            <p className="text-sm text-[#78716C]">
-              Self-paced &middot; Start immediately &middot; From &euro;49, one-time
-            </p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-[#57534E] mb-5">
+              {["One-time, no subscription", "Start immediately", "7-day full refund"].map((t) => (
+                <li key={t} className="flex items-center gap-1.5">
+                  <span className="text-[#15803D]" aria-hidden="true">✓</span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+
+            <HomeCta
+              href="/examples/project-intake"
+              location="hero_example"
+              className="text-sm font-medium text-[#1D4ED8] hover:text-[#1e40af] underline underline-offset-4"
+            >
+              See a working example tool →
+            </HomeCta>
           </div>
 
           {/* Right: SVG architecture diagram */}

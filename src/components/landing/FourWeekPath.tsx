@@ -33,7 +33,7 @@ export function FourWeekPath() {
         <div className="grid lg:grid-cols-[1fr_340px] gap-16">
           {/* Left: five steps */}
           <div>
-            <p className="text-[11px] font-semibold text-[#78716C] uppercase tracking-[0.1em] mb-10">
+            <p className="text-[11px] font-semibold text-[#B45309] uppercase tracking-[0.1em] mb-10">
               THE BUILD PATH · FIVE STEPS, AT YOUR OWN PACE
             </p>
 
@@ -42,7 +42,7 @@ export function FourWeekPath() {
                 <div key={week.n}>
                   <div className="py-8 grid sm:grid-cols-[80px_1fr] gap-4 items-start">
                     <div
-                      className="font-semibold text-[#D6D3D1] leading-none tracking-[-0.04em] select-none"
+                      className="font-semibold text-[#E2B779] leading-none tracking-[-0.04em] select-none"
                       style={{ fontSize: "clamp(2.5rem, 4vw, 3.5rem)" }}
                     >
                       {week.n}
@@ -85,7 +85,7 @@ export function FourWeekPath() {
 
               <hr className="border-[#E7E5E4] mt-2 mb-6" />
 
-              <h4 className="text-[11px] font-semibold text-[#78716C] uppercase tracking-[0.1em] mb-4">
+              <h4 className="text-[11px] font-semibold text-[#B45309] uppercase tracking-[0.1em] mb-4">
                 WHAT YOU NEED
               </h4>
               <ul className="space-y-2 text-sm text-[#78716C]">

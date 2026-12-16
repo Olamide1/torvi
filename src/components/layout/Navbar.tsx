@@ -25,18 +25,19 @@ export function Navbar({ variant = "public", learnerName }: NavbarProps) {
             <>
               <nav className="hidden md:flex items-center gap-7">
                 <Link href="#how-it-works" className="text-sm text-[#78716C] hover:text-[#1C1917] transition-colors">How it works</Link>
-                <Link href="#paths" className="text-sm text-[#78716C] hover:text-[#1C1917] transition-colors">Role paths</Link>
+                <Link href="#paths" className="text-sm text-[#78716C] hover:text-[#1C1917] transition-colors">What you build</Link>
                 <Link href="#pricing" className="text-sm text-[#78716C] hover:text-[#1C1917] transition-colors">Pricing</Link>
                 <Link href="#faq" className="text-sm text-[#78716C] hover:text-[#1C1917] transition-colors">FAQ</Link>
               </nav>
 
               <div className="hidden md:flex items-center gap-4">
                 <Link href="/hub" className="text-sm text-[#78716C] hover:text-[#1C1917] transition-colors">Sign in</Link>
+                <Link href="/quiz" className="text-sm font-medium text-[#1C1917] hover:text-[#1D4ED8] transition-colors">Free kit</Link>
                 <Link
-                  href="/quiz"
+                  href="/#pricing"
                   className="inline-flex items-center justify-center h-9 px-4 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors tracking-[-0.01em]"
                 >
-                  Get your free kit
+                  Get the guides — €49
                 </Link>
               </div>
 
@@ -70,7 +71,7 @@ export function Navbar({ variant = "public", learnerName }: NavbarProps) {
           <div className="md:hidden pb-4 border-t border-[#E7E5E4] pt-3 space-y-0.5 animate-slide-up">
             {[
               { href: "#how-it-works", label: "How it works" },
-              { href: "#paths", label: "Role paths" },
+              { href: "#paths", label: "What you build" },
               { href: "#pricing", label: "Pricing" },
               { href: "#faq", label: "FAQ" },
             ].map(({ href, label }) => (
@@ -83,12 +84,19 @@ export function Navbar({ variant = "public", learnerName }: NavbarProps) {
                 {label}
               </Link>
             ))}
-            <div className="pt-3">
+            <div className="pt-3 space-y-2">
+              <Link
+                href="/#pricing"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-center h-11 px-5 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors"
+              >
+                Get the guides — €49
+              </Link>
               <Link
                 href="/quiz"
-                className="flex items-center justify-center h-10 px-5 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors"
+                className="flex items-center justify-center h-11 px-5 text-sm font-medium rounded border border-[#E7E5E4] text-[#1C1917]"
               >
-                Get your free kit
+                Or get the free kit first
               </Link>
             </div>
           </div>

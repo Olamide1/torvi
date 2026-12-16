@@ -2,7 +2,7 @@ export function WhyTorvi() {
   return (
     <section id="how-it-works" className="py-[120px] border-t border-[#E7E5E4] bg-[#FBF8F1]">
       <div className="max-w-page mx-auto px-6 sm:px-10">
-        <p className="text-[11px] font-semibold text-[#78716C] uppercase tracking-[0.1em] mb-12">
+        <p className="text-[11px] font-semibold text-[#B45309] uppercase tracking-[0.1em] mb-12">
           THE PROBLEM
         </p>
 
@@ -29,7 +29,7 @@ export function WhyTorvi() {
               ].map((item, i, arr) => (
                 <div key={item.n}>
                   <div className="py-9">
-                    <div className="text-[clamp(2.5rem,5vw,4rem)] font-semibold text-[#D6D3D1] leading-none tracking-[-0.04em] mb-3">{item.n}</div>
+                    <div className="text-[clamp(2.5rem,5vw,4rem)] font-semibold text-[#E2B779] leading-none tracking-[-0.04em] mb-3">{item.n}</div>
                     <h3 className="text-[1.25rem] font-semibold text-[#1C1917] tracking-[-0.02em] leading-snug mb-2">{item.title}</h3>
                     <p className="text-[#78716C] leading-[1.75] max-w-sm">{item.body}</p>
                   </div>
@@ -66,7 +66,7 @@ export function WhyTorvi() {
               ].map((item, i, arr) => (
                 <div key={item.title}>
                   <div className="py-6">
-                    <p className="font-semibold text-[#1C1917] mb-1">{item.title}</p>
+                    <p className="font-semibold text-[#1C1917] mb-1 pl-3 border-l-2 border-[#B45309]">{item.title}</p>
                     <p className="text-[#78716C] text-sm leading-[1.75]">{item.body}</p>
                   </div>
                   {i < arr.length - 1 && <hr className="border-[#E7E5E4]" />}
