@@ -30,7 +30,7 @@ const ROLES = [
 
 export function RolePaths() {
   return (
-    <section id="paths" className="py-[120px] border-t border-[#E7E5E4] bg-[#F7F6F3]">
+    <section id="paths" className="py-[120px] border-t border-[#E7E5E4] bg-[#FBF8F1]">
       <div className="max-w-page mx-auto px-6 sm:px-10">
         <div className="grid lg:grid-cols-[280px_1fr] gap-16">
           <div>

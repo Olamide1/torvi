@@ -1,27 +1,27 @@
 export function FourWeekPath() {
   const weeks = [
     {
-      n: "0",
+      n: "1",
       theme: "Define your problem and path",
       deliverable: "One-page tool brief — problem, scope, success criteria, first build step",
     },
     {
-      n: "1",
+      n: "2",
       theme: "Build the first version",
       deliverable: "Working prototype — something you can click through",
     },
     {
-      n: "2",
+      n: "3",
       theme: "Make it usable",
       deliverable: "Usable tool — a colleague could use it without your help",
     },
     {
-      n: "3",
+      n: "4",
       theme: "Review and polish",
       deliverable: "Reviewed version — documented improvements, ready to share",
     },
     {
-      n: "4",
+      n: "5",
       theme: "Ship it",
       deliverable: "Shipped tool — live link, real user, recorded demo",
     },
@@ -31,10 +31,10 @@ export function FourWeekPath() {
     <section id="curriculum" className="py-[120px] border-t border-[#E7E5E4] bg-white">
       <div className="max-w-page mx-auto px-6 sm:px-10">
         <div className="grid lg:grid-cols-[1fr_340px] gap-16">
-          {/* Left: 4 weeks */}
+          {/* Left: five steps */}
           <div>
             <p className="text-[11px] font-semibold text-[#78716C] uppercase tracking-[0.1em] mb-10">
-              THE BUILD PATH · WEEK 0 TO WEEK 4
+              THE BUILD PATH · FIVE STEPS, AT YOUR OWN PACE
             </p>
 
             <div className="space-y-0">
@@ -90,8 +90,9 @@ export function FourWeekPath() {
               </h4>
               <ul className="space-y-2 text-sm text-[#78716C]">
                 <li>Claude account (free or Pro)</li>
-                <li>Cursor (free tier works)</li>
-                <li>4 to 6 hours per week</li>
+                <li>Cursor (a free plan to start, limited usage)</li>
+                <li>A Claude API key, billed by Anthropic by usage</li>
+                <li>About 4 to 6 hours a week, or go faster or slower</li>
                 <li>One work problem worth solving</li>
               </ul>
             </div>

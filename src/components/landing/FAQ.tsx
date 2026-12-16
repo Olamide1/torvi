@@ -19,11 +19,15 @@ const FAQS = [
   },
   {
     q: "What if I fall behind?",
-    a: "Torvi watches for it. If you go seven days without progress, the system sends you a check-in. You can ask the AI coach for help at any time. Nobody drops off silently.",
+    a: "It happens, and the path is built for it. You only ever have one task in front of you, and the AI coach can answer questions about your actual build at any time. If you want a person to ask, the support plan adds email help.",
   },
   {
     q: "Do I need to know how to code?",
     a: "No. You build with Claude and Cursor using prompts. You will need to be comfortable learning by doing, but no prior technical experience is required.",
+  },
+  {
+    q: "What else do I need to pay for?",
+    a: "The guides cover everything except the tools you build with. Claude and Cursor both have free plans to start, but Cursor's free plan has limited usage, so a longer build may need a paid Cursor plan. The setup step also asks you to create a Claude API key, which Anthropic bills by usage. Check each tool's current pricing before you start.",
   },
   {
     q: "Can I get a VAT invoice?",
@@ -43,7 +47,7 @@ export function FAQ() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="py-[120px] border-t border-[#E7E5E4] bg-[#F7F6F3]">
+    <section id="faq" className="py-[120px] border-t border-[#E7E5E4] bg-[#FBF8F1]">
       <div className="max-w-page mx-auto px-6 sm:px-10">
         <div className="grid lg:grid-cols-[280px_1fr] gap-16">
           <div>

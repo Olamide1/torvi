@@ -1,6 +1,6 @@
 export function WhyTorvi() {
   return (
-    <section id="how-it-works" className="py-[120px] border-t border-[#E7E5E4] bg-[#F7F6F3]">
+    <section id="how-it-works" className="py-[120px] border-t border-[#E7E5E4] bg-[#FBF8F1]">
       <div className="max-w-page mx-auto px-6 sm:px-10">
         <p className="text-[11px] font-semibold text-[#78716C] uppercase tracking-[0.1em] mb-12">
           THE PROBLEM
@@ -14,7 +14,7 @@ export function WhyTorvi() {
                 {
                   n: "01",
                   title: "You do not have time to piece it together.",
-                  body: "Scattered tools, no path, no clear next step. You spend the first two weeks setting up. Then you stall.",
+                  body: "Scattered tools, no path, no clear next step. You lose the first few evenings just setting up. Then you stall.",
                 },
                 {
                   n: "02",
@@ -23,8 +23,8 @@ export function WhyTorvi() {
                 },
                 {
                   n: "03",
-                  title: "When you stall, nothing catches you.",
-                  body: "Drift is the silent killer. No one notices. No one intervenes. You just quietly go cold.",
+                  title: "When you stall, it is easy to go quiet.",
+                  body: "Drift is the silent killer. Without a clear next step you slowly stop. The path and the AI coach are there so you always know what to do next.",
                 },
               ].map((item, i, arr) => (
                 <div key={item.n}>
@@ -48,7 +48,7 @@ export function WhyTorvi() {
             <div className="space-y-0">
               {[
                 {
-                  title: "The app gives you one build task per week.",
+                  title: "The guides give you one build task at a time.",
                   body: "Not a list of resources. A single, specific thing to do. Based on your role and where you are.",
                 },
                 {
@@ -60,8 +60,8 @@ export function WhyTorvi() {
                   body: "Ask about your actual build and get a specific answer, any time. Not a lecture.",
                 },
                 {
-                  title: "You submit a deliverable each week.",
-                  body: "Every week ends with something real. Week 4 ends with a shipped tool and a certificate.",
+                  title: "You finish each step with a deliverable.",
+                  body: "Every step ends with something real. The last one ends with a shipped tool and a certificate.",
                 },
               ].map((item, i, arr) => (
                 <div key={item.title}>

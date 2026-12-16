@@ -2,11 +2,11 @@ import Link from "next/link";
 
 export function Hero() {
   return (
-    <section className="bg-[#F7F6F3] pt-20 pb-24">
+    <section className="bg-[#FBF8F1] pt-20 pb-24">
       <div className="max-w-page mx-auto px-6 sm:px-10">
         {/* Top label */}
-        <p className="text-[11px] font-semibold text-[#78716C] uppercase tracking-[0.1em] mb-8">
-          TORVI · GUIDED BUILD SYSTEM
+        <p className="text-[11px] font-semibold text-[#B45309] uppercase tracking-[0.1em] mb-8">
+          TORVI · SELF-PACED BUILD GUIDES
         </p>
 
         <div className="grid lg:grid-cols-[1fr_480px] gap-16 items-start">
@@ -68,11 +68,11 @@ function BuildDiagram() {
   const rowH = boxH + gapY;
 
   const y0 = 20;  // Your problem
-  const y1 = y0 + rowH; // Week 0
-  const y2 = y1 + rowH; // Week 1
-  const y3 = y2 + rowH; // Week 2
-  const y4 = y3 + rowH; // Week 3
-  const y5 = y4 + rowH; // Week 4
+  const y1 = y0 + rowH; // Step 1
+  const y2 = y1 + rowH; // Step 2
+  const y3 = y2 + rowH; // Step 3
+  const y4 = y3 + rowH; // Step 4
+  const y5 = y4 + rowH; // Step 5
   const y6 = y5 + rowH; // Output
 
   const totalH = y6 + boxH + 20;
@@ -82,7 +82,7 @@ function BuildDiagram() {
       viewBox={`0 0 ${startX * 2 + boxW} ${totalH}`}
       width={startX * 2 + boxW}
       height={totalH}
-      aria-label="5-week build path diagram"
+      aria-label="Five-step build path diagram"
     >
       {/* Connecting lines */}
       <line x1={centerX} y1={y0 + boxH} x2={centerX} y2={y1} stroke="#D6D3D1" strokeWidth="1.5" strokeDasharray="4 3" />
@@ -102,30 +102,30 @@ function BuildDiagram() {
       <text x={startX + 12} y={y0 + 16} fontSize="9.5" fontWeight="600" fill="#78716C" fontFamily="system-ui" letterSpacing="0.08em">YOUR PROBLEM</text>
       <text x={startX + 12} y={y0 + 31} fontSize="11" fill="#78716C" fontFamily="system-ui">One work problem worth solving</text>
 
-      {/* Week 0 */}
+      {/* Step 1 */}
       <rect x={startX} y={y1} width={boxW} height={boxH} rx="3" fill="white" stroke="#E7E5E4" strokeWidth="1" />
-      <text x={startX + 12} y={y1 + 15} fontSize="9" fontWeight="600" fill="#78716C" fontFamily="system-ui" letterSpacing="0.06em">WEEK 0</text>
+      <text x={startX + 12} y={y1 + 15} fontSize="9" fontWeight="600" fill="#78716C" fontFamily="system-ui" letterSpacing="0.06em">STEP 1</text>
       <text x={startX + 12} y={y1 + 30} fontSize="11.5" fill="#1C1917" fontFamily="system-ui">Write your tool brief</text>
 
-      {/* Week 1 — active (accent) */}
+      {/* Step 2 — active (accent) */}
       <rect x={startX} y={y2} width={boxW} height={boxH} rx="3" fill="#EFF6FF" stroke="#1D4ED8" strokeWidth="1.5" />
       <rect x={startX} y={y2} width="3" height={boxH} rx="1.5" fill="#1D4ED8" />
-      <text x={startX + 14} y={y2 + 15} fontSize="9" fontWeight="600" fill="#1D4ED8" fontFamily="system-ui" letterSpacing="0.06em">WEEK 1</text>
+      <text x={startX + 14} y={y2 + 15} fontSize="9" fontWeight="600" fill="#1D4ED8" fontFamily="system-ui" letterSpacing="0.06em">STEP 2</text>
       <text x={startX + 14} y={y2 + 30} fontSize="11.5" fontWeight="600" fill="#1C1917" fontFamily="system-ui">Draft: working prototype</text>
 
-      {/* Week 2 */}
+      {/* Step 3 */}
       <rect x={startX} y={y3} width={boxW} height={boxH} rx="3" fill="white" stroke="#E7E5E4" strokeWidth="1" />
-      <text x={startX + 12} y={y3 + 15} fontSize="9" fontWeight="600" fill="#78716C" fontFamily="system-ui" letterSpacing="0.06em">WEEK 2</text>
+      <text x={startX + 12} y={y3 + 15} fontSize="9" fontWeight="600" fill="#78716C" fontFamily="system-ui" letterSpacing="0.06em">STEP 3</text>
       <text x={startX + 12} y={y3 + 30} fontSize="11.5" fill="#1C1917" fontFamily="system-ui">Make it usable</text>
 
-      {/* Week 3 */}
+      {/* Step 4 */}
       <rect x={startX} y={y4} width={boxW} height={boxH} rx="3" fill="white" stroke="#E7E5E4" strokeWidth="1" />
-      <text x={startX + 12} y={y4 + 15} fontSize="9" fontWeight="600" fill="#78716C" fontFamily="system-ui" letterSpacing="0.06em">WEEK 3</text>
+      <text x={startX + 12} y={y4 + 15} fontSize="9" fontWeight="600" fill="#78716C" fontFamily="system-ui" letterSpacing="0.06em">STEP 4</text>
       <text x={startX + 12} y={y4 + 30} fontSize="11.5" fill="#1C1917" fontFamily="system-ui">Review and polish</text>
 
-      {/* Week 4 */}
+      {/* Step 5 */}
       <rect x={startX} y={y5} width={boxW} height={boxH} rx="3" fill="white" stroke="#E7E5E4" strokeWidth="1" />
-      <text x={startX + 12} y={y5 + 15} fontSize="9" fontWeight="600" fill="#78716C" fontFamily="system-ui" letterSpacing="0.06em">WEEK 4</text>
+      <text x={startX + 12} y={y5 + 15} fontSize="9" fontWeight="600" fill="#78716C" fontFamily="system-ui" letterSpacing="0.06em">STEP 5</text>
       <text x={startX + 12} y={y5 + 30} fontSize="11.5" fill="#1C1917" fontFamily="system-ui">Ship it</text>
 
       {/* Output box */}
