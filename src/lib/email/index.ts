@@ -1,10 +1,11 @@
 import { Resend } from "resend";
+import { unsubscribeUrl } from "@/lib/unsubscribe";
 
-function getResend() {
+export function getResend() {
   return new Resend(process.env.RESEND_API_KEY);
 }
 
-const FROM = process.env.RESEND_FROM_EMAIL ?? "Torvi <hello@placeholderllc.name.ng>";
+export const FROM = process.env.RESEND_FROM_EMAIL ?? "Torvi <hello@placeholderllc.name.ng>";
 
 export async function sendMagicLink(to: string, link: string) {
   await getResend().emails.send({
@@ -40,6 +41,18 @@ const ROLE_TO_SLUG: Record<string, string> = {
   "Founder": "founder",
   "Team Lead": "team-lead",
 };
+
+/** Tells the lead a few follow-ups are coming and how to stop them. Never blocks the kit email. */
+function kitFooter(to: string): string {
+  let link = "";
+  try {
+    link = ` <a href="${unsubscribeUrl(to)}" style="color:#7B8391">Unsubscribe</a>`;
+  } catch {
+    /* SESSION_SECRET missing: send the kit anyway */
+  }
+  return `<hr style="border:none;border-top:1px solid #EEF1F4;margin:24px 0 16px" />
+        <p style="font-size:12px;color:#7B8391;line-height:1.5;margin:0">We'll send you a few short emails about building with Claude over the next week.${link}</p>`;
+}
 
 export async function sendKitEmail(to: string, roleLabel: string) {
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
@@ -78,17 +91,18 @@ export async function sendKitEmail(to: string, roleLabel: string) {
           </tr>
           <tr>
             <td style="padding:12px 0;border-top:1px solid #EEF1F4;vertical-align:top">
-              <p style="font-size:14px;font-weight:600;color:#16181D;margin:0 0 2px">Week 1 worksheet</p>
-              <p style="font-size:13px;color:#7B8391;margin:0 0 8px">Answer these before opening Cursor. Saves hours of wrong building.</p>
+              <p style="font-size:14px;font-weight:600;color:#16181D;margin:0 0 2px">First-build worksheet</p>
+              <p style="font-size:13px;color:#7B8391;margin:0 0 8px">Answer these before you start building. Saves hours of wrong building.</p>
               <a href="${worksheetUrl}" style="font-size:13px;font-weight:500;color:#2F5BFF;text-decoration:none">Open worksheet →</a>
             </td>
           </tr>
         </table>
 
         <a href="${appUrl}/quiz?intent=enrol" style="display:inline-block;background:#2F5BFF;color:#fff;font-size:14px;font-weight:500;padding:12px 24px;border-radius:8px;text-decoration:none;letter-spacing:-0.01em">
-          Enrol now — €200 founding rate
+          Get the guides — from €49
         </a>
         <p style="font-size:13px;color:#7B8391;margin:20px 0 0;line-height:1.5">— The Torvi team</p>
+        ${kitFooter(to)}
       </div>
     `,
   });
@@ -109,7 +123,7 @@ export async function sendStallEmail(to: string, name: string) {
           You haven't logged any progress in a week. That's usually a sign of a blocker, not a lack of motivation.
         </p>
         <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 28px">
-          If something is in the way — technical, scope, time — bring it to office hours or drop a message in Slack. Most blockers take 10 minutes to unblock.
+          If something is in the way (technical, scope, time), open the AI coach in your hub and tell it where you are stuck. Most blockers take 10 minutes to unblock. If you are on the support plan, you can also email us.
         </p>
         <a href="${appUrl}/hub" style="display:inline-block;background:#2F5BFF;color:#fff;font-size:14px;font-weight:500;padding:12px 24px;border-radius:8px;text-decoration:none;letter-spacing:-0.01em;margin-bottom:16px">
           Go to your hub
@@ -164,7 +178,7 @@ export async function sendUpsellEmail(to: string, name: string) {
           You shipped one tool. Most people stop here. You don't have to.
         </p>
         <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 16px">
-          Torvi membership gives you access to future cohort runs, the growing template library, and monthly office hours — so you can keep building without starting from scratch each time.
+          Torvi membership gives you access to the growing template library and new guides as they are added, so you can keep building without starting from scratch each time.
         </p>
         <a href="${appUrl}/hub" style="display:inline-block;background:#2F5BFF;color:#fff;font-size:14px;font-weight:500;padding:12px 24px;border-radius:8px;text-decoration:none;letter-spacing:-0.01em;margin-bottom:16px">
           See membership options
@@ -189,9 +203,8 @@ export async function sendMembershipWelcomeEmail(to: string, name: string) {
           Your membership is now active. Here's what you now have access to:
         </p>
         <ul style="font-size:14px;color:#4A4F59;line-height:1.8;padding-left:20px;margin:0 0 28px">
-          <li>Ongoing template library and future cohort runs</li>
-          <li>Monthly member office hours</li>
-          <li>Alumni community access</li>
+          <li>Ongoing template library</li>
+          <li>New guides as they are added</li>
         </ul>
         <p style="font-size:13px;color:#7B8391;margin:0">— The Torvi team</p>
       </div>
@@ -199,7 +212,7 @@ export async function sendMembershipWelcomeEmail(to: string, name: string) {
   });
 }
 
-export async function sendWelcomeEmail(to: string, name: string, track: string) {
+export async function sendWelcomeEmail(to: string, name: string, track: string, plan: "guides" | "guides_support" = "guides") {
   const firstName = name?.split(" ")[0] ?? "there";
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
   await getResend().emails.send({
@@ -211,19 +224,49 @@ export async function sendWelcomeEmail(to: string, name: string, track: string) 
         <p style="font-size:14px;color:#7B8391;margin:0 0 32px">Torvi</p>
         <h1 style="font-size:22px;font-weight:600;margin:0 0 12px;letter-spacing:-0.02em">You're in, ${firstName}.</h1>
         <p style="font-size:15px;color:#4A4F59;line-height:1.6;margin:0 0 16px">
-          Your place in the ${track} cohort is confirmed. Here's what happens next:
+          You now have full access to the ${track} guides. Here's what happens next:
         </p>
         <ol style="font-size:14px;color:#4A4F59;line-height:1.8;padding-left:20px;margin:0 0 28px">
           <li>Go to your hub at the link below — you're already signed in</li>
           <li>Complete your learner profile</li>
-          <li><a href="https://join.slack.com/t/torvilearning-9lm2359/shared_invite/zt-3um21hbfl-kgECyHcpdKR1DYl6_mJf2Q" style="color:#2F5BFF">Join the cohort Slack workspace</a></li>
-          <li>Add office hours to your calendar</li>
+          <li>Open your first guide and follow it step by step. The AI coach in the hub helps when you get stuck</li>
+          ${plan === "guides_support" ? `<li>You have support included: send us a note through <a href="${appUrl}/contact" style="color:#2F5BFF">the contact page</a> and we reply within 2 working days. Want a peer to build alongside? Tell us and we will match you.</li>` : `<li>Stuck on something? Use the AI coach in the hub, or reach us through <a href="${appUrl}/contact" style="color:#2F5BFF">the contact page</a></li>`}
         </ol>
         <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 28px">
-          You will ship a working tool in four weeks. One step at a time.
+          Most guides are designed to fit around a full-time job: about four to six hours a week. Go at your own pace.
         </p>
         <a href="${appUrl}/hub" style="display:inline-block;background:#2F5BFF;color:#fff;font-size:14px;font-weight:500;padding:12px 24px;border-radius:8px;text-decoration:none;letter-spacing:-0.01em;margin-bottom:20px">
           Go to your hub →
+        </a>
+        <p style="font-size:13px;color:#7B8391;margin:0">— The Torvi team</p>
+      </div>
+    `,
+  });
+}
+
+export async function sendSupportUpgradeEmail(to: string, name: string) {
+  const firstName = name?.split(" ")[0] ?? "there";
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  await getResend().emails.send({
+    from: FROM,
+    to,
+    subject: "Support is now on your plan",
+    html: `
+      <div style="font-family:Inter,system-ui,sans-serif;max-width:480px;margin:0 auto;padding:40px 24px;color:#16181D">
+        <p style="font-size:14px;color:#7B8391;margin:0 0 32px">Torvi</p>
+        <h1 style="font-size:22px;font-weight:600;margin:0 0 12px;letter-spacing:-0.02em">Support is on, ${firstName}.</h1>
+        <p style="font-size:15px;color:#4A4F59;line-height:1.6;margin:0 0 16px">
+          Your plan is now Guides + support. Here is what that adds:
+        </p>
+        <ul style="font-size:14px;color:#4A4F59;line-height:1.8;padding-left:20px;margin:0 0 20px">
+          <li>Email support: send a note through <a href="${appUrl}/contact" style="color:#2F5BFF">the contact page</a> and we reply within 2 working days.</li>
+          <li>Peer matching: ask in the same note if you would like someone to build alongside.</li>
+        </ul>
+        <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 28px">
+          Your guides and progress are unchanged. The 7-day refund applies to this upgrade, counted from today.
+        </p>
+        <a href="${appUrl}/hub" style="display:inline-block;background:#2F5BFF;color:#fff;font-size:14px;font-weight:500;padding:12px 24px;border-radius:8px;text-decoration:none;margin-bottom:28px">
+          Back to your hub →
         </a>
         <p style="font-size:13px;color:#7B8391;margin:0">— The Torvi team</p>
       </div>

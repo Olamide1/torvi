@@ -13,6 +13,25 @@ export type CertificateStatus = "not_issued" | "issued" | "revoked";
 export type UpsellStatus = "not_eligible" | "eligible" | "offered" | "converted" | "declined";
 export type AiSupportStatus = "none" | "active" | "escalated" | "resolved";
 
+export interface IAttributionTouch {
+  utm_source?: string; utm_medium?: string; utm_campaign?: string;
+  utm_content?: string; utm_term?: string;
+  fbclid?: string; gclid?: string; ttclid?: string;
+  fbp?: string; fbc?: string;
+  landingPath?: string; referrer?: string; at?: string;
+}
+
+const TouchSchema = new Schema(
+  {
+    utm_source: String, utm_medium: String, utm_campaign: String,
+    utm_content: String, utm_term: String,
+    fbclid: String, gclid: String, ttclid: String,
+    fbp: String, fbc: String,
+    landingPath: String, referrer: String, at: String,
+  },
+  { _id: false }
+);
+
 export interface IUser extends Document {
   email: string;
   fullName: string;
@@ -24,6 +43,7 @@ export interface IUser extends Document {
   currentGuideId: mongoose.Types.ObjectId | null;
   currentGuideStep: number;
   billingStatus: BillingStatus;
+  plan?: "guides" | "guides_support" | null;
   learningStatus: LearningStatus;
   slackStatus: SlackStatus;
   certificateStatus: CertificateStatus;
@@ -34,6 +54,19 @@ export interface IUser extends Document {
   quizRole: string | null;
   quizGoal: string | null;
   onboardingCompletedAt: Date | null;
+  attribution?: { first?: IAttributionTouch; last?: IAttributionTouch };
+  /** Email follow-up state for people who got the free kit but have not bought. */
+  marketing?: {
+    unsubscribed?: boolean;
+    unsubscribedAt?: Date;
+    nurtureStartAt?: Date; // set when a new lead is created; leads without it are never emailed
+    nurtureStep?: number;  // 0 = none sent yet, 1..3 = follow-up emails sent
+    nurtureSentAt?: Date;
+    abandonSentAt?: Date;
+    paidAt?: Date;                // set when the guides purchase completes
+    upgradeOfferSentAt?: Date;    // support upgrade offer email, sent once
+    supportUpgradedAt?: Date;     // set when the +support upgrade is paid
+  };
   createdAt: Date;
   updatedAt: Date;
 }
@@ -49,6 +82,7 @@ const UserSchema = new Schema<IUser>(
     currentWeek: { type: Number, default: 0 },
     currentGuideId: { type: Schema.Types.ObjectId, ref: "Guide", default: null },
     currentGuideStep: { type: Number, default: 0 },
+    plan: { type: String, enum: ["guides", "guides_support", null], default: null },
     billingStatus: {
       type: String,
       enum: ["free", "paid", "payment_issue", "refunded", "membership_active"],
@@ -91,6 +125,27 @@ const UserSchema = new Schema<IUser>(
     quizRole: { type: String, default: null },
     quizGoal: { type: String, default: null },
     onboardingCompletedAt: { type: Date, default: null },
+    attribution: {
+      type: new Schema({ first: TouchSchema, last: TouchSchema }, { _id: false }),
+      default: undefined,
+    },
+    marketing: {
+      type: new Schema(
+        {
+          unsubscribed: { type: Boolean, default: false },
+          unsubscribedAt: Date,
+          nurtureStartAt: Date,
+          nurtureStep: { type: Number, default: 0 },
+          nurtureSentAt: Date,
+          abandonSentAt: Date,
+          paidAt: Date,
+          upgradeOfferSentAt: Date,
+          supportUpgradedAt: Date,
+        },
+        { _id: false }
+      ),
+      default: undefined,
+    },
   },
   { timestamps: true }
 );

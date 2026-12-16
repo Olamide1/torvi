@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { trackEvent } from "@/lib/analytics";
 import {
   getGuides,
   getUserArtifacts,
@@ -58,6 +59,29 @@ export function HubClient() {
   const [artifacts, setArtifacts] = useState<Artifact[]>([]);
   const [dbResources, setDbResources] = useState<DBResource[] | null>(null);
   const [membershipLoading, setMembershipLoading] = useState(false);
+  const [upgradeLoading, setUpgradeLoading] = useState(false);
+  const [upgradeError, setUpgradeError] = useState<string | null>(null);
+  const [justUpgraded, setJustUpgraded] = useState(false);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("upgraded") === "support") setJustUpgraded(true);
+  }, []);
+
+  async function handleSupportUpgrade() {
+    setUpgradeLoading(true);
+    setUpgradeError(null);
+    trackEvent("support_upgrade_clicked", { location: "hub" });
+    try {
+      const res = await fetch("/api/checkout/upgrade", { method: "POST" });
+      const data = await res.json();
+      if (data.url) router.push(data.url);
+      else setUpgradeError(data.error ?? "Something went wrong. Try again.");
+    } catch {
+      setUpgradeError("Something went wrong. Try again.");
+    } finally {
+      setUpgradeLoading(false);
+    }
+  }
 
   async function handleMembershipUpgrade() {
     setMembershipLoading(true);
@@ -160,7 +184,7 @@ export function HubClient() {
     guides.length > 0
       ? guides[0].purpose
       : deliverableSubmitted
-      ? `Your Week ${currentWeekNum} deliverable is in. Office hours this week if you need to unblock anything before Week ${currentWeekNum + 1}.`
+      ? `Your Week ${currentWeekNum} deliverable is in. Ask the AI coach if you need to unblock anything before Week ${currentWeekNum + 1}.`
       : `${currentWeekData?.assignment.description ?? ""} Deliverable: ${currentWeekData?.assignment.deliverable ?? ""}.`;
 
   // --- Resources: real DB resources mapped to the Resource type, or mock fallback ---
@@ -190,12 +214,40 @@ export function HubClient() {
 
   return (
     <>
+      {/* Support upgrade: Guides buyers can add email support and peer matching */}
+      {justUpgraded && (
+        <div className="bg-[#F0FDF4] border-b border-[#BBF7D0]">
+          <div className="max-w-7xl mx-auto px-6 sm:px-10 py-3">
+            <p className="text-sm text-[#15803D]">
+              <span className="font-semibold">Support added.</span> Email us through the contact page any time and we&apos;ll reply within 2 working days.
+            </p>
+          </div>
+        </div>
+      )}
+      {!justUpgraded && user?.billingStatus === "paid" && user?.plan === "guides" && (
+        <div className="bg-[#FFFBEB] border-b border-[#FDE68A]">
+          <div className="max-w-7xl mx-auto px-6 sm:px-10 py-3 flex items-center justify-between gap-4">
+            <p className="text-sm text-[#92400E]">
+              <span className="font-semibold">Want a person to ask?</span> Add email support (reply within 2 working days) and peer matching for €30. 7-day refund.
+              {upgradeError && <span className="block text-xs text-red-600 mt-1">{upgradeError}</span>}
+            </p>
+            <button
+              onClick={handleSupportUpgrade}
+              disabled={upgradeLoading}
+              className="shrink-0 inline-flex items-center h-8 px-4 text-xs font-semibold rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors disabled:opacity-60"
+            >
+              {upgradeLoading ? "Loading…" : "Add support · €30"}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Membership upsell banner */}
       {user?.upsellStatus === "eligible" && (
         <div className="bg-[#EFF6FF] border-b border-[#BFDBFE]">
           <div className="max-w-7xl mx-auto px-6 sm:px-10 py-3 flex items-center justify-between gap-4">
             <p className="text-sm text-[#1D4ED8]">
-              <span className="font-semibold">You've completed the cohort.</span> Keep access to the template library, future runs, and monthly office hours.
+              <span className="font-semibold">You've completed the guides.</span> Keep access to the template library and new guides as they are added.
             </p>
             <button
               onClick={handleMembershipUpgrade}

@@ -33,11 +33,11 @@ export const GOAL_OPTIONS: QuizOption[] = [
 
 export const TIME_OPTIONS: QuizOption[] = [
   { id: "light", label: "2–3 hours/week", description: "Focused and efficient. Works if you protect the time." },
-  { id: "standard", label: "4–6 hours/week", description: "The recommended pace. Ship something solid in 4 weeks." },
+  { id: "standard", label: "4–6 hours/week", description: "The recommended pace. Ship something solid in about 4 weeks." },
   { id: "intensive", label: "7–10 hours/week", description: "You want to go deep. Great for high-stakes builds." },
 ];
 
 export const FORMAT_OPTIONS: QuizOption[] = [
-  { id: "cohort", label: "Run only", description: "€200 founding rate. Start immediately. Weekly guided run, office hours, certificate on completion." },
-  { id: "membership", label: "Run + Membership", description: "€200 run now, then €39–79/month after. Ongoing access, future runs, member office hours." },
+  { id: "cohort", label: "Guides", description: "€49 one-time. Every guide for your role, the AI coach and a certificate on completion." },
+  { id: "membership", label: "Guides + support", description: "€79 one-time. Adds direct email support and peer matching on request." },
 ];

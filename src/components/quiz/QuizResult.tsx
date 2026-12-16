@@ -1,5 +1,6 @@
 "use client";
 
+import { attributionPayload } from "@/lib/attribution";
 import { useState } from "react";
 import { useQuiz } from "@/context/QuizContext";
 import { ROLE_OPTIONS, GOAL_OPTIONS, TIME_OPTIONS, FORMAT_OPTIONS } from "@/lib/types/quiz";
@@ -37,8 +38,6 @@ export function QuizResult() {
   const [kitSent, setKitSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [enrolling, setEnrolling] = useState(false);
-  const [enrollError, setEnrollError] = useState<string | null>(null);
 
   const role = ROLE_OPTIONS.find((r) => r.id === state.role);
   const goal = GOAL_OPTIONS.find((g) => g.id === state.goal);
@@ -63,6 +62,7 @@ export function QuizResult() {
           roleLabel: role?.label ?? "your role",
           quizRole: state.role,
           quizGoal: state.goal,
+          ...attributionPayload(),
         }),
       });
       if (!res.ok) {
@@ -83,35 +83,6 @@ export function QuizResult() {
       }
     } finally {
       setSending(false);
-    }
-  };
-
-  const handleEnrol = async () => {
-    const enrolEmail = email || "";
-    if (!enrolEmail) {
-      setEnrollError("Enter your email above first, then click Enrol.");
-      return;
-    }
-    trackEvent("enrol_clicked", { role: state.role ?? undefined });
-    setEnrolling(true);
-    setEnrollError(null);
-    try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: enrolEmail, role: state.role }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setEnrollError(data.error ?? "Something went wrong.");
-        return;
-      }
-      trackEvent("checkout_initiated", { role: state.role ?? undefined });
-      window.location.href = data.url;
-    } catch {
-      setEnrollError("Something went wrong. Try again.");
-    } finally {
-      setEnrolling(false);
     }
   };
 
@@ -179,27 +150,26 @@ export function QuizResult() {
         {error && <p className="text-xs text-red-600 mt-2">{error}</p>}
       </div>
 
-      {/* Enrol CTA */}
+      {/* Plans CTA */}
       <div className="border border-[#1D4ED8] rounded bg-[#EFF6FF] p-6">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            <p className="text-[11px] font-semibold text-[#1D4ED8] uppercase tracking-[0.1em] mb-1">OPEN ENROLMENT · FOUNDING RATE</p>
-            <p className="text-sm font-semibold text-[#1C1917]">Guided run · start immediately</p>
-            <p className="text-xs text-[#78716C] mt-0.5">Weekly cadence · office hours · guided path</p>
+            <p className="text-[11px] font-semibold text-[#1D4ED8] uppercase tracking-[0.1em] mb-1">SELF-PACED · START IMMEDIATELY</p>
+            <p className="text-sm font-semibold text-[#1C1917]">Guides for your role</p>
+            <p className="text-xs text-[#78716C] mt-0.5">Step-by-step path · AI coach · certificate</p>
           </div>
           <div className="text-right flex-shrink-0">
-            <div className="text-[1.5rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-none">€200</div>
+            <div className="text-[1.5rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-none">from €49</div>
             <div className="text-xs text-[#78716C] mt-0.5">+ VAT · one-time</div>
           </div>
         </div>
-        <button
-          onClick={handleEnrol}
-          disabled={enrolling}
-          className="flex w-full items-center justify-center h-11 px-6 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] disabled:opacity-60 transition-colors tracking-[-0.01em] min-h-[44px]"
+        <Link
+          href={`/enroll${state.role ? `?role=${state.role}` : ""}#pricing`}
+          onClick={() => trackEvent("enrol_clicked", { role: state.role ?? undefined })}
+          className="flex w-full items-center justify-center h-11 px-6 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors tracking-[-0.01em] min-h-[44px]"
         >
-          {enrolling ? "Redirecting to checkout…" : "Enrol now — start immediately"}
-        </button>
-        {enrollError && <p className="text-xs text-red-600 mt-2 text-center">{enrollError}</p>}
+          See plans
+        </Link>
         <p className="text-xs text-[#78716C] mt-2 text-center">
           <Link href="/refund" className="underline underline-offset-2 hover:text-[#1C1917] transition-colors">
             7-day refund policy

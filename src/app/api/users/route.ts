@@ -5,6 +5,7 @@ import "@/lib/db/models/Track";
 import "@/lib/db/models/Archetype";
 import { sendKitEmail } from "@/lib/email";
 import { serverTrackLead } from "@/lib/conversions/server";
+import { sanitizeAttribution } from "@/lib/attribution-server";
 
 export async function GET(req: Request) {
   try {
@@ -30,17 +31,41 @@ export async function POST(req: Request) {
     const email = body.email?.toLowerCase();
     if (!email) return NextResponse.json({ error: "email is required" }, { status: 400 });
 
+    // Only these fields may be set by an anonymous caller. Billing/learning
+    // state beyond "lead" is set by Stripe webhooks and the app, never the client.
+    const attribution = sanitizeAttribution(body.attribution);
+    const safe = {
+      email,
+      fullName: typeof body.fullName === "string" ? body.fullName.slice(0, 200) : "",
+      quizRole: typeof body.quizRole === "string" ? body.quizRole.slice(0, 100) : null,
+      quizGoal: typeof body.quizGoal === "string" ? body.quizGoal.slice(0, 100) : null,
+      learningStatus: "lead" as const,
+      ...(attribution && { attribution }),
+      // Starts the follow-up email sequence (see lib/automation/nurture.ts). Only new leads get this.
+      marketing: { nurtureStartAt: new Date(), nurtureStep: 0 },
+    };
+
     // Upsert: create if not exists, return existing if duplicate
     const isNew = !(await User.exists({ email }));
-    const user = isNew
-      ? await User.create({ ...body, email })
-      : await User.findOne({ email }).lean();
+    let user;
+    if (isNew) {
+      user = await User.create(safe);
+    } else {
+      // Existing user: keep first touch, refresh last touch if they came back via an ad
+      const update: Record<string, unknown> = {};
+      if (attribution?.last) update["attribution.last"] = attribution.last;
+      const existing = await User.findOne({ email }).select("attribution").lean();
+      if (attribution?.first && !existing?.attribution?.first) update["attribution.first"] = attribution.first;
+      user = Object.keys(update).length
+        ? await User.findOneAndUpdate({ email }, { $set: update }, { new: true }).lean()
+        : await User.findOne({ email }).lean();
+    }
 
     // Send starter kit email + fire server-side lead conversion for new leads
-    if (isNew && body.learningStatus === "lead" && !email.endsWith("@example.com")) {
-      const roleLabel = body.roleLabel || "Torvi";
+    if (isNew && !email.endsWith("@example.com")) {
+      const roleLabel = typeof body.roleLabel === "string" ? body.roleLabel : "Torvi";
       sendKitEmail(email, roleLabel).catch(() => {});
-      serverTrackLead(email).catch(() => {});
+      serverTrackLead(email, undefined, attribution?.last ?? attribution?.first).catch(() => {});
     }
 
     return NextResponse.json({ user }, { status: isNew ? 201 : 200 });

@@ -8,7 +8,6 @@ import { getGuides, getRun, type Guide, type Run } from "@/lib/api/client";
 import { trackEvent } from "@/lib/analytics";
 import Link from "next/link";
 
-const DEFAULT_OFFICE_HOURS_URL = "https://cal.com/torvi/office-hours";
 
 export function MissionClient() {
   const { user, status, reload } = useCurrentUser();
@@ -123,18 +122,16 @@ export function MissionClient() {
       {/* Setup checklist */}
       <SetupChecklist />
 
-      {/* Office hours */}
+      {/* Help */}
       <div className="bg-white rounded-lg border border-[#E7E5E4] p-6">
-        <p className="text-[11px] font-semibold text-[#78716C] uppercase tracking-[0.1em] mb-4">OFFICE HOURS</p>
-        <p className="text-sm text-[#78716C] mb-4">Bring your build. Get unblocked. No prep required. Run weekly.</p>
-        <a
-          href={run?.officeHoursUrl || DEFAULT_OFFICE_HOURS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+        <p className="text-[11px] font-semibold text-[#78716C] uppercase tracking-[0.1em] mb-4">STUCK?</p>
+        <p className="text-sm text-[#78716C] mb-4">Ask the AI coach in your hub any time. If you need a person, send us a note.</p>
+        <Link
+          href="/contact"
           className="text-sm font-medium text-[#1D4ED8] hover:text-[#1e40af] transition-colors"
         >
-          Book a slot &#8594;
-        </a>
+          Contact us &#8594;
+        </Link>
       </div>
 
       {/* Go to hub */}

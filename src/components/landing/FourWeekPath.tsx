@@ -72,9 +72,9 @@ export function FourWeekPath() {
 
               <div className="space-y-0">
                 {[
-                  "Every week ends with a deliverable.",
+                  "Every step ends with a deliverable.",
                   "The app tells you what to build.",
-                  "Office hours answers your questions.",
+                  "The AI coach answers your questions.",
                 ].map((rule, i, arr) => (
                   <div key={rule}>
                     <p className="py-3.5 text-sm text-[#78716C] leading-[1.75]">{rule}</p>

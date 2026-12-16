@@ -7,19 +7,19 @@ import { cn } from "@/lib/utils/cn";
 const FAQS = [
   {
     q: "What exactly happens after I pay?",
-    a: "You land on a mission screen immediately. It shows your cohort start date, your first task, a setup checklist, your Slack invite, and the office hours schedule. The system tells you what to do next.",
+    a: "You land on a mission screen immediately. It shows your first task and a short setup checklist, and your guides are unlocked. The system tells you what to do next. There is nothing to schedule and no one to wait for.",
   },
   {
     q: "How much time does this take?",
-    a: "Four to six hours a week is the recommended pace. That is roughly two to three hours building and one weekly office hours session. The path is designed for people with jobs, not students.",
+    a: "Four to six hours a week is the recommended pace, but you set it. The path is designed for people with jobs, not students.",
   },
   {
-    q: "What counts as passing and getting the certificate?",
-    a: "Submitting a deliverable every week and completing a final build review in week 4. The certificate reflects a shipped output, not a task completion count.",
+    q: "What counts as getting the certificate?",
+    a: "Submitting a deliverable at each step and completing a final build review. The certificate reflects a shipped output, not a task completion count.",
   },
   {
     q: "What if I fall behind?",
-    a: "Torvi watches for it. If you go seven days without progress, the system flags you and sends a check-in. You will get a direct offer to book office hours. Nobody drops off silently.",
+    a: "Torvi watches for it. If you go seven days without progress, the system sends you a check-in. You can ask the AI coach for help at any time. Nobody drops off silently.",
   },
   {
     q: "Do I need to know how to code?",
@@ -30,12 +30,12 @@ const FAQS = [
     a: "Yes. Stripe issues compliant VAT invoices automatically. If you need additional documentation for employer reimbursement, we provide it.",
   },
   {
-    q: "What is the difference between Cohort and Cohort + Membership?",
-    a: "Both include the full 4-week experience. Membership adds ongoing access after the cohort ends: future cohort runs, extended resources, monthly office hours, and the alumni community.",
+    q: "What is the difference between Guides and Guides + support?",
+    a: "Both include every guide for your role, the AI coach and the certificate. Guides + support adds direct email support with a reply within 2 working days, plus peer matching if you want someone to build alongside.",
   },
   {
-    q: "What if the cohort is not the right fit?",
-    a: "7-day refund policy from the date of purchase, as long as the cohort has not started. Once it starts, we apply a transfer policy to a future cohort.",
+    q: "What if it is not the right fit?",
+    a: "Ask for a refund within 7 days of buying and you will get it in full. The details are on the refund page.",
   },
 ];
 

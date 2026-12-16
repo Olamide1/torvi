@@ -4,6 +4,7 @@ import "./globals.css";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { MetaPixel } from "@/components/MetaPixel";
 import { TikTokPixel } from "@/components/TikTokPixel";
+import { AttributionCapture } from "@/components/AttributionCapture";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -15,20 +16,20 @@ const inter = Inter({
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://torvilearning.online";
 
 export const metadata: Metadata = {
-  title: "Torvi — Ship a work tool in 4 weeks",
-  description: "A 4-week guided build system for senior professionals. The app guides your work. Office hours unblock you. One shipped tool at the end.",
+  title: "Torvi — Build the work tool you keep waiting on",
+  description: "Step-by-step build guides for senior professionals. Self-paced, with an AI coach to unblock you. One shipped tool at the end.",
   metadataBase: new URL(APP_URL),
   openGraph: {
-    title: "Torvi — Ship a work tool in 4 weeks",
-    description: "A 4-week guided build system for senior professionals. The app guides your work. Office hours unblock you. One shipped tool at the end.",
+    title: "Torvi — Build the work tool you keep waiting on",
+    description: "Step-by-step build guides for senior professionals. Self-paced, with an AI coach to unblock you. One shipped tool at the end.",
     url: APP_URL,
     siteName: "Torvi",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Torvi — Ship a work tool in 4 weeks",
-    description: "A 4-week guided build system for senior professionals. The app guides your work. Office hours unblock you. One shipped tool at the end.",
+    title: "Torvi — Build the work tool you keep waiting on",
+    description: "Step-by-step build guides for senior professionals. Self-paced, with an AI coach to unblock you. One shipped tool at the end.",
   },
 };
 
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GoogleAnalytics />
         <MetaPixel />
         <TikTokPixel />
+        <AttributionCapture />
         {children}
       </body>
     </html>

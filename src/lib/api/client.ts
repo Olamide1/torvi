@@ -1,3 +1,4 @@
+import { attributionPayload } from "@/lib/attribution";
 // Typed API client — all FE calls go through here
 
 const BASE = "";
@@ -41,6 +42,7 @@ export interface TorviUser {
   runId: string | null;
   currentWeek: number;
   billingStatus: string;
+  plan?: "guides" | "guides_support" | null;
   learningStatus: string;
   slackStatus: string;
   certificateStatus: string;
@@ -117,6 +119,7 @@ export async function createUser(payload: {
     body: JSON.stringify({
       fullName: payload.fullName ?? payload.email.split("@")[0],
       ...payload,
+      ...attributionPayload(),
     }),
   });
   return data.user;

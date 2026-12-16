@@ -56,11 +56,11 @@ export function WhyTorvi() {
                   body: "No prior technical experience needed. The prompt guides and templates are built in.",
                 },
                 {
-                  title: "Office hours each week to unblock your build.",
-                  body: "Bring your actual build. Get a specific answer. Not a lecture — a conversation.",
+                  title: "An AI coach to unblock your build.",
+                  body: "Ask about your actual build and get a specific answer, any time. Not a lecture.",
                 },
                 {
-                  title: "You submit a deliverable. It gets reviewed.",
+                  title: "You submit a deliverable each week.",
                   body: "Every week ends with something real. Week 4 ends with a shipped tool and a certificate.",
                 },
               ].map((item, i, arr) => (

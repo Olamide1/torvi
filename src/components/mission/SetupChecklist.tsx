@@ -4,14 +4,9 @@ import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 
-const SLACK_URL = "https://join.slack.com/t/torvilearning-9lm2359/shared_invite/zt-3um21hbfl-kgECyHcpdKR1DYl6_mJf2Q";
-
 const CHECKLIST_ITEMS = [
   { id: "profile", label: "Complete your learner profile", link: "#", required: true },
-  { id: "slack", label: "Join the cohort Slack workspace", link: SLACK_URL, required: true },
-  { id: "schedule", label: "Add live sessions to your calendar", link: "#", required: false },
   { id: "tools", label: "Set up your tools (Claude, Cursor)", link: "https://cursor.sh", required: false },
-  { id: "intro", label: "Post an intro in #cohort-intros", link: SLACK_URL, required: false },
 ];
 
 export function SetupChecklist() {

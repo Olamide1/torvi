@@ -81,7 +81,7 @@ export default async function CertificatePage({ params }: Props) {
               <div className="w-16 h-px bg-[#DDE1E7] mx-auto" />
 
               <p className="text-sm text-[#4A4F59] leading-relaxed max-w-xs mx-auto">
-                has successfully completed the Torvi cohort programme and shipped the following work:
+                has successfully completed the Torvi build programme and shipped the following work:
               </p>
 
               <div className="text-left space-y-2.5 max-w-sm mx-auto">

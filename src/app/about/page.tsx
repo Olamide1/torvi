@@ -4,7 +4,7 @@ import { LegalPage, Section } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "About Torvi",
-  description: "Torvi is a 4-week guided build programme that helps senior professionals ship a real work tool with AI.",
+  description: "Torvi is a set of self-paced build guides that helps senior professionals ship a real work tool with AI.",
 };
 
 export default function AboutPage() {
@@ -12,22 +12,22 @@ export default function AboutPage() {
     <LegalPage eyebrow="ABOUT" title="About Torvi">
       <Section title="What Torvi is">
         <p>
-          Torvi is a 4-week guided build programme for senior professionals: product managers, ops leaders, consultants, founders and team leads. You don&rsquo;t watch lectures. You build one real tool for your own job, such as a meeting-notes pipeline, an intake router or a reporting automation, and finish with something you actually use.
+          Torvi is a set of self-paced build guides for senior professionals: product managers, ops leaders, consultants, founders and team leads. You don&rsquo;t watch lectures. You build one real tool for your own job, such as a meeting-notes pipeline, an intake router or a reporting automation, and finish with something you actually use.
         </p>
       </Section>
 
       <Section title="How it works">
         <ul className="list-disc pl-5 space-y-1">
           <li>Take the short <Link href="/quiz" className="text-[#1D4ED8] hover:underline">role quiz</Link> to get a path matched to your role and working style.</li>
-          <li>Work through weekly guides in the app, with an AI coach to unblock you.</li>
-          <li>Join office hours when you are stuck on something specific.</li>
+          <li>Work through the guides in the app at your own pace, with an AI coach to unblock you.</li>
+          <li>Choose the support plan if you want email support or a peer to build alongside.</li>
           <li>Ship your tool and earn a verifiable certificate.</li>
         </ul>
       </Section>
 
       <Section title="Why we built it">
         <p>
-          Most AI training for professionals ends with a certificate and nothing in daily use. Torvi is built around the opposite outcome: a working tool, shipped, in four weeks, without needing to become an engineer.
+          Most AI training for professionals ends with a certificate and nothing in daily use. Torvi is built around the opposite outcome: a working tool, shipped, without needing to become an engineer.
         </p>
       </Section>
 
@@ -43,7 +43,7 @@ export default function AboutPage() {
 
       <Section title="Pricing and payments">
         <p>
-          Pricing is shown openly on the <Link href="/enroll" className="text-[#1D4ED8] hover:underline">enrol page</Link>. Payments are handled by Stripe, and we offer a 7-day <Link href="/refund" className="text-[#1D4ED8] hover:underline">refund policy</Link> before a cohort starts.
+          Pricing is shown openly on the <Link href="/enroll" className="text-[#1D4ED8] hover:underline">enrol page</Link>. Payments are handled by Stripe, and we offer a 7-day <Link href="/refund" className="text-[#1D4ED8] hover:underline">refund policy</Link> within 7 days of purchase.
         </p>
       </Section>
 

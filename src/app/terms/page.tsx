@@ -4,7 +4,7 @@ import { LegalPage, Section } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Terms of Service — Torvi",
-  description: "The terms that apply when you use torvilearning.online and enrol in a Torvi cohort or membership.",
+  description: "The terms that apply when you use torvilearning.online and buy Torvi guides or membership.",
 };
 
 export default function TermsPage() {
@@ -12,13 +12,13 @@ export default function TermsPage() {
     <LegalPage eyebrow="LEGAL" title="Terms of service" updated="2 October 2026">
       <Section title="Agreement">
         <p>
-          Torvi is a product of Placeholder LLC (placeholderllc.name.ng). By using torvilearning.online or enrolling in a Torvi programme you agree to these terms and our <Link href="/privacy" className="text-[#1D4ED8] hover:underline">Privacy policy</Link>. If you do not agree, please do not use the service.
+          Torvi is a product of Placeholder LLC (placeholderllc.name.ng). By using torvilearning.online or buying a Torvi product you agree to these terms and our <Link href="/privacy" className="text-[#1D4ED8] hover:underline">Privacy policy</Link>. If you do not agree, please do not use the service.
         </p>
       </Section>
 
       <Section title="What Torvi provides">
         <p>
-          Torvi is a guided, self-paced and cohort-based programme in which you build a work tool for your own role, with in-app guidance, an AI coach and scheduled office hours. Free resources and templates on the site are provided as-is for general information.
+          Torvi is a self-paced set of build guides in which you build a work tool for your own role, with in-app guidance and an AI coach. The Guides + support plan adds email support and peer matching on request. Free resources and templates on the site are provided as-is for general information.
         </p>
       </Section>
 
@@ -30,7 +30,7 @@ export default function TermsPage() {
 
       <Section title="Payments, refunds and membership">
         <p>
-          Prices are shown at checkout and payments are processed by Stripe. Refunds, transfers and cancellation are governed by our <Link href="/refund" className="text-[#1D4ED8] hover:underline">Refund policy</Link>. Membership renews monthly until you cancel through the Stripe billing portal.
+          Prices are shown at checkout and payments are processed by Stripe. Refunds and cancellation are governed by our <Link href="/refund" className="text-[#1D4ED8] hover:underline">Refund policy</Link>. Membership renews monthly until you cancel through the Stripe billing portal.
         </p>
       </Section>
 

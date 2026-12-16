@@ -24,6 +24,17 @@ interface ServerEventPayload {
   value?: number;
   currency?: string;
   orderId?: string;
+  fbp?: string;
+  fbc?: string;
+}
+
+interface TouchLike { fbp?: string; fbc?: string; fbclid?: string; at?: string }
+
+/** Meta wants fbc as fb.1.<timestamp>.<fbclid>; use the cookie if present, else derive it. */
+function metaIds(t?: TouchLike): { fbp?: string; fbc?: string } {
+  if (!t) return {};
+  const fbc = t.fbc ?? (t.fbclid ? `fb.1.${Date.parse(t.at ?? "") || Date.now()}.${t.fbclid}` : undefined);
+  return { fbp: t.fbp, fbc };
 }
 
 // ─── Meta Conversions API ────────────────────────────────────────────────────
@@ -48,6 +59,8 @@ async function sendMetaEvent(event: ServerEvent, payload: ServerEventPayload) {
               event_source_url: payload.eventSourceUrl,
               user_data: {
                 em: [sha256(payload.email)],
+                ...(payload.fbp && { fbp: payload.fbp }),
+                ...(payload.fbc && { fbc: payload.fbc }),
               },
               custom_data:
                 payload.value !== undefined
@@ -106,9 +119,9 @@ async function sendTikTokEvent(event: ServerEvent, payload: ServerEventPayload) 
 
 // ─── Public API ──────────────────────────────────────────────────────────────
 
-export async function serverTrackLead(email: string, sourceUrl?: string) {
+export async function serverTrackLead(email: string, sourceUrl?: string, touch?: TouchLike) {
   await Promise.all([
-    sendMetaEvent("Lead", { email, eventSourceUrl: sourceUrl }),
+    sendMetaEvent("Lead", { email, eventSourceUrl: sourceUrl, ...metaIds(touch) }),
     sendTikTokEvent("Lead", { email, eventSourceUrl: sourceUrl }),
   ]);
 }
@@ -117,10 +130,11 @@ export async function serverTrackPurchase(
   email: string,
   value: number,
   orderId?: string,
-  sourceUrl?: string
+  sourceUrl?: string,
+  touch?: TouchLike
 ) {
   await Promise.all([
-    sendMetaEvent("Purchase", { email, value, orderId, eventSourceUrl: sourceUrl }),
+    sendMetaEvent("Purchase", { email, value, orderId, eventSourceUrl: sourceUrl, ...metaIds(touch) }),
     sendTikTokEvent("Purchase", { email, value, orderId, eventSourceUrl: sourceUrl }),
   ]);
 }

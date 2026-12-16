@@ -8,7 +8,7 @@ export function Footer() {
           <div className="space-y-3 md:col-span-1">
             <div className="font-semibold text-white text-sm tracking-tight">Torvi</div>
             <p className="text-xs text-[#78716C] leading-relaxed max-w-xs">
-              A 4-week guided build system for senior professionals. Ship a work tool. Earn a certificate. Move on.
+              Step-by-step build guides for senior professionals. Ship a work tool. Earn a certificate. Move on.
             </p>
           </div>
 
@@ -46,8 +46,8 @@ export function Footer() {
           </div>
 
           <div className="space-y-4">
-            <div className="text-[11px] font-semibold text-[#44403C] uppercase tracking-[0.1em]">Open enrolment</div>
-            <div className="text-sm text-[#78716C]">Start immediately. Founding rate — €200.</div>
+            <div className="text-[11px] font-semibold text-[#44403C] uppercase tracking-[0.1em]">Self-paced</div>
+            <div className="text-sm text-[#78716C]">Start immediately. From €49, one-time.</div>
             <Link
               href="/quiz"
               className="inline-flex items-center justify-center h-9 px-4 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors"

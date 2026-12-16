@@ -1,3 +1,8 @@
+/** Ad angle -> headline variant, selected with ?angle= on the landing URL so the page matches the ad that was clicked. */
+export type AdAngle = "backlog" | "proof" | "oldway" | "objection";
+export const AD_ANGLES: AdAngle[] = ["backlog", "proof", "oldway", "objection"];
+export type AngleCopy = { headline: string; subheadline: string };
+
 export interface RoleLandingPage {
   slug: string;
   roleLabel: string;
@@ -13,7 +18,13 @@ export interface RoleLandingPage {
   toolExamples: { title: string; desc: string }[];
   outcome: string;
   ctaNote: string;
+  angles?: Partial<Record<AdAngle, AngleCopy>>;
 }
+
+const OBJECTION_COPY = (role: string): AngleCopy => ({
+  headline: "You don't need to be technical. You need to know the problem.",
+  subheadline: `You already know what's broken in your work. Torvi gives ${role}s the step-by-step path to build the fix with Claude: what to type, what you should see, and what to do when it goes wrong.`,
+});
 
 export const ROLE_LANDING_PAGES: RoleLandingPage[] = [
   {
@@ -24,11 +35,11 @@ export const ROLE_LANDING_PAGES: RoleLandingPage[] = [
     meta: {
       title: "Torvi for Product Managers — Ship Internal Tools Without Engineering",
       description:
-        "A four-week guided build program for PMs who are tired of waiting on engineering. Build one internal tool. Ship it. Start immediately.",
+        "Self-paced build guides for PMs who are tired of waiting on engineering. Build one internal tool. Ship it. Start immediately.",
     },
-    headline: "Ship internal tools without waiting on engineering.",
+    headline: "Ship the internal tool you've been waiting on engineering to build.",
     subheadline:
-      "A four-week guided build program for PMs who have the ideas but not the dev resources.",
+      "Step-by-step guides for product managers. Pick one tool, build it with Claude, and ship it, with an AI coach in the app when you get stuck.",
     painPoints: [
       "Your internal tool ideas have been in the backlog for quarters.",
       "You write the spec. Engineering builds something different. You start over.",
@@ -49,8 +60,19 @@ export const ROLE_LANDING_PAGES: RoleLandingPage[] = [
       },
     ],
     outcome: "A working internal tool built by you. No engineering dependency.",
+    angles: {
+      proof: {
+        headline: "A certificate says you attended. A shipped tool says you can build.",
+        subheadline: "Go from idea to a working internal tool your team can open on Monday, following a guide written for product managers.",
+      },
+      oldway: {
+        headline: "Stop chasing status updates in Slack. Build the tool that does it.",
+        subheadline: "Intake meetings, PRD tracking in spreadsheets, stakeholder updates by hand. One small internal tool removes most of it. Torvi walks you through building yours, step by step.",
+      },
+      objection: OBJECTION_COPY("product manager"),
+    },
     ctaNote:
-      "Four weeks. One tool. Office hours every week to unblock you.",
+      "One tool. A guide for every step. An AI coach when you get stuck.",
   },
   {
     slug: "ops-leader",
@@ -60,11 +82,11 @@ export const ROLE_LANDING_PAGES: RoleLandingPage[] = [
     meta: {
       title: "Torvi for Ops Leaders — Automate the Work Your Team Does Manually",
       description:
-        "A four-week build program for ops leaders with a backlog of automation ideas and no dev resources. One shipped tool. Start immediately.",
+        "Self-paced build guides for ops leaders with a backlog of automation ideas and no dev resources. One shipped tool. Start immediately.",
     },
-    headline: "Automate the ops work your team does manually every week.",
+    headline: "Automate the ops work your team does by hand every week.",
     subheadline:
-      "A four-week build program for ops leaders who know exactly what needs to be built — and can't get anyone to build it.",
+      "Step-by-step guides for ops leaders who know exactly what to automate and can't get anyone to build it. Choose one repeating job and ship the tool that does it.",
     painPoints: [
       "The same report gets rebuilt manually every Monday. Has been for two years.",
       "You have the data. Getting it into a useful format takes two hours every time.",
@@ -84,9 +106,20 @@ export const ROLE_LANDING_PAGES: RoleLandingPage[] = [
         desc: "Routes requests to the right place without the back-and-forth.",
       },
     ],
-    outcome: "One automated tool that saves your team 3+ hours a week.",
+    outcome: "One working tool that takes a recurring manual job off your team's plate.",
+    angles: {
+      proof: {
+        headline: "Your next review needs a demo, not another certificate.",
+        subheadline: "Ship a working tool and show what it replaced. A guided path for ops work, an AI coach, and a certificate when you ship.",
+      },
+      oldway: {
+        headline: "Get your Monday back. Automate the report you rebuild by hand.",
+        subheadline: "Weekly reports, intake routing, SLA checks. These are small projects, not IT projects. Torvi gives you the path to build yours.",
+      },
+      objection: OBJECTION_COPY("ops leader"),
+    },
     ctaNote:
-      "Four weeks. One automation shipped. Office hours to unblock anything.",
+      "One automation shipped. A guide for every step, and an AI coach when you get stuck.",
   },
   {
     slug: "consultant",
@@ -96,11 +129,11 @@ export const ROLE_LANDING_PAGES: RoleLandingPage[] = [
     meta: {
       title: "Torvi for Consultants — Build Client Tools Faster Than Expected",
       description:
-        "A four-week program for consultants who want to ship working tools, not slide decks. One reusable tool. Start immediately.",
+        "Self-paced build guides for consultants who want to ship working tools, not slide decks. One reusable tool. Start immediately.",
     },
     headline: "Build the tools your clients actually want. Faster than expected.",
     subheadline:
-      "A four-week build program for consultants who need to ship working tools — not more deliverables.",
+      "Step-by-step build guides for consultants who need to ship working tools, not more deliverables.",
     painPoints: [
       "Clients are asking for tools and dashboards, not PowerPoints.",
       "You rebuild the same deliverable framework from scratch every engagement.",
@@ -121,8 +154,19 @@ export const ROLE_LANDING_PAGES: RoleLandingPage[] = [
       },
     ],
     outcome: "A reusable tool you can white-label and deploy across engagements.",
+    angles: {
+      proof: {
+        headline: "Show clients a working tool, not another slide.",
+        subheadline: "Build a client-ready tool with a guided path, an AI coach and a certificate when you ship. Built around client confidentiality.",
+      },
+      oldway: {
+        headline: "Stop rebuilding the same deliverable every engagement.",
+        subheadline: "Turn your repeat analysis into a tool you own and reuse on every client. One tool, with a guided path designed for consulting workflows.",
+      },
+      objection: OBJECTION_COPY("consultant"),
+    },
     ctaNote:
-      "Four weeks. One tool. Office hours to unblock you when you get stuck.",
+      "One tool. A guide for every step. An AI coach when you get stuck.",
   },
   {
     slug: "founder",
@@ -132,11 +176,11 @@ export const ROLE_LANDING_PAGES: RoleLandingPage[] = [
     meta: {
       title: "Torvi for Founders — Build Internal Tools Without Your Engineering Team",
       description:
-        "A four-week program for founders with internal tool problems they can't justify putting on the product roadmap. One shipped tool. Start immediately.",
+        "Self-paced build guides for founders with internal tool problems they can't justify putting on the product roadmap. One shipped tool. Start immediately.",
     },
     headline: "Build internal tools yourself. Without touching your engineering team.",
     subheadline:
-      "A four-week build program for founders who have internal problems that need tools, not tickets.",
+      "Step-by-step build guides for founders who have internal problems that need tools, not tickets.",
     painPoints: [
       "Your engineers are heads-down on the product. The internal tools backlog keeps growing.",
       "You've been quoted €10k to build something that should take a few weeks.",
@@ -158,7 +202,7 @@ export const ROLE_LANDING_PAGES: RoleLandingPage[] = [
     ],
     outcome: "A working internal tool you built yourself. No sprint, no ticket, no dependency.",
     ctaNote:
-      "Four weeks. One shipped tool. You own it and can modify it.",
+      "One shipped tool. You own it and can modify it.",
   },
   {
     slug: "team-lead",
@@ -168,11 +212,11 @@ export const ROLE_LANDING_PAGES: RoleLandingPage[] = [
     meta: {
       title: "Torvi for Team Leads — Build the Tool Your Team Needs",
       description:
-        "A four-week program for team leads running operations on spreadsheets and workarounds. One shipped tool. Start immediately.",
+        "Self-paced build guides for team leads running operations on spreadsheets and workarounds. One shipped tool. Start immediately.",
     },
     headline: "Give your team the tool they need. Without adding it to the backlog.",
     subheadline:
-      "A four-week build program for team leads running ops on spreadsheets that were never meant to scale.",
+      "Step-by-step build guides for team leads running ops on spreadsheets that were never meant to scale.",
     painPoints: [
       "The tool your team needs isn't in the backlog. It won't be prioritised.",
       "You're the bottleneck — they come to you because the system doesn't exist.",
@@ -194,10 +238,17 @@ export const ROLE_LANDING_PAGES: RoleLandingPage[] = [
     ],
     outcome: "A tool your team uses every day instead of pinging you.",
     ctaNote:
-      "Four weeks. One tool. Office hours to unblock anything in the build.",
+      "One tool. A guide for every step. An AI coach to unblock the build.",
   },
 ];
 
 export function getRolePage(slug: string): RoleLandingPage | undefined {
   return ROLE_LANDING_PAGES.find((r) => r.slug === slug);
+}
+
+/** Headline/subheadline for the clicked ad angle; falls back to the role default. */
+export function getAngleCopy(page: RoleLandingPage, angle: string | undefined): AngleCopy {
+  const key = AD_ANGLES.find((a) => a === angle);
+  const variant = key && key !== "backlog" ? page.angles?.[key] ?? (key === "objection" ? OBJECTION_COPY(page.roleLabel.toLowerCase()) : undefined) : undefined;
+  return variant ?? { headline: page.headline, subheadline: page.subheadline };
 }

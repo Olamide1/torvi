@@ -4,6 +4,8 @@ import { connectDB } from "@/lib/db/mongodb";
 import { User } from "@/lib/db/models/User";
 import { Track } from "@/lib/db/models/Track";
 import { sendWelcomeEmail, sendMembershipWelcomeEmail } from "@/lib/email";
+import { parseTier } from "@/lib/tiers";
+import { applySupportUpgrade } from "@/lib/billing/upgrade";
 
 // Maps quiz role IDs to track slugs seeded in the DB
 const ROLE_TO_TRACK: Record<string, string> = {
@@ -34,7 +36,7 @@ export async function POST(req: Request) {
 
   await connectDB();
 
-  // --- One-time cohort payment ---
+  // --- One-time guides purchase (tier in session metadata) ---
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
 
@@ -53,6 +55,18 @@ export async function POST(req: Request) {
 
     if (!email) return NextResponse.json({ ok: true });
 
+    // Support upgrade (+support on top of Guides). Must be handled before the purchase logic below,
+    // which would reset the buyer to "enrolled" and set their plan back to Guides.
+    if (session.metadata?.upgrade === "support") {
+      try {
+        await applySupportUpgrade(email);
+      } catch {
+        console.error("Failed to apply support upgrade:", email);
+        return NextResponse.json({ error: "DB update failed" }, { status: 500 });
+      }
+      return NextResponse.json({ ok: true });
+    }
+
     try {
       // Resolve track from quiz role if present
       const quizRole = session.metadata?.role ?? "";
@@ -66,7 +80,9 @@ export async function POST(req: Request) {
       const updateFields: Record<string, unknown> = {
         billingStatus: "paid",
         learningStatus: "enrolled",
+        plan: parseTier(session.metadata?.tier),
         stripeCustomerId: session.customer as string,
+        "marketing.paidAt": new Date(),
       };
       if (trackId) updateFields.trackId = trackId;
 
@@ -77,8 +93,8 @@ export async function POST(req: Request) {
       );
 
       if (user) {
-        const trackLabel = trackSlug?.replace("-", " / ") ?? "cohort";
-        await sendWelcomeEmail(email, user.fullName ?? "", trackLabel);
+        const trackLabel = trackSlug?.replace("-", " / ") ?? "your role";
+        await sendWelcomeEmail(email, user.fullName ?? "", trackLabel, parseTier(session.metadata?.tier));
       }
     } catch {
       console.error("Failed to update user after payment:", email);

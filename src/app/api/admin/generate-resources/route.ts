@@ -68,7 +68,7 @@ export async function POST(req: Request) {
 
   // Universal resources
   await upsert("tool-brief-template", "Tool Brief Template", "template", null, toolBriefPrompt);
-  await upsert("week-1-worksheet", "Week 1 Worksheet", "worksheet", null, weekOneWorksheetPrompt);
+  await upsert("week-1-worksheet", "First-Build Worksheet", "worksheet", null, weekOneWorksheetPrompt);
 
   // Per-role prompt packs
   for (const role of ROLES) {

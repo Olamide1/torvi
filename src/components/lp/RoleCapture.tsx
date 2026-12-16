@@ -2,14 +2,17 @@
 
 import { useState } from "react";
 import { createUser, storeUserId } from "@/lib/api/client";
-import { trackConversion } from "@/lib/analytics";
+import { trackConversion, trackEvent } from "@/lib/analytics";
 
 interface Props {
   roleLabel: string;
   quizRole: string;
+  /** "hero": bare form for above the fold. "card": the boxed version used lower on the page. */
+  variant?: "hero" | "card";
+  location?: string;
 }
 
-export function RoleCapture({ roleLabel, quizRole }: Props) {
+export function RoleCapture({ roleLabel, quizRole, variant = "card", location = "lp" }: Props) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
 
@@ -26,6 +29,7 @@ export function RoleCapture({ roleLabel, quizRole }: Props) {
       });
       storeUserId(user._id);
       trackConversion("lead", { role: quizRole });
+      trackEvent("lp_lead_submitted", { role: quizRole, location });
       trackConversion("complete_registration", { role: quizRole });
       setStatus("done");
     } catch (err) {
@@ -42,16 +46,49 @@ export function RoleCapture({ roleLabel, quizRole }: Props) {
   if (status === "done") {
     return (
       <div className="bg-[#F0FDF4] border border-[#BBF7D0] rounded-lg p-6">
-        <p className="font-semibold text-[#15803D] mb-1">Kit sent.</p>
+        <p className="font-semibold text-[#15803D] mb-1">Kit sent. Check your inbox.</p>
         <p className="text-sm text-[#166534] leading-[1.7]">
-          Check your inbox for your {roleLabel} prompt pack, tool brief template, and Week 1 worksheet.
+          Your {roleLabel} prompt pack, tool brief template and first-build worksheet are on their way
+          (check spam or promotions if you don&apos;t see them in a few minutes).
+        </p>
+        <p className="text-sm text-[#166534] leading-[1.7] mt-3">
+          Next step: fill in the tool brief for one real problem from your week. If it feels doable, the Torvi guides walk you through building it, step by step.
         </p>
         <a
-          href={`/quiz?intent=enrol&role=${quizRole}`}
-          className="mt-4 inline-flex items-center text-sm font-medium text-[#1D4ED8] hover:text-[#1e40af] transition-colors"
+          href="#pricing"
+          onClick={() => trackEvent("lp_cta_click", { location: `${location}_after_kit`, role: quizRole })}
+          className="mt-4 inline-flex items-center justify-center h-11 px-5 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors"
         >
-          Ready to enrol? Start the cohort →
+          See the guides — from €49 →
         </a>
+      </div>
+    );
+  }
+
+  if (variant === "hero") {
+    return (
+      <div>
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Work email"
+          required
+          className="sm:flex-1 h-11 px-3 text-sm rounded border border-[#E7E5E4] bg-white text-[#1C1917] placeholder-[#A8A29E] outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8]"
+        />
+        <button
+          type="submit"
+          disabled={status === "loading"}
+          className="h-11 px-5 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors disabled:opacity-60 whitespace-nowrap"
+        >
+          {status === "loading" ? "Sending…" : "Send me the free kit"}
+        </button>
+        </form>
+        {status === "error" && (
+          <p className="text-xs text-red-600 mt-2">Something went wrong. Try again.</p>
+        )}
+        <p className="text-xs text-[#78716C] mt-2">Free. No card required. We&apos;ll also send a few short emails about building with Claude. Unsubscribe any time.</p>
       </div>
     );
   }
@@ -65,7 +102,7 @@ export function RoleCapture({ roleLabel, quizRole }: Props) {
         Get the free {roleLabel} starter kit
       </p>
       <p className="text-sm text-[#78716C] leading-[1.7] mb-5">
-        Role-specific prompt pack, tool brief template, and a Week 1 worksheet. Sent to your inbox immediately.
+        Role-specific prompt pack, tool brief template, and a first-build worksheet. Sent to your inbox immediately.
       </p>
       <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
         <input
@@ -74,19 +111,20 @@ export function RoleCapture({ roleLabel, quizRole }: Props) {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Work email"
           required
-          className="flex-1 h-11 px-3 text-sm rounded border border-[#E7E5E4] bg-white text-[#1C1917] placeholder-[#A8A29E] outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8]"
+          className="sm:flex-1 h-11 px-3 text-sm rounded border border-[#E7E5E4] bg-white text-[#1C1917] placeholder-[#A8A29E] outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8]"
         />
         <button
           type="submit"
           disabled={status === "loading"}
           className="h-11 px-5 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors disabled:opacity-60 whitespace-nowrap"
         >
-          {status === "loading" ? "Sending…" : "Send it to me"}
+          {status === "loading" ? "Sending…" : "Send me the free kit"}
         </button>
       </form>
       {status === "error" && (
         <p className="text-xs text-red-600 mt-2">Something went wrong. Try again.</p>
       )}
+      <p className="text-xs text-[#78716C] mt-3">We&apos;ll also send a few short emails about building with Claude. Unsubscribe any time.</p>
     </div>
   );
 }

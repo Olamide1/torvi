@@ -22,7 +22,7 @@ export function Hero() {
             </h1>
 
             <p className="text-[1.0625rem] text-[#78716C] leading-[1.75] max-w-lg mb-8">
-              A guided build system for senior professionals. Buy and start immediately. The app guides your work week by week. Office hours unblock you. One shipped tool at the end.
+              Step-by-step build guides for senior professionals. Buy once, start immediately, go at your own pace. An AI coach unblocks you. One shipped tool at the end.
             </p>
 
             <div className="flex flex-col sm:flex-row items-start gap-3 mb-10">
@@ -45,7 +45,7 @@ export function Hero() {
 
             {/* Open enrolment strip */}
             <p className="text-sm text-[#78716C]">
-              Open enrolment &middot; Start immediately &middot; Weekly guided runs &middot; &euro;200 founding rate
+              Self-paced &middot; Start immediately &middot; From &euro;49, one-time
             </p>
           </div>
 

@@ -62,14 +62,14 @@ export default async function ResourcePage({ params }: Props) {
             <div>
               <p className="text-sm font-semibold text-[#1C1917]">Ready to build?</p>
               <p className="text-xs text-[#78716C] mt-0.5">
-                The full 4-week cohort is open at the founding rate.
+                Step-by-step guides for your role, from €49.
               </p>
             </div>
             <Link
-              href="/quiz?intent=enrol"
+              href="/enroll"
               className="shrink-0 inline-flex items-center h-10 px-5 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors"
             >
-              Enrol — €200
+              See the guides
             </Link>
           </div>
         </div>

@@ -1,5 +1,5 @@
 /**
- * Prompts used to generate the three kit resources via OpenAI.
+ * Prompts used to generate the free role kit resources (prompt pack, tool brief template, first-build worksheet) via OpenAI.
  * Called once from /api/admin/generate-resources.
  */
 
@@ -12,7 +12,7 @@ export const ROLES = [
 ];
 
 export function promptPackPrompt(role: typeof ROLES[number]): string {
-  return `You are writing a prompt pack for Torvi, a 4-week cohort where senior professionals ship an internal AI tool using Claude and Cursor.
+  return `You are writing a prompt pack for Torvi, self-paced build guides where senior professionals ship an internal AI tool using Claude.
 
 This prompt pack is for a ${role.label}. Their day-to-day work includes: ${role.work}.
 
@@ -24,6 +24,8 @@ Rules for every prompt:
 - Specify the exact output format (numbered list, table, bullet summary, etc.)
 - Be written for someone pasting into Claude chat — not the API, not code
 - Solve one specific repeating job, not a vague category
+- Be at least 4 sentences: name the situation, the exact things to extract or decide, any rules for messy input, and the output format
+- Include at least 3 different [BRACKETED] fields the user fills in (for example [PRODUCT AREA], [AUDIENCE], [DECISION NEEDED])
 - End with a single line: "Input: [paste your content here]"
 
 Rules for the pack as a whole:
@@ -42,7 +44,7 @@ Format each prompt as:
 Do not add introductions, summaries, or commentary between prompts. Just the 5 prompts.`;
 }
 
-export const toolBriefPrompt = `You are writing a tool brief template for Torvi, a 4-week cohort where senior professionals ship an internal AI tool.
+export const toolBriefPrompt = `You are writing a tool brief template for Torvi, self-paced build guides where senior professionals ship an internal AI tool using Claude.
 
 Before participants start building, they fill out a one-page tool brief that scopes their project. This template will be a Google Doc or Notion page they fill in directly.
 
@@ -52,7 +54,7 @@ Write the template with these 5 sections:
 2. Intended user — one name or one role title
 3. Inputs — the concrete items the tool needs to run
 4. Output — one specific thing the tool produces
-5. Done criteria — how they'll know it worked at the end of week 4
+5. Done criteria — how they'll know it worked when the tool is finished
 
 For each section include:
 - A one-line instruction telling them what to write
@@ -70,9 +72,9 @@ Rules:
 
 Format as clean markdown. Use ## for section headers. Do not add any preamble or closing commentary.`;
 
-export const weekOneWorksheetPrompt = `You are writing a Week 1 worksheet for Torvi, a 4-week cohort where senior professionals ship an internal AI tool using Claude and Cursor.
+export const weekOneWorksheetPrompt = `You are writing a first-build worksheet for Torvi, self-paced build guides where senior professionals ship an internal AI tool using Claude.
 
-Week 1 is about getting from a written tool brief to a working first prototype. This worksheet is completed before the participant opens Cursor. It is a reference document they fill in and return to during the week.
+This worksheet covers the first build stage: getting from a written tool brief to a working first prototype. This worksheet is completed before the participant starts building. It is a reference document they fill in and return to while they build.
 
 Write the worksheet with 3 sections:
 
@@ -84,9 +86,9 @@ Section 2 — Real test inputs
 A short prompt that forces them to name 5 real inputs from their actual job before building anything. Include a one-paragraph note on why clean or invented test data is a trap — specific, not generic.
 
 Section 3 — Failure prediction
-3 questions asking them to predict how their tool will fail before they run a single test. Purpose: build the habit of thinking about edge cases early. Questions should be specific — not "what could go wrong" but targeted at the three most common failure modes in week 1 builds.
+3 questions asking them to predict how their tool will fail before they run a single test. Purpose: build the habit of thinking about edge cases early. Questions should be specific — not "what could go wrong" but targeted at the three most common failure modes in first builds.
 
-End with a 4-item done checklist for the end of week 1.
+End with a 4-item done checklist for the end of the first build stage.
 
 Rules:
 - Tone is direct — this is a working document, not a course handout

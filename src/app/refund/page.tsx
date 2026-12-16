@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Refund Policy — Torvi",
-  description: "Torvi's refund and transfer policy for cohort enrolments.",
+  description: "Torvi's refund policy for guide purchases and membership.",
 };
 
 export default function RefundPage() {
@@ -30,14 +30,17 @@ export default function RefundPage() {
           <section>
             <h2 className="font-semibold mb-2">7-day refund window</h2>
             <p className="text-[#78716C]">
-              If you purchased a cohort enrolment and the cohort has not yet started, you can request a full refund within 7 days of your purchase date. No questions asked.
+              If you bought Guides or Guides + support, you can request a full refund within 7 days of your purchase date. No questions asked.
+            </p>
+            <p className="text-[#78716C] mt-2">
+              If you added support to Guides later (the upgrade), the same 7-day window applies to the upgrade, counted from the day you upgraded. A refund of the upgrade returns the upgrade payment only and your Guides access stays.
             </p>
           </section>
 
           <section>
-            <h2 className="font-semibold mb-2">Once the cohort starts</h2>
+            <h2 className="font-semibold mb-2">After 7 days</h2>
             <p className="text-[#78716C]">
-              Once your cohort run begins (Week 0 unlocked), refunds are no longer available. If you cannot continue for a documented reason, we will transfer your enrolment to a future cohort run at no additional cost. Transfer requests must be made before Week 2 begins.
+              After 7 days, refunds are no longer available. If something is wrong with your access or the guides, contact us and we will fix it.
             </p>
           </section>
 

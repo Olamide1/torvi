@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/mongodb";
 import { User } from "@/lib/db/models/User";
+import { verifySession } from "@/lib/auth/session";
 import "@/lib/db/models/Track";
 import "@/lib/db/models/Archetype";
 
@@ -11,6 +12,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     const user = await User.findById(id)
       .populate("trackId", "name slug description")
       .populate("archetypeId", "name slug description")
+      .select("-attribution -marketing") // internal marketing data is never exposed on this public route
       .lean();
     if (!user) return NextResponse.json({ error: "Not found" }, { status: 404 });
     return NextResponse.json({ user });
@@ -26,7 +28,11 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     await connectDB();
     const { id } = await params;
     const body = await req.json();
-    const user = await User.findByIdAndUpdate(id, { $set: body }, { new: true, runValidators: true }).lean();
+    // Anonymous callers may only change profile fields — never billing/learning state.
+    const allowed = ["archetypeId", "fullName", "timezone"] as const;
+    const patch: Record<string, unknown> = {};
+    for (const k of allowed) if (k in body) patch[k] = body[k];
+    const user = await User.findByIdAndUpdate(id, { $set: patch }, { new: true, runValidators: true }).lean();
     if (!user) return NextResponse.json({ error: "Not found" }, { status: 404 });
     return NextResponse.json({ user });
   } catch (err) {
@@ -36,6 +42,9 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
 export async function DELETE(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
+    // Nothing in the app calls this. Deleting a user is an admin action only.
+    const session = await verifySession();
+    if (!session?.isAdmin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     await connectDB();
     const { id } = await params;
     const user = await User.findByIdAndDelete(id).lean();

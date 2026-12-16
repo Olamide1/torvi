@@ -1,5 +1,6 @@
 "use client";
 
+import { attributionPayload } from "@/lib/attribution";
 import { useState } from "react";
 import { useQuiz } from "@/context/QuizContext";
 import { ROLE_OPTIONS } from "@/lib/types/quiz";
@@ -34,6 +35,7 @@ export function StepEmailCapture() {
           learningStatus: "lead",
           roleLabel: role?.label ?? "Torvi",
           quizRole: state.role,
+          ...attributionPayload(),
         }),
       });
       if (!res.ok) {
@@ -70,7 +72,7 @@ export function StepEmailCapture() {
           Your {role?.label ?? "role"} kit is ready.
         </h1>
         <p className="text-sm text-[#78716C] leading-[1.75]">
-          Enter your email and we&apos;ll send it while you finish the quiz — prompt pack, tool brief template, and a Week 1 worksheet matched to your role.
+          Enter your email and we&apos;ll send it while you finish the quiz — prompt pack, tool brief template, and a first-build worksheet matched to your role. We'll also send a few short follow-up emails about building with Claude; unsubscribe any time.
         </p>
       </div>
 
