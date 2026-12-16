@@ -6,9 +6,13 @@ import "@/lib/db/models/Archetype";
 import { sendKitEmail } from "@/lib/email";
 import { serverTrackLead } from "@/lib/conversions/server";
 import { sanitizeAttribution } from "@/lib/attribution-server";
+import { verifySession } from "@/lib/auth/session";
 
 export async function GET(req: Request) {
   try {
+    // Lists real users, so admins only. Nothing in the app calls this.
+    const session = await verifySession();
+    if (!session?.isAdmin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     await connectDB();
     const { searchParams } = new URL(req.url);
     const email = searchParams.get("email");
@@ -68,7 +72,9 @@ export async function POST(req: Request) {
       serverTrackLead(email, undefined, attribution?.last ?? attribution?.first).catch(() => {});
     }
 
-    return NextResponse.json({ user }, { status: isNew ? 201 : 200 });
+    // Public endpoint: return only the id, and the same status for new and existing emails,
+    // so it cannot be used to read someone's record or to check whether an email is registered.
+    return NextResponse.json({ user: { _id: user?._id } }, { status: 200 });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Failed to create user";
     return NextResponse.json({ error: msg }, { status: 500 });
