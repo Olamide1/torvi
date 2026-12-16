@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Accent } from "./Accent";
 
 const ROLES = [
   {
@@ -30,13 +31,13 @@ const ROLES = [
 
 export function RolePaths() {
   return (
-    <section id="paths" className="py-[120px] border-t border-[#E7E5E4] bg-[#FBF8F1]">
+    <section id="paths" className="py-20 md:py-24 border-t border-[#E7E5E4] bg-[#FBF8F1]">
       <div className="max-w-page mx-auto px-6 sm:px-10">
         <div className="grid lg:grid-cols-[280px_1fr] gap-16">
           <div>
             <p className="text-[11px] font-semibold text-[#B45309] uppercase tracking-[0.1em] mb-6">ROLE PATHS</p>
             <h2 className="text-[2.25rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-[1.15]">
-              Pick the tool. Follow the steps.
+              Pick the tool. <Accent>Follow the steps.</Accent>
             </h2>
             <p className="mt-4 text-[#78716C] leading-[1.75]">
               Each path has five guides for one specific tool, with prompts and templates written for your role.
@@ -63,6 +64,11 @@ export function RolePaths() {
                 {i < ROLES.length - 1 && <hr className="border-[#E7E5E4]" />}
               </div>
             ))}
+
+            <div className="mt-6 rounded-lg border border-dashed border-[#B45309]/40 bg-white/60 px-5 py-4 text-sm text-[#57534E] leading-[1.75]">
+              <span className="font-semibold text-[#1C1917]">Not for you if</span> you want to learn to code, explore AI with no goal in mind, or are not ready to build something real. This is a build guide, not a general AI course.{" "}
+              <Link href="/quiz" className="font-medium text-[#1D4ED8] underline underline-offset-2">Not sure? Take the 2-minute path selector.</Link>
+            </div>
           </div>
         </div>
       </div>

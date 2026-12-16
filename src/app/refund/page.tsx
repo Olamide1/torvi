@@ -65,7 +65,7 @@ export default function RefundPage() {
           <section>
             <h2 className="font-semibold mb-2">VAT invoices</h2>
             <p className="text-[#78716C]">
-              Stripe issues compliant VAT invoices automatically. If you need additional documentation for employer reimbursement, contact us and we will provide it.
+              You get an invoice by email after you pay. If you need a VAT number or other documentation for employer reimbursement, contact us and we will provide it.
             </p>
           </section>
 

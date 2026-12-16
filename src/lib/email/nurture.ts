@@ -100,7 +100,7 @@ export function nurtureEmail(step: 1 | 2 | 3, u: NurtureTarget): { subject: stri
       </ul>
       <p style="font-size:15px;font-weight:600;color:#16181D;margin:0 0 6px">Guides + support, €79</p>
       <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 16px">Everything above, plus email support with a reply within 2 working days, and peer matching on request.</p>
-      <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 20px">One-time payment (plus VAT), lifetime access. If it is not for you, ask within 7 days and you get a full refund.</p>
+      <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 20px">One-time payment, lifetime access. If it is not for you, ask within 7 days and you get a full refund.</p>
       <a href="${url}/enroll?role=${encodeURIComponent(u.quizRole ?? "")}" ${BTN}>See the guides</a>
       <p style="font-size:13px;color:#7B8391;line-height:1.5;margin:20px 0 0">Not now? No problem. Your kit links keep working.</p>`, u.email),
   };
@@ -144,7 +144,7 @@ export function supportOfferEmail(u: { email: string; name?: string }): { subjec
         <li>Email support with a reply within 2 working days</li>
         <li>Peer matching, if you would like someone to build alongside</li>
       </ul>
-      <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 20px">One-time payment (plus VAT). The same 7-day refund applies to the upgrade. The AI coach in your hub stays free either way.</p>
+      <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 20px">One-time payment. The same 7-day refund applies to the upgrade. The AI coach in your hub stays free either way.</p>
       <a href="${url}/hub" ${BTN}>Add support, €30</a>
       <p style="font-size:13px;color:#7B8391;line-height:1.5;margin:20px 0 0">You will find the button at the top of your hub. If you are all set, ignore this.</p>`, u.email),
   };

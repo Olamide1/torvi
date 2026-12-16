@@ -40,7 +40,7 @@ export function OutputTracker({ learner, curriculum }: OutputTrackerProps) {
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-sm font-medium text-[#16181D]">Week {week.week}</span>
+                  <span className="text-sm font-medium text-[#16181D]">Step {week.week + 1}</span>
                   <span className="text-sm text-[#4A4F59]">{week.outcome}</span>
                   {isCurrent && (
                     <span className="text-xs font-medium text-[#2F5BFF] bg-[#E6EDFF] px-2 py-0.5 rounded-full">

@@ -46,7 +46,7 @@ const INCLUDED = [
   "A step-by-step guide for every step, written for your role, with the exact prompts, checklists, and the mistakes people usually make",
   "An AI coach inside the app for when you get stuck",
   "A certificate when you ship",
-  "VAT invoice included",
+  "Invoice by email",
   "Support plan (€79): direct email support with a reply within 2 working days, plus peer matching on request",
 ];
 

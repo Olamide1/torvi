@@ -1,6 +1,7 @@
+import { Accent } from "./Accent";
 export function WhyTorvi() {
   return (
-    <section id="how-it-works" className="py-[120px] border-t border-[#E7E5E4] bg-[#FBF8F1]">
+    <section id="how-it-works" className="py-20 md:py-24 border-t border-[#E7E5E4] bg-[#FBF8F1]">
       <div className="max-w-page mx-auto px-6 sm:px-10">
         <p className="text-[11px] font-semibold text-[#B45309] uppercase tracking-[0.1em] mb-12">
           THE PROBLEM
@@ -42,7 +43,7 @@ export function WhyTorvi() {
           {/* Right: how Torvi works */}
           <div className="lg:pt-9">
             <h2 className="text-[2.25rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-[1.15] mb-8">
-              How Torvi works
+              How it <Accent>actually</Accent> works
             </h2>
 
             <div className="space-y-0">

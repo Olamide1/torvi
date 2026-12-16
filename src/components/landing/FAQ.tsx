@@ -1,5 +1,7 @@
 "use client";
 
+import { Accent } from "./Accent";
+
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
@@ -35,7 +37,7 @@ const FAQS = [
   },
   {
     q: "Can I get a VAT invoice?",
-    a: "Yes. Stripe issues compliant VAT invoices automatically. If you need additional documentation for employer reimbursement, we provide it.",
+    a: "Yes. You get an invoice by email after you pay. If you need a VAT number or other paperwork for employer reimbursement, contact us and we will provide it.",
   },
   {
     q: "What is the difference between Guides and Guides + support?",
@@ -51,13 +53,13 @@ export function FAQ() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="py-[120px] border-t border-[#E7E5E4] bg-white">
+    <section id="faq" className="py-20 md:py-24 border-t border-[#E7E5E4] bg-white">
       <div className="max-w-page mx-auto px-6 sm:px-10">
         <div className="grid lg:grid-cols-[280px_1fr] gap-16">
           <div>
             <p className="text-[11px] font-semibold text-[#B45309] uppercase tracking-[0.1em] mb-6">FAQ</p>
             <h2 className="text-[2.25rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-[1.15] mb-4">
-              Common questions
+              Common <Accent>questions</Accent>
             </h2>
             <p className="text-sm text-[#78716C] leading-[1.75]">
               Anything else?{" "}

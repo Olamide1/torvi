@@ -105,7 +105,7 @@ export async function handleFinalArtifactApproved(
  * Sets them to "stalled" and sends a check-in email.
  * Called by the /api/cron/check-stalls endpoint.
  */
-export async function runStallCheck(): Promise<{ stalled: number; emails: number }> {
+export async function runStallCheck(dry = false): Promise<{ stalled: number; emails: number; wouldEmail?: number }> {
   const STALL_DAYS = 7;
   const cutoff = new Date(Date.now() - STALL_DAYS * 24 * 60 * 60 * 1000);
 
@@ -125,7 +125,11 @@ export async function runStallCheck(): Promise<{ stalled: number; emails: number
   const stalledUsers = await User.find({
     learningStatus: { $in: activeStatuses },
     updatedAt: { $lt: cutoff },
+    "marketing.unsubscribed": { $ne: true },
+    email: { $not: /@example\.com$/i },
   }).lean();
+
+  if (dry) return { stalled: 0, emails: 0, wouldEmail: stalledUsers.length };
 
   let emailsSent = 0;
 

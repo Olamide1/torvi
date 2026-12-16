@@ -20,10 +20,10 @@ import { ARCHETYPE_CURRICULUM } from "@/lib/seed/curriculum-archetypes";
 export async function POST(req: Request) {
   // Auth check — require SEED_TOKEN in production
   const seedToken = process.env.SEED_TOKEN;
-  if (seedToken) {
+  if (seedToken || process.env.NODE_ENV === "production") {
     const auth = req.headers.get("Authorization") ?? "";
     const token = auth.replace(/^Bearer\s+/i, "");
-    if (token !== seedToken) {
+    if (!seedToken || token !== seedToken) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
   }

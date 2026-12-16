@@ -31,6 +31,7 @@ export async function POST() {
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
   const checkout = await getStripe().checkout.sessions.create({
     mode: "payment",
+    invoice_creation: { enabled: true },
     line_items: [{ price, quantity: 1 }],
     customer: user.stripeCustomerId ?? undefined,
     customer_email: user.stripeCustomerId ? undefined : user.email,

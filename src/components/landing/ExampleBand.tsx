@@ -16,13 +16,22 @@ export function ExampleBand() {
               Paste in a request and it works out the owner, how urgent it is, and what is missing. This is the kind of tool the guides walk you through building. It is a worked example made by the Torvi team with Claude, not a customer result. Try it with sample data.
             </p>
           </div>
-          <HomeCta
-            href="/examples/project-intake"
-            location="example_band"
-            className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium rounded bg-[#1C1917] text-white hover:bg-black transition-colors whitespace-nowrap min-h-[44px]"
-          >
-            Try the working tool →
-          </HomeCta>
+          <div className="flex flex-col gap-2.5">
+            <HomeCta
+              href="/examples/project-intake"
+              location="example_band"
+              className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium rounded bg-[#1C1917] text-white hover:bg-black transition-colors whitespace-nowrap min-h-[44px]"
+            >
+              Try the working tool →
+            </HomeCta>
+            <HomeCta
+              href="/sample-guide"
+              location="example_band_sample_guide"
+              className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium rounded border border-[#1C1917]/25 text-[#1C1917] hover:bg-white transition-colors whitespace-nowrap min-h-[44px]"
+            >
+              Read a free guide →
+            </HomeCta>
+          </div>
         </div>
       </div>
     </section>

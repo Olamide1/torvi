@@ -1,3 +1,4 @@
+import { Accent } from "./Accent";
 export function WhatYouLeaveWith() {
   const outcomes = [
     {
@@ -19,7 +20,7 @@ export function WhatYouLeaveWith() {
   ];
 
   return (
-    <section className="py-[120px] bg-[#1C1917]">
+    <section className="py-20 md:py-24 bg-[#1C1917]">
       <div className="max-w-page mx-auto px-6 sm:px-10">
         <p className="text-[11px] font-semibold text-[#F59E0B] uppercase tracking-[0.1em] mb-10">
           ON COMPLETION
@@ -29,7 +30,7 @@ export function WhatYouLeaveWith() {
           {/* Outcomes grid */}
           <div>
             <h2 className="text-[2.25rem] font-semibold text-white tracking-[-0.03em] leading-[1.15] mb-10">
-              What you leave with
+              What you <Accent dark>leave with</Accent>
             </h2>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">

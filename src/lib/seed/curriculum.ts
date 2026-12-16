@@ -47,7 +47,7 @@ const PM_CURRICULUM: GuideData[] = [
     weekId: 0,
     trackSlug: "product-pm",
     purpose:
-      "Lock down exactly what PM work you're going to automate before touching any tools. The brief is your north star for the next four weeks.",
+      "Lock down exactly what PM work you're going to automate before touching any tools. The brief is your north star for the rest of the build.",
     estimatedTimeMinutes: 90,
     expectedOutput:
       "One-page tool brief: problem statement, intended user, inputs, outputs, and done criteria — scoped to one repeating PM task.",
@@ -66,11 +66,11 @@ const PM_CURRICULUM: GuideData[] = [
       "Intended user is named — you, or one specific PM/EM/designer by name",
       "Inputs are listed as concrete items (interview transcripts, a PRD doc, a Linear export, a Slack thread)",
       "Output is one specific deliverable — a synthesis doc, a formatted spec section, a meeting brief — not a dashboard",
-      "Done criteria is measurable — you will know in week 4 whether this worked",
+      "Done criteria is measurable — you will know at the end whether this worked",
     ],
     contentBody: `## Why this matters
 
-Most cohort members who don't finish fail here — not in week 4. PMs especially tend to pick something too broad ("a roadmap tool") because their job is broad. This week's only job is to find the one recurring task under that broad job title that eats real hours, and scope a tool to just that.
+Most people who don't finish fail here — not at the final step. PMs especially tend to pick something too broad ("a roadmap tool") because their job is broad. This step's only job is to find the one recurring task under that broad job title that eats real hours, and scope a tool to just that.
 
 ## Where PM tools usually live
 
@@ -136,7 +136,7 @@ Review the output. Edit every sentence until it's accurate and specific enough t
       },
       {
         order: 4,
-        instruction: "Define the output format and your done criteria — how you'll know in week 4 this actually saved you time.",
+        instruction: "Define the output format and your done criteria — how you will know at the end that this actually saved you time.",
         expectedAction: "Write the specific output format and a measurable done criterion",
         expectedResult: "One output description and one done criterion with a number or observable behaviour in it.",
         commonErrorNote: "'Saves 45 minutes per review cycle' is measurable. 'Makes prep easier' is not.",
@@ -145,9 +145,9 @@ Review the output. Edit every sentence until it's accurate and specific enough t
       },
       {
         order: 5,
-        instruction: "Post your brief in the cohort Slack. Read two other briefs — PM or otherwise — and leave one piece of feedback on each.",
+        instruction: "Share your brief with your team. Read two other briefs — PM or otherwise — and leave one piece of feedback on each.",
         expectedAction: "Post the completed brief and give feedback on two others",
-        expectedResult: "Your brief is visible to the cohort and you've responded to two others.",
+        expectedResult: "Your brief is shared with a colleague, and you have noted their feedback.",
         commonErrorNote: "If your brief isn't perfect, post a draft anyway — feedback on a rough draft beats a week of solo editing.",
         aiHintRef: "",
         completionRule: "manual",
@@ -180,7 +180,7 @@ Review the output. Edit every sentence until it's accurate and specific enough t
       "You have fixed the single most important problem",
       "You can show a PM peer the output in 2 minutes and they understand it immediately",
     ],
-    contentBody: `## What "working" means this week
+    contentBody: `## What "working" means at this step
 
 Working means: you feed it a real interview transcript, Linear export, or meeting recording, and it produces a synthesis, brief, or summary you'd actually send to a peer. Not perfect — useful enough that you look at it and think "this is the right structure" or "this is wrong, and I know exactly why."
 
@@ -217,7 +217,7 @@ After 10 runs you'll know what the prompt handles well, what it consistently mis
 
 Paste the full error into Cursor: "This error appeared when I ran the code. What's wrong and how do I fix it?" Most first-run errors are dependency or path issues, not logic problems — Cursor fixes these in one or two messages.
 
-## What not to do this week
+## What not to do at this step
 
 Don't spend time on: a polished UI, handling every possible transcript format, or synthesising more themes than actually matter. Spend time on: getting the synthesis structure right on your messiest real input.`,
     steps: [
@@ -226,7 +226,7 @@ Don't spend time on: a polished UI, handling every possible transcript format, o
         instruction: "Set up your environment: install Cursor, get a Claude API key from console.anthropic.com, and create a project folder with a .env file.",
         expectedAction: "Cursor installed, API key in .env, project folder ready",
         expectedResult: "You can open Cursor and start a conversation with the agent.",
-        commonErrorNote: "If you're stuck on setup for more than 30 minutes, post in the cohort Slack with a screenshot. Don't lose a day to environment problems.",
+        commonErrorNote: "If you are stuck on setup for more than 30 minutes, ask the AI coach in your hub and include a screenshot of the error. Don't lose a day to environment problems.",
         aiHintRef: "",
         completionRule: "manual",
       },
@@ -261,16 +261,16 @@ Don't spend time on: a polished UI, handling every possible transcript format, o
         order: 5,
         instruction: "Fix the single most important problem from your 10 tests. Retest.",
         expectedAction: "Fix the top problem and retest",
-        expectedResult: "The main failure mode is reduced or eliminated; new ones are noted for week 2.",
+        expectedResult: "The main failure mode is reduced or eliminated; new ones are noted for the next step.",
         commonErrorNote: "Change one thing at a time — otherwise you won't know what fixed it.",
         aiHintRef: "Ask Claude: 'Here's my prompt and an output that missed a key theme. What part of the prompt caused this?'",
         completionRule: "manual",
       },
       {
         order: 6,
-        instruction: "Record a 2-minute screen recording of the tool running on a real transcript or export. Post it in the cohort Slack.",
+        instruction: "Record a 2-minute screen recording of the tool running on a real transcript or export. Share it with your team.",
         expectedAction: "Record and share a 2-minute demo",
-        expectedResult: "The cohort can see your tool working on a real PM input.",
+        expectedResult: "A colleague can see your tool working on a real PM input.",
         commonErrorNote: "Rough is fine — post it anyway.",
         aiHintRef: "",
         completionRule: "manual",
@@ -304,7 +304,7 @@ Don't spend time on: a polished UI, handling every possible transcript format, o
     ],
     contentBody: `## The usability test — do this first
 
-Ask a PM peer, EM, or designer to run your tool on their own transcript, export, or meeting notes. Give them no instructions. Watch what happens — where do they get stuck, what do they expect that doesn't happen, what's the first question they ask? Don't answer — write it down. That list is your week 2 work.
+Ask a PM peer, EM, or designer to run your tool on their own transcript, export, or meeting notes. Give them no instructions. Watch what happens — where do they get stuck, what do they expect that doesn't happen, what's the first question they ask? Don't answer — write it down. That list is your next step's work.
 
 ## The friction audit
 
@@ -323,7 +323,7 @@ Fix only the one problem most likely to stop someone using this weekly. Then tes
 
 ## Testing with real research/meeting data
 
-Test on four cases: your most typical transcript, your shortest one, your longest (a 90-minute session), and one with a format quirk — multiple speakers unlabelled, a recording that cuts out, notes with half the fields missing. If it breaks on any, fix before week 3.
+Test on four cases: your most typical transcript, your shortest one, your longest (a 90-minute session), and one with a format quirk — multiple speakers unlabelled, a recording that cuts out, notes with half the fields missing. If it breaks on any, fix it before you move on.
 
 ## Handling failure gracefully
 
@@ -376,9 +376,9 @@ What happens on an incomplete transcript, or when Claude misses a theme? Your to
       },
       {
         order: 6,
-        instruction: "Record a 3–5 minute Loom walking through the tool with your instructions. Post it in the cohort Slack alongside the tool link.",
+        instruction: "Record a 3–5 minute Loom walking through the tool with your instructions. Share it with your team alongside the tool link.",
         expectedAction: "Record a Loom and share it",
-        expectedResult: "Cohort members can understand and access your tool from the Slack post alone.",
+        expectedResult: "A colleague can understand and open your tool from your message alone.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -408,7 +408,7 @@ What happens on an incomplete transcript, or when Claude misses a theme? Your to
       "You documented everything you heard, including what you disagree with",
       "You made one change directly based on the feedback",
       "You can explain what the tool does in three sentences to a non-PM",
-      "You attended or watched the peer review workshop",
+      "You asked two colleagues to try your tool",
     ],
     contentBody: `## Why feedback scares most people
 
@@ -433,24 +433,24 @@ Don't defend the tool. Write everything down.
 
 Sort into: real blockers (would stop regular use), nice-to-haves, and misunderstandings (better instructions would fix them). Fix one real blocker. Rewrite one instruction that caused confusion. Ignore nice-to-haves until after you ship.
 
-## Office hours this week
+## Get unstuck with the coach
 
-Bring your feedback list with a specific question: "I got this note about missed themes on long transcripts — fix the prompt or add a length check?"
+Take your feedback list to the AI coach with a specific question: "I got this note about missed themes on long transcripts — fix the prompt or add a length check?"
 
-## The peer review workshop
+## Get two colleagues to try it
 
-Review two other cohort members' tools; two review yours. Prepare: make sure your tool runs on an input you didn't write, write a one-paragraph plain description, and have a real input ready.
+Have two colleagues try your tool, and write down where they get stuck. Prepare: make sure your tool runs on an input you didn't write, write a one-paragraph plain description, and have a real input ready.
 
 ## The confidence test
 
-By end of week you should be able to say: "This tool synthesises interview transcripts into themed docs. It works reliably on 90-minute sessions. Two PMs have used it and both got something they could act on." If you can say that, you're ready for week 4.`,
+By the end of this step you should be able to say: "This tool synthesises interview transcripts into themed docs. It works reliably on 90-minute sessions. Two PMs have used it and both got something they could act on." If you can say that, you're ready to ship.`,
     steps: [
       {
         order: 1,
-        instruction: "Identify two PMs, EMs, or designers who'd actually use this. They don't need to be in the cohort. Book 20 minutes each.",
+        instruction: "Identify two PMs, EMs, or designers who'd actually use this. They do not need to be on your team. Book 20 minutes each.",
         expectedAction: "Book two 20-minute feedback sessions",
         expectedResult: "Two sessions scheduled with people who have this problem.",
-        commonErrorNote: "If you can't find two outside the cohort, use two cohort members — but they must run it on their own input, not yours.",
+        commonErrorNote: "If you can only find one person, that is fine — but they must run it on their own input, not yours.",
         aiHintRef: "",
         completionRule: "manual",
       },
@@ -467,7 +467,7 @@ By end of week you should be able to say: "This tool synthesises interview trans
         order: 3,
         instruction: "Sort feedback into blockers, nice-to-haves, misunderstandings. Pick the one blocker most likely to prevent regular use.",
         expectedAction: "Categorise feedback and identify the top blocker",
-        expectedResult: "A clear decision on what you're fixing this week.",
+        expectedResult: "A clear decision on what you are fixing right now.",
         commonErrorNote: "All-positive feedback usually means you asked the wrong people or they were being polite — ask directly what would stop them using it.",
         aiHintRef: "Ask Claude: 'Here's my feedback. Help me sort real blockers from nice-to-haves for a PM tool.'",
         completionRule: "manual",
@@ -477,15 +477,15 @@ By end of week you should be able to say: "This tool synthesises interview trans
         instruction: "Fix the top blocker. Retest with one of your original reviewers.",
         expectedAction: "Implement one change and verify it with a reviewer",
         expectedResult: "The blocker is resolved and the reviewer confirms it.",
-        commonErrorNote: "If the fix introduces a new problem, note it for the handoff doc rather than chasing it into week 4.",
+        commonErrorNote: "If the fix introduces a new problem, note it for the handoff doc rather than chasing it into the final step.",
         aiHintRef: "",
         completionRule: "manual",
       },
       {
         order: 5,
-        instruction: "Attend or watch the peer review workshop replay. Review two other cohort members' tools.",
-        expectedAction: "Participate in peer review",
-        expectedResult: "You've reviewed two tools and posted notes in the Slack thread.",
+        instruction: "Ask two colleagues to try your tool on their own real input, without your help. Have two colleagues try your tool.",
+        expectedAction: "Get feedback from two colleagues",
+        expectedResult: "Two colleagues have tried your tool and you have written down where they got stuck.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -514,7 +514,7 @@ By end of week you should be able to say: "This tool synthesises interview trans
       "The tool lives somewhere permanent, not your local machine",
       "A PM colleague can find and run it without your help",
       "The handoff doc includes a real transcript/export example and its output",
-      "The Loom demo is recorded and shared in #ships",
+      "The Loom demo is recorded and shared with your team",
       "Certification submitted via the hub",
     ],
     contentBody: `## What shipping actually means
@@ -537,9 +537,9 @@ One page, three sections. **What it does:** one paragraph — what research/meet
 
 5-minute Loom, no script needed: (30s) the problem and who it's for, (2 min) live demo on a real transcript, (1 min) what you'd build next, (1 min) what surprised you. One take, maybe two.
 
-## Step 4 — Share in Slack
+## Step 4 — Share it
 
-Post in #ships: tool name, one sentence on what it does, the link, the Loom.
+Send it to your team or a few colleagues: tool name, one sentence on what it does, the link, the Loom.
 
 ## Step 5 — Submit for certification
 
@@ -547,7 +547,7 @@ Use the submit button in your hub. Reviewed within 48 hours against: runs on rea
 
 ## What comes next
 
-You now know how to scope a research or planning problem, prompt Claude for synthesis work, build it, and get it in front of real users — a repeatable skill for every future PM tool. Torvi membership covers what's next: peer reviews, templates for your next build, future cohort workshops.`,
+You now know how to scope a research or planning problem, prompt Claude for synthesis work, build it, and get it in front of real users — a repeatable skill for every future PM tool. Your guides stay open, so you can run the same five steps on your next tool.`,
     steps: [
       {
         order: 1,
@@ -578,9 +578,9 @@ You now know how to scope a research or planning problem, prompt Claude for synt
       },
       {
         order: 4,
-        instruction: "Post in #ships: tool name, one-sentence description, tool link, Loom link.",
+        instruction: "Share with your team: tool name, one-sentence description, tool link, Loom link.",
         expectedAction: "Post your ship announcement",
-        expectedResult: "Your tool is visible to the full cohort.",
+        expectedResult: "Your tool is shared with at least one colleague.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -609,7 +609,7 @@ const OPS_CURRICULUM: GuideData[] = [
     slug: "ops-week-0-define",
     weekId: 0,
     trackSlug: "ops-workflow",
-    purpose: "Lock down exactly which ops task you're automating before touching any tools. The brief is your north star for the next four weeks.",
+    purpose: "Lock down exactly which ops task you're automating before touching any tools. The brief is your north star for the rest of the build.",
     estimatedTimeMinutes: 90,
     expectedOutput: "One-page tool brief: problem statement, intended user, inputs, outputs, and done criteria — scoped to one repeating ops task.",
     guideType: "setup",
@@ -627,11 +627,11 @@ const OPS_CURRICULUM: GuideData[] = [
       "Intended user is named — you, or one specific ops teammate by name",
       "Inputs are listed as concrete items (an email inbox, a ticket export, a spreadsheet)",
       "Output is one specific deliverable — a triaged list, a formatted report, a routing decision — not a dashboard",
-      "Done criteria is measurable — you will know in week 4 whether this worked",
+      "Done criteria is measurable — you will know at the end whether this worked",
     ],
     contentBody: `## Why this matters
 
-Most cohort members who don't finish fail here — not in week 4. Ops work touches everything, so it's tempting to scope "fix our whole intake process." This week's only job is to find the one recurring task that eats real hours and scope a tool to just that.
+Most people who don't finish fail here — not at the final step. Ops work touches everything, so it's tempting to scope "fix our whole intake process." This step's only job is to find the one recurring task that eats real hours and scope a tool to just that.
 
 ## Where ops tools usually live
 
@@ -694,7 +694,7 @@ Edit every sentence until it's accurate and specific enough that a colleague cou
       },
       {
         order: 4,
-        instruction: "Define the output format and your done criteria — how you'll know in week 4 this actually saved you time.",
+        instruction: "Define the output format and your done criteria — how you will know at the end that this actually saved you time.",
         expectedAction: "Write the specific output format and a measurable done criterion",
         expectedResult: "One output description and one done criterion with a number in it.",
         commonErrorNote: "'Cuts triage time by an hour a day' is measurable. 'Makes intake smoother' is not.",
@@ -703,9 +703,9 @@ Edit every sentence until it's accurate and specific enough that a colleague cou
       },
       {
         order: 5,
-        instruction: "Post your brief in the cohort Slack. Read two other briefs and leave one piece of feedback on each.",
+        instruction: "Share your brief with your team. Read two other briefs and leave one piece of feedback on each.",
         expectedAction: "Post the completed brief and give feedback on two others",
-        expectedResult: "Your brief is visible to the cohort and you've responded to two others.",
+        expectedResult: "Your brief is shared with a colleague, and you have noted their feedback.",
         commonErrorNote: "Post a draft if it's not ready — feedback on a rough draft beats a week of solo editing.",
         aiHintRef: "",
         completionRule: "manual",
@@ -737,7 +737,7 @@ Edit every sentence until it's accurate and specific enough that a colleague cou
       "You have fixed the single most important problem",
       "You can show an ops colleague the output in 2 minutes and they trust it",
     ],
-    contentBody: `## What "working" means this week
+    contentBody: `## What "working" means at this step
 
 Working means: you feed it a real batch of tickets, emails, or source data, and it produces a triaged list, report, or routing decision you'd actually act on. Not perfect — useful enough that you can look at it and say "this is right" or "this is wrong, and I know why."
 
@@ -771,7 +771,7 @@ Run it on 10 real tickets or a real week of data — including the ambiguous, ha
 
 Paste the full error into Cursor: "This error appeared when I ran the code. What's wrong and how do I fix it?" Most first-run errors are dependency or path issues, fixed in one or two messages.
 
-## What not to do this week
+## What not to do at this step
 
 Don't spend time on: handling every possible category, a polished dashboard, or configuration options nobody asked for. Spend time on: getting triage/routing right on your messiest real tickets.`,
     steps: [
@@ -780,7 +780,7 @@ Don't spend time on: handling every possible category, a polished dashboard, or 
         instruction: "Set up your environment: install Cursor, get a Claude API key from console.anthropic.com, and create a project folder with a .env file.",
         expectedAction: "Cursor installed, API key in .env, project folder ready",
         expectedResult: "You can open Cursor and start a conversation with the agent.",
-        commonErrorNote: "If you're stuck more than 30 minutes, post in the cohort Slack with a screenshot. Don't lose a day to setup.",
+        commonErrorNote: "If you are stuck on setup for more than 30 minutes, ask the AI coach in your hub and include a screenshot of the error. Don't lose a day to setup.",
         aiHintRef: "",
         completionRule: "manual",
       },
@@ -815,16 +815,16 @@ Don't spend time on: handling every possible category, a polished dashboard, or 
         order: 5,
         instruction: "Fix the single most important problem from your 10 tests. Retest.",
         expectedAction: "Fix the top problem and retest",
-        expectedResult: "The main failure mode is reduced or eliminated; new ones noted for week 2.",
+        expectedResult: "The main failure mode is reduced or eliminated; new ones noted for the next step.",
         commonErrorNote: "Change one thing at a time so you know what actually fixed it.",
         aiHintRef: "Ask Claude: 'Here's my prompt and a ticket it misrouted. What part of the rules caused this?'",
         completionRule: "manual",
       },
       {
         order: 6,
-        instruction: "Record a 2-minute screen recording of the tool running on real tickets or data. Post it in the cohort Slack.",
+        instruction: "Record a 2-minute screen recording of the tool running on real tickets or data. Share it with your team.",
         expectedAction: "Record and share a 2-minute demo",
-        expectedResult: "The cohort can see your tool working on real ops input.",
+        expectedResult: "A colleague can see your tool working on real ops input.",
         commonErrorNote: "Rough is fine — post it anyway.",
         aiHintRef: "",
         completionRule: "manual",
@@ -858,7 +858,7 @@ Don't spend time on: handling every possible category, a polished dashboard, or 
     ],
     contentBody: `## The usability test — do this first
 
-Ask an ops colleague to run your tool on their own tickets or report data. Give no instructions. Watch where they get stuck, what they expect that doesn't happen, and their first question. Don't answer — write it down. That's your week 2 work.
+Ask an ops colleague to run your tool on their own tickets or report data. Give no instructions. Watch where they get stuck, what they expect that doesn't happen, and their first question. Don't answer — write it down. That is your next step's work.
 
 ## The friction audit
 
@@ -877,7 +877,7 @@ Fix only the one problem most likely to stop daily or weekly use. Then retest. D
 
 ## Testing with real ops data
 
-Test on: a typical day's ticket volume, a light day, a heavy day, and a batch with a format quirk (a ticket with no category field, an email forwarded three times). If it breaks on any, fix before week 3.
+Test on: a typical day's ticket volume, a light day, a heavy day, and a batch with a format quirk (a ticket with no category field, an email forwarded three times). If it breaks on any, fix it before you move on.
 
 ## Handling failure gracefully
 
@@ -930,9 +930,9 @@ What happens on a ticket that doesn't fit any category, or a report source that'
       },
       {
         order: 6,
-        instruction: "Record a 3–5 minute Loom walking through the tool with your instructions. Post it in the cohort Slack alongside the tool link.",
+        instruction: "Record a 3–5 minute Loom walking through the tool with your instructions. Share it with your team alongside the tool link.",
         expectedAction: "Record a Loom and share it",
-        expectedResult: "Cohort members can understand and access your tool from the Slack post alone.",
+        expectedResult: "A colleague can understand and open your tool from your message alone.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -962,7 +962,7 @@ What happens on a ticket that doesn't fit any category, or a report source that'
       "You documented everything you heard, including what you disagree with",
       "You made one change directly based on the feedback",
       "You can explain what the tool does in three sentences to someone outside ops",
-      "You attended or watched the peer review workshop",
+      "You asked two colleagues to try your tool",
     ],
     contentBody: `## Why feedback scares most people
 
@@ -987,24 +987,24 @@ Don't defend the tool. Write everything down.
 
 Sort into: real blockers (would stop daily use), nice-to-haves, and misunderstandings (better instructions would fix them). Fix one real blocker. Rewrite one instruction that caused confusion. Ignore nice-to-haves until after you ship.
 
-## Office hours this week
+## Get unstuck with the coach
 
-Bring your feedback list with a specific question: "I got this note about a category it keeps missing — fix the prompt rules or flag it for review instead?"
+Take your feedback list to the AI coach with a specific question: "I got this note about a category it keeps missing — fix the prompt rules or flag it for review instead?"
 
-## The peer review workshop
+## Get two colleagues to try it
 
-Review two other cohort members' tools; two review yours. Prepare: make sure your tool runs on tickets you didn't write, write a one-paragraph plain description, have a real batch ready.
+Have two colleagues try your tool, and write down where they get stuck. Prepare: make sure your tool runs on tickets you didn't write, write a one-paragraph plain description, have a real batch ready.
 
 ## The confidence test
 
-By end of week: "This tool triages support tickets into 4 categories with routing suggestions. It works reliably on a normal day's volume. Two colleagues have used it and both trusted the output." If you can say that, you're ready for week 4.`,
+By end of week: "This tool triages support tickets into 4 categories with routing suggestions. It works reliably on a normal day's volume. Two colleagues have used it and both trusted the output." If you can say that, you're ready to ship.`,
     steps: [
       {
         order: 1,
-        instruction: "Identify two ops colleagues who'd actually use this. They don't need to be in the cohort. Book 20 minutes each.",
+        instruction: "Identify two ops colleagues who'd actually use this. They do not need to be on your team. Book 20 minutes each.",
         expectedAction: "Book two 20-minute feedback sessions",
         expectedResult: "Two sessions scheduled with people who have this problem.",
-        commonErrorNote: "If you can't find two outside the cohort, use two cohort members — but they must run it on their own data, not yours.",
+        commonErrorNote: "If you can only find one person, that is fine — but they must run it on their own data, not yours.",
         aiHintRef: "",
         completionRule: "manual",
       },
@@ -1021,7 +1021,7 @@ By end of week: "This tool triages support tickets into 4 categories with routin
         order: 3,
         instruction: "Sort feedback into blockers, nice-to-haves, misunderstandings. Pick the one blocker most likely to prevent daily use.",
         expectedAction: "Categorise feedback and identify the top blocker",
-        expectedResult: "A clear decision on what you're fixing this week.",
+        expectedResult: "A clear decision on what you are fixing right now.",
         commonErrorNote: "All-positive feedback usually means the wrong people or politeness — ask directly what would stop them.",
         aiHintRef: "Ask Claude: 'Here's my feedback. Help me sort real blockers from nice-to-haves for an ops triage tool.'",
         completionRule: "manual",
@@ -1031,15 +1031,15 @@ By end of week: "This tool triages support tickets into 4 categories with routin
         instruction: "Fix the top blocker. Retest with one of your original reviewers.",
         expectedAction: "Implement one change and verify it with a reviewer",
         expectedResult: "The blocker is resolved and the reviewer confirms it.",
-        commonErrorNote: "If the fix introduces a new problem, note it for the handoff doc rather than chasing it into week 4.",
+        commonErrorNote: "If the fix introduces a new problem, note it for the handoff doc rather than chasing it into the final step.",
         aiHintRef: "",
         completionRule: "manual",
       },
       {
         order: 5,
-        instruction: "Attend or watch the peer review workshop replay. Review two other cohort members' tools.",
-        expectedAction: "Participate in peer review",
-        expectedResult: "You've reviewed two tools and posted notes in the Slack thread.",
+        instruction: "Ask two colleagues to try your tool on their own real input, without your help. Have two colleagues try your tool.",
+        expectedAction: "Get feedback from two colleagues",
+        expectedResult: "Two colleagues have tried your tool and you have written down where they got stuck.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -1068,7 +1068,7 @@ By end of week: "This tool triages support tickets into 4 categories with routin
       "The tool lives somewhere permanent, not your local machine",
       "An ops colleague can find and run it without your help",
       "The handoff doc includes a real ticket/report example and its output",
-      "The Loom demo is recorded and shared in #ships",
+      "The Loom demo is recorded and shared with your team",
       "Certification submitted via the hub",
     ],
     contentBody: `## What shipping actually means
@@ -1091,9 +1091,9 @@ One page, three sections. **What it does:** one paragraph — what ops problem i
 
 5-minute Loom: (30s) the problem and who it's for, (2 min) live demo on real tickets or data, (1 min) what you'd build next, (1 min) what surprised you. One take, maybe two.
 
-## Step 4 — Share in Slack
+## Step 4 — Share it
 
-Post in #ships: tool name, one sentence on what it does, the link, the Loom.
+Send it to your team or a few colleagues: tool name, one sentence on what it does, the link, the Loom.
 
 ## Step 5 — Submit for certification
 
@@ -1101,7 +1101,7 @@ Use the submit button in your hub. Reviewed within 48 hours against: runs on rea
 
 ## What comes next
 
-You now know how to scope a repeatable ops task, encode your triage/routing logic into a prompt, build it, and get it into daily use — a repeatable skill for your next automation. Torvi membership covers what's next: peer reviews, templates for your next build, future cohort workshops.`,
+You now know how to scope a repeatable ops task, encode your triage/routing logic into a prompt, build it, and get it into daily use — a repeatable skill for your next automation. Your guides stay open, so you can run the same five steps on your next tool.`,
     steps: [
       {
         order: 1,
@@ -1132,9 +1132,9 @@ You now know how to scope a repeatable ops task, encode your triage/routing logi
       },
       {
         order: 4,
-        instruction: "Post in #ships: tool name, one-sentence description, tool link, Loom link.",
+        instruction: "Share with your team: tool name, one-sentence description, tool link, Loom link.",
         expectedAction: "Post your ship announcement",
-        expectedResult: "Your tool is visible to the full cohort.",
+        expectedResult: "Your tool is shared with at least one colleague.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -1163,7 +1163,7 @@ const CONSULTANT_CURRICULUM: GuideData[] = [
     slug: "consultant-week-0-define",
     weekId: 0,
     trackSlug: "consultant-client",
-    purpose: "Lock down exactly which piece of client work you're going to systematise before touching any tools. The brief is your north star for the next four weeks.",
+    purpose: "Lock down exactly which piece of client work you're going to systematise before touching any tools. The brief is your north star for the rest of the build.",
     estimatedTimeMinutes: 90,
     expectedOutput: "One-page tool brief: problem statement, intended user, inputs, outputs, and done criteria — scoped to one repeating engagement task.",
     guideType: "setup",
@@ -1181,11 +1181,11 @@ const CONSULTANT_CURRICULUM: GuideData[] = [
       "Intended user is named — you, or one specific colleague who runs similar engagements",
       "Inputs are listed as concrete items (discovery notes, a questionnaire's raw responses, a status log)",
       "Output is one specific deliverable — a diagnostic summary, a status update, a recommendation doc — not a platform",
-      "Done criteria is measurable — you will know in week 4 whether this worked",
+      "Done criteria is measurable — you will know at the end whether this worked",
     ],
     contentBody: `## Why this matters
 
-Most cohort members who don't finish fail here — not in week 4. Consultants especially tend to scope "a full client delivery system" because every engagement feels custom. This week's only job is to find the one task you rebuild from scratch on every engagement, and scope a tool to just that.
+Most people who don't finish fail here — not at the final step. Consultants especially tend to scope "a full client delivery system" because every engagement feels custom. This step's only job is to find the one task you rebuild from scratch on every engagement, and scope a tool to just that.
 
 ## Where consultant tools usually live
 
@@ -1213,7 +1213,7 @@ Your brief has five parts. Do not skip any.
 
 ## Confidentiality note
 
-If your real inputs contain client-identifying information, plan to anonymise or use a sanitised/composite example for anything you post in Slack or show to peers this cohort. Never paste real client data into a tool or prompt you haven't cleared to use it with.
+If your real inputs contain client-identifying information, plan to anonymise or use a sanitised/composite example for anything you share with colleagues. Never paste real client data into a tool or prompt you haven't cleared to use it with.
 
 ## How to use Claude to write your brief
 
@@ -1252,7 +1252,7 @@ Edit every sentence until it's accurate and specific enough that a colleague cou
       },
       {
         order: 4,
-        instruction: "Define the output format and your done criteria — how you'll know in week 4 this actually saved you time on a real engagement.",
+        instruction: "Define the output format and your done criteria — how you will know at the end that this actually saved you time on a real engagement.",
         expectedAction: "Write the specific output format and a measurable done criterion",
         expectedResult: "One output description and one done criterion with a number or observable behaviour in it.",
         commonErrorNote: "'Cuts write-up time from 4 hours to 45 minutes' is measurable. 'Makes reporting easier' is not.",
@@ -1261,9 +1261,9 @@ Edit every sentence until it's accurate and specific enough that a colleague cou
       },
       {
         order: 5,
-        instruction: "Post your brief (with any client details anonymised) in the cohort Slack. Read two other briefs and leave one piece of feedback on each.",
+        instruction: "Share your brief (with any client details anonymised) with your team. Read two other briefs and leave one piece of feedback on each.",
         expectedAction: "Post the completed brief and give feedback on two others",
-        expectedResult: "Your brief is visible to the cohort and you've responded to two others.",
+        expectedResult: "Your brief is shared with a colleague, and you have noted their feedback.",
         commonErrorNote: "Post a draft if it's not perfect — feedback on a rough draft beats a week of solo editing.",
         aiHintRef: "",
         completionRule: "manual",
@@ -1295,7 +1295,7 @@ Edit every sentence until it's accurate and specific enough that a colleague cou
       "You have fixed the single most important problem",
       "You can show a colleague the output in 2 minutes and they'd trust it in front of a client",
     ],
-    contentBody: `## What "working" means this week
+    contentBody: `## What "working" means at this step
 
 Working means: you feed it real (or realistically composite, if confidentiality requires) discovery notes, status data, or interviews, and it produces a diagnostic, status update, or recommendation set you'd actually put in front of a client after review. Not perfect — useful enough that you can say "this is the right structure" or "this is wrong, and I know why."
 
@@ -1334,7 +1334,7 @@ If you're using real client material, anonymise names, company identifiers, and 
 
 Paste the full error into Cursor: "This error appeared when I ran the code. What's wrong and how do I fix it?" Most first-run errors are dependency or path issues, fixed in one or two messages.
 
-## What not to do this week
+## What not to do at this step
 
 Don't spend time on: a polished client-facing UI, covering every dimension of your framework, or handling engagement types you don't actually run. Spend time on: getting the core diagnostic or synthesis right on your messiest real input.`,
     steps: [
@@ -1343,7 +1343,7 @@ Don't spend time on: a polished client-facing UI, covering every dimension of yo
         instruction: "Set up your environment: install Cursor, get a Claude API key from console.anthropic.com, and create a project folder with a .env file.",
         expectedAction: "Cursor installed, API key in .env, project folder ready",
         expectedResult: "You can open Cursor and start a conversation with the agent.",
-        commonErrorNote: "If you're stuck more than 30 minutes, post in the cohort Slack with a screenshot. Don't lose a day to setup.",
+        commonErrorNote: "If you are stuck on setup for more than 30 minutes, ask the AI coach in your hub and include a screenshot of the error. Don't lose a day to setup.",
         aiHintRef: "",
         completionRule: "manual",
       },
@@ -1378,16 +1378,16 @@ Don't spend time on: a polished client-facing UI, covering every dimension of yo
         order: 5,
         instruction: "Fix the single most important problem from your 10 tests. Retest.",
         expectedAction: "Fix the top problem and retest",
-        expectedResult: "The main failure mode is reduced or eliminated; new ones noted for week 2.",
+        expectedResult: "The main failure mode is reduced or eliminated; new ones noted for the next step.",
         commonErrorNote: "Change one thing at a time so you know what actually fixed it.",
         aiHintRef: "Ask Claude: 'Here's my prompt and a finding that wasn't grounded in the input. What part of the prompt caused this?'",
         completionRule: "manual",
       },
       {
         order: 6,
-        instruction: "Record a 2-minute screen recording of the tool running on a real or composite input. Post it in the cohort Slack.",
+        instruction: "Record a 2-minute screen recording of the tool running on a real or composite input. Share it with your team.",
         expectedAction: "Record and share a 2-minute demo",
-        expectedResult: "The cohort can see your tool working on a realistic engagement input.",
+        expectedResult: "A colleague can see your tool working on a realistic engagement input.",
         commonErrorNote: "Rough is fine — post it anyway, anonymised if needed.",
         aiHintRef: "",
         completionRule: "manual",
@@ -1421,7 +1421,7 @@ Don't spend time on: a polished client-facing UI, covering every dimension of yo
     ],
     contentBody: `## The usability test — do this first
 
-Ask a fellow consultant to run your tool on their own (anonymised, if needed) discovery notes or status data. Give no instructions. Watch where they get stuck, what they expect that doesn't happen, and their first question. Don't answer — write it down. That's your week 2 work.
+Ask a fellow consultant to run your tool on their own (anonymised, if needed) discovery notes or status data. Give no instructions. Watch where they get stuck, what they expect that doesn't happen, and their first question. Don't answer — write it down. That is your next step's work.
 
 ## The friction audit
 
@@ -1440,7 +1440,7 @@ Fix only the one problem most likely to stop use on the next engagement. Then re
 
 ## Testing with real engagement data
 
-Test on: a typical discovery call's worth of notes, a short one, a long multi-session one, and an input with a quirk — an interview that went off-topic, a status log with gaps. If it breaks on any, fix before week 3.
+Test on: a typical discovery call's worth of notes, a short one, a long multi-session one, and an input with a quirk — an interview that went off-topic, a status log with gaps. If it breaks on any, fix it before you move on.
 
 ## Handling failure gracefully
 
@@ -1493,9 +1493,9 @@ What happens when the input doesn't give enough evidence for a finding, or a sta
       },
       {
         order: 6,
-        instruction: "Record a 3–5 minute Loom walking through the tool with your instructions. Post it in the cohort Slack alongside the tool link.",
+        instruction: "Record a 3–5 minute Loom walking through the tool with your instructions. Share it with your team alongside the tool link.",
         expectedAction: "Record a Loom and share it",
-        expectedResult: "Cohort members can understand and access your tool from the Slack post alone.",
+        expectedResult: "A colleague can understand and open your tool from your message alone.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -1525,7 +1525,7 @@ What happens when the input doesn't give enough evidence for a finding, or a sta
       "You documented everything you heard, including what you disagree with",
       "You made one change directly based on the feedback",
       "You can explain what the tool does in three sentences to someone outside consulting",
-      "You attended or watched the peer review workshop",
+      "You asked two colleagues to try your tool",
     ],
     contentBody: `## Why feedback scares most people
 
@@ -1550,24 +1550,24 @@ Don't defend the tool. Write everything down.
 
 Sort into: real blockers (would stop use on a real engagement), nice-to-haves, and misunderstandings (better instructions would fix them). Fix one real blocker. Rewrite one instruction that caused confusion. Ignore nice-to-haves until after you ship.
 
-## Office hours this week
+## Get unstuck with the coach
 
-Bring your feedback list with a specific question: "I got this note about generic-sounding recommendations — tighten the prompt or add a citation requirement?"
+Take your feedback list to the AI coach with a specific question: "I got this note about generic-sounding recommendations — tighten the prompt or add a citation requirement?"
 
-## The peer review workshop
+## Get two colleagues to try it
 
-Review two other cohort members' tools; two review yours. Prepare: make sure your tool runs on an input you didn't write, write a one-paragraph plain description, have a real (anonymised if needed) input ready.
+Have two colleagues try your tool, and write down where they get stuck. Prepare: make sure your tool runs on an input you didn't write, write a one-paragraph plain description, have a real (anonymised if needed) input ready.
 
 ## The confidence test
 
-By end of week: "This tool turns discovery notes into a diagnostic summary with scored findings. It works reliably on a typical discovery call. Two consultants have used it and both would send the output to a client after light review." If you can say that, you're ready for week 4.`,
+By end of week: "This tool turns discovery notes into a diagnostic summary with scored findings. It works reliably on a typical discovery call. Two consultants have used it and both would send the output to a client after light review." If you can say that, you're ready to ship.`,
     steps: [
       {
         order: 1,
-        instruction: "Identify two consultants who'd actually use this. They don't need to be in the cohort. Book 20 minutes each.",
+        instruction: "Identify two consultants who'd actually use this. They do not need to be on your team. Book 20 minutes each.",
         expectedAction: "Book two 20-minute feedback sessions",
         expectedResult: "Two sessions scheduled with people who have this problem.",
-        commonErrorNote: "If you can't find two outside the cohort, use two cohort members — but they must run it on their own or composite input, not yours.",
+        commonErrorNote: "If you can only find one person, that is fine — but they must run it on their own or composite input, not yours.",
         aiHintRef: "",
         completionRule: "manual",
       },
@@ -1584,7 +1584,7 @@ By end of week: "This tool turns discovery notes into a diagnostic summary with 
         order: 3,
         instruction: "Sort feedback into blockers, nice-to-haves, misunderstandings. Pick the one blocker most likely to prevent real engagement use.",
         expectedAction: "Categorise feedback and identify the top blocker",
-        expectedResult: "A clear decision on what you're fixing this week.",
+        expectedResult: "A clear decision on what you are fixing right now.",
         commonErrorNote: "All-positive feedback usually means the wrong people or politeness — ask directly what would stop them.",
         aiHintRef: "Ask Claude: 'Here's my feedback. Help me sort real blockers from nice-to-haves for a client-facing consulting tool.'",
         completionRule: "manual",
@@ -1594,15 +1594,15 @@ By end of week: "This tool turns discovery notes into a diagnostic summary with 
         instruction: "Fix the top blocker. Retest with one of your original reviewers.",
         expectedAction: "Implement one change and verify it with a reviewer",
         expectedResult: "The blocker is resolved and the reviewer confirms it.",
-        commonErrorNote: "If the fix introduces a new problem, note it for the handoff doc rather than chasing it into week 4.",
+        commonErrorNote: "If the fix introduces a new problem, note it for the handoff doc rather than chasing it into the final step.",
         aiHintRef: "",
         completionRule: "manual",
       },
       {
         order: 5,
-        instruction: "Attend or watch the peer review workshop replay. Review two other cohort members' tools.",
-        expectedAction: "Participate in peer review",
-        expectedResult: "You've reviewed two tools and posted notes in the Slack thread.",
+        instruction: "Ask two colleagues to try your tool on their own real input, without your help. Have two colleagues try your tool.",
+        expectedAction: "Get feedback from two colleagues",
+        expectedResult: "Two colleagues have tried your tool and you have written down where they got stuck.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -1631,7 +1631,7 @@ By end of week: "This tool turns discovery notes into a diagnostic summary with 
       "The tool lives somewhere permanent, not your local machine",
       "A fellow consultant can find and run it without your help",
       "The handoff doc includes a real or composite example and its output",
-      "The Loom demo is recorded and shared in #ships",
+      "The Loom demo is recorded and shared with your team",
       "Certification submitted via the hub",
     ],
     contentBody: `## What shipping actually means
@@ -1654,9 +1654,9 @@ One page, three sections. **What it does:** one paragraph — what engagement pr
 
 5-minute Loom: (30s) the problem and who it's for, (2 min) live demo on a real or composite input, (1 min) what you'd build next, (1 min) what surprised you. One take, maybe two. Anonymise anything client-identifying.
 
-## Step 4 — Share in Slack
+## Step 4 — Share it
 
-Post in #ships: tool name, one sentence on what it does, the link, the Loom.
+Send it to your team or a few colleagues: tool name, one sentence on what it does, the link, the Loom.
 
 ## Step 5 — Submit for certification
 
@@ -1664,7 +1664,7 @@ Use the submit button in your hub. Reviewed within 48 hours against: runs on rea
 
 ## What comes next
 
-You now know how to scope a repeatable piece of engagement work, encode your diagnostic or synthesis approach into a prompt, build it, and get it into use on real client work — a repeatable skill for your next engagement. Torvi membership covers what's next: peer reviews, templates for your next build, future cohort workshops.`,
+You now know how to scope a repeatable piece of engagement work, encode your diagnostic or synthesis approach into a prompt, build it, and get it into use on real client work — a repeatable skill for your next engagement. Your guides stay open, so you can run the same five steps on your next tool.`,
     steps: [
       {
         order: 1,
@@ -1695,9 +1695,9 @@ You now know how to scope a repeatable piece of engagement work, encode your dia
       },
       {
         order: 4,
-        instruction: "Post in #ships: tool name, one-sentence description, tool link, Loom link.",
+        instruction: "Share with your team: tool name, one-sentence description, tool link, Loom link.",
         expectedAction: "Post your ship announcement",
-        expectedResult: "Your tool is visible to the full cohort.",
+        expectedResult: "Your tool is shared with at least one colleague.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",

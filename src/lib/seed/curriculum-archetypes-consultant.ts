@@ -40,7 +40,7 @@ For each dimension, define what in the discovery input counts as evidence for a 
 
 ## Confidentiality note
 
-If your test inputs include real client details, plan your anonymisation approach now — for anything you'll post in Slack or show cohort peers.
+If your test inputs include real client details, plan your anonymisation approach now — for anything you share with colleagues.
 
 ## Your brief, specific to this archetype
 
@@ -62,16 +62,16 @@ Done criteria: cuts write-up time by at least half, and a colleague trusts the s
         order: 2,
         instruction: "Name your input type (discovery notes, questionnaire, transcript) and gather 2–3 real (or composite, anonymised) examples.",
         expectedAction: "Identify input type and gather real examples",
-        expectedResult: "Real or realistic composite discovery input ready for week 1.",
+        expectedResult: "Real or realistic composite discovery input ready for the build step.",
         commonErrorNote: "If using real client data, confirm your anonymisation approach before sharing anything outside your own environment.",
         aiHintRef: "",
         completionRule: "manual",
       },
       {
         order: 3,
-        instruction: "Finalise your brief with done criteria and post it (anonymised if needed) in the cohort Slack.",
+        instruction: "Finalise your brief with done criteria and share it (anonymised if needed) with your team.",
         expectedAction: "Finalise and share the brief",
-        expectedResult: "Brief posted, visible to the cohort.",
+        expectedResult: "Brief shared with at least one colleague.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -147,9 +147,9 @@ A discovery call that went off-script or ran short is common, not rare. Test it 
       },
       {
         order: 4,
-        instruction: "Fix the top problem, then record a 2-minute demo (anonymised if needed) and post it to the cohort Slack.",
+        instruction: "Fix the top problem, then record a 2-minute demo (anonymised if needed) and share it with your team.",
         expectedAction: "Fix the top issue and share a demo",
-        expectedResult: "The cohort has seen it working on real or composite input.",
+        expectedResult: "A colleague has seen it working on real or composite input.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -211,9 +211,9 @@ The colleague would use the scored assessment as a real starting point for their
       },
       {
         order: 3,
-        instruction: "Fix the top issue, record a Loom (anonymised if needed), and post it in the cohort Slack.",
+        instruction: "Fix the top issue, record a Loom (anonymised if needed), and share it with your team.",
         expectedAction: "Fix the issue and share a demo",
-        expectedResult: "Cohort can access and understand the tool from the post.",
+        expectedResult: "A colleague can open and understand the tool from your message alone.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -271,8 +271,8 @@ Ask: would you send this to a client after light editing, or does it need a full
       },
       {
         order: 3,
-        instruction: "Attend or watch the peer review workshop and review two other cohort members' tools.",
-        expectedAction: "Participate in peer review",
+        instruction: "Ask two colleagues to try your tool on their own real input, without your help.",
+        expectedAction: "Get feedback from two colleagues",
         expectedResult: "You've reviewed two other tools.",
         commonErrorNote: "",
         aiHintRef: "",
@@ -301,7 +301,7 @@ Ask: would you send this to a client after light editing, or does it need a full
       "Tool lives somewhere you'll reach for it at the start of your next engagement",
       "Handoff doc includes the framework, evidence criteria, and a real/composite example",
       "The doc states what still needs human review before client delivery",
-      "Loom demo recorded and posted in #ships; certification submitted",
+      "Loom demo recorded and shared with your team; certification submitted",
     ],
     contentBody: `## Where this lives
 
@@ -333,7 +333,7 @@ Submit for certification once the demo and handoff doc are ready.`,
       },
       {
         order: 3,
-        instruction: "Record a 5-minute Loom (anonymised if needed), post in #ships, and submit for certification in the hub.",
+        instruction: "Record a 5-minute Loom (anonymised if needed), share it with your team, and submit for certification in the hub.",
         expectedAction: "Record demo, ship, and submit",
         expectedResult: "Tool shipped and certification submitted.",
         commonErrorNote: "",
@@ -379,7 +379,7 @@ Write the rule: past the target date, no update in N days, or blocked with no re
 
 ## Confidentiality note
 
-If status data references real client details, plan your anonymisation approach for anything shared with cohort peers.
+If status data references real client details, plan your anonymisation approach for anything shared with colleagues.
 
 ## Your brief, specific to this archetype
 
@@ -392,7 +392,7 @@ Done criteria: cuts prep time by at least half with no loss of accuracy.`,
         order: 1,
         instruction: "Name your status data source and gather a real (or composite) snapshot as your test set.",
         expectedAction: "Identify the source and gather real status data",
-        expectedResult: "Real or realistic status data ready for week 1.",
+        expectedResult: "Real or realistic status data ready for the build step.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -408,9 +408,9 @@ Done criteria: cuts prep time by at least half with no loss of accuracy.`,
       },
       {
         order: 3,
-        instruction: "Finalise your brief with the output format and done criteria. Post it (anonymised if needed) in the cohort Slack.",
+        instruction: "Finalise your brief with the output format and done criteria. Share it (anonymised if needed) with your team.",
         expectedAction: "Finalise and share the brief",
-        expectedResult: "Brief posted, visible to the cohort.",
+        expectedResult: "Brief shared with at least one colleague.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -486,9 +486,9 @@ Deliberately include a milestone that should be flagged at-risk under your rule.
       },
       {
         order: 4,
-        instruction: "Fix the top problem, then record a 2-minute demo (anonymised if needed) and post it to the cohort Slack.",
+        instruction: "Fix the top problem, then record a 2-minute demo (anonymised if needed) and share it with your team.",
         expectedAction: "Fix the top issue and share a demo",
-        expectedResult: "The cohort has seen it working on real status data.",
+        expectedResult: "A colleague has seen it working on real status data.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -559,9 +559,9 @@ The colleague would send the output with only minor edits — not treat it as a 
       },
       {
         order: 4,
-        instruction: "Fix the top issue, record a Loom (anonymised if needed), and post it in the cohort Slack.",
+        instruction: "Fix the top issue, record a Loom (anonymised if needed), and share it with your team.",
         expectedAction: "Fix the issue and share a demo",
-        expectedResult: "Cohort can access and understand the tool from the post.",
+        expectedResult: "A colleague can open and understand the tool from your message alone.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -618,8 +618,8 @@ Fix any honesty gap before touching tone or formatting — an update that reads 
       },
       {
         order: 3,
-        instruction: "Attend or watch the peer review workshop and review two other cohort members' tools.",
-        expectedAction: "Participate in peer review",
+        instruction: "Ask two colleagues to try your tool on their own real input, without your help.",
+        expectedAction: "Get feedback from two colleagues",
         expectedResult: "You've reviewed two other tools.",
         commonErrorNote: "",
         aiHintRef: "",
@@ -647,7 +647,7 @@ Fix any honesty gap before touching tone or formatting — an update that reads 
     doneChecklist: [
       "Tool runs as part of your actual client status update rhythm",
       "Handoff doc includes the at-risk rule, a real/composite example, and review steps before client delivery",
-      "Loom demo recorded and posted in #ships; certification submitted",
+      "Loom demo recorded and shared with your team; certification submitted",
     ],
     contentBody: `## Where this lives
 
@@ -679,7 +679,7 @@ Submit for certification once the demo and handoff doc are ready.`,
       },
       {
         order: 3,
-        instruction: "Record a 5-minute Loom (anonymised if needed), post in #ships, and submit for certification in the hub.",
+        instruction: "Record a 5-minute Loom (anonymised if needed), share it with your team, and submit for certification in the hub.",
         expectedAction: "Record demo, ship, and submit",
         expectedResult: "Tool shipped and certification submitted.",
         commonErrorNote: "",
@@ -743,16 +743,16 @@ Done criteria: cuts drafting time by at least half and a colleague trusts the ra
         order: 2,
         instruction: "Gather 3–5 real (or composite, anonymised) source documents as your test set.",
         expectedAction: "Collect real or composite source material",
-        expectedResult: "Real or realistic input ready for week 1.",
+        expectedResult: "Real or realistic input ready for the build step.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
       },
       {
         order: 3,
-        instruction: "Finalise your brief with the evidence-citation requirement and done criteria. Post it (anonymised if needed) in the cohort Slack.",
+        instruction: "Finalise your brief with the evidence-citation requirement and done criteria. Share it (anonymised if needed) with your team.",
         expectedAction: "Finalise and share the brief",
-        expectedResult: "Brief posted, visible to the cohort.",
+        expectedResult: "Brief shared with at least one colleague.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -828,9 +828,9 @@ Test on a thinner, less conclusive input set. A good tool says "the evidence her
       },
       {
         order: 4,
-        instruction: "Fix the top problem, then record a 2-minute demo (anonymised if needed) and post it to the cohort Slack.",
+        instruction: "Fix the top problem, then record a 2-minute demo (anonymised if needed) and share it with your team.",
         expectedAction: "Fix the top issue and share a demo",
-        expectedResult: "The cohort has seen it working on real or composite input.",
+        expectedResult: "A colleague has seen it working on real or composite input.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -892,9 +892,9 @@ The colleague would use the ranked, evidence-cited output as a genuine starting 
       },
       {
         order: 3,
-        instruction: "Fix the top issue, record a Loom (anonymised if needed), and post it in the cohort Slack.",
+        instruction: "Fix the top issue, record a Loom (anonymised if needed), and share it with your team.",
         expectedAction: "Fix the issue and share a demo",
-        expectedResult: "Cohort can access and understand the tool from the post.",
+        expectedResult: "A colleague can open and understand the tool from your message alone.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -952,8 +952,8 @@ Ask if any recommendation could have been written without reading the input at a
       },
       {
         order: 3,
-        instruction: "Attend or watch the peer review workshop and review two other cohort members' tools.",
-        expectedAction: "Participate in peer review",
+        instruction: "Ask two colleagues to try your tool on their own real input, without your help.",
+        expectedAction: "Get feedback from two colleagues",
         expectedResult: "You've reviewed two other tools.",
         commonErrorNote: "",
         aiHintRef: "",
@@ -981,7 +981,7 @@ Ask if any recommendation could have been written without reading the input at a
     doneChecklist: [
       "Tool lives somewhere you'll reach for it under your next synthesis deadline",
       "Handoff doc includes the ranking logic, a real/composite example, and required human review steps",
-      "Loom demo recorded and posted in #ships; certification submitted",
+      "Loom demo recorded and shared with your team; certification submitted",
     ],
     contentBody: `## Where this lives
 
@@ -1013,7 +1013,7 @@ Submit for certification once the demo and handoff doc are ready.`,
       },
       {
         order: 3,
-        instruction: "Record a 5-minute Loom (anonymised if needed), post in #ships, and submit for certification in the hub.",
+        instruction: "Record a 5-minute Loom (anonymised if needed), share it with your team, and submit for certification in the hub.",
         expectedAction: "Record demo, ship, and submit",
         expectedResult: "Tool shipped and certification submitted.",
         commonErrorNote: "",

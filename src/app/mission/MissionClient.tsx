@@ -78,7 +78,7 @@ export function MissionClient() {
           ) : (
             "Open enrolment."
           )}{" "}
-          Access starts immediately. Complete the setup below and begin Week 0.
+          Access starts immediately. Complete the setup below and begin Step 1.
         </p>
       </div>
 
@@ -97,7 +97,7 @@ export function MissionClient() {
         <div className="bg-white rounded-lg border border-[#E7E5E4] p-6">
           <p className="text-[11px] font-semibold text-[#78716C] uppercase tracking-[0.1em] mb-4">STATUS</p>
           <div className="text-[3rem] font-semibold text-[#1C1917] tracking-[-0.04em] leading-none mb-1">
-            Week 0
+            Step 1
           </div>
           <p className="text-sm text-[#78716C] mb-4">Define your problem and write your tool brief</p>
           <hr className="border-[#E7E5E4] mb-4" />
@@ -111,7 +111,7 @@ export function MissionClient() {
             {week0Guide?.title ?? "Write your one-page tool brief"}
           </p>
           <p className="text-sm text-[#78716C] leading-[1.75]">
-            {week0Guide?.purpose ?? "Define your problem, scope, and first build step."} You will have a clear build plan by the end of Week 0.
+            {week0Guide?.purpose ?? "Define your problem, scope, and first build step."} You will have a clear build plan by the end of Step 1.
           </p>
           <p className="text-xs text-[#78716C] mt-3">
             Deliverable: {week0Guide?.expectedOutput ?? "One-page tool brief"}
@@ -143,7 +143,7 @@ export function MissionClient() {
           Go to your hub
         </Link>
         <p className="text-xs text-[#78716C]">
-          Week 0 is unlocked now. Week 1 unlocks when you submit your tool brief.
+          Step 1 is unlocked now. Step 2 unlocks when you submit your tool brief.
         </p>
       </div>
     </div>

@@ -33,7 +33,7 @@ export function WeekProgress({ learner }: { learner: Learner }) {
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
                     <path d="M2 5l2 2 4-4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                ) : week.week}
+                ) : week.week + 1}
               </div>
               {i < 3 && <div className="w-4 h-px bg-[#E7E5E4]" />}
             </div>
@@ -42,7 +42,7 @@ export function WeekProgress({ learner }: { learner: Learner }) {
       </div>
 
       <p className="text-sm font-semibold text-[#1C1917] mb-1">
-        Week {currentWeekNum} of 4
+        Step {currentWeekNum + 1} of 5
       </p>
       <p className={`text-sm ${deliverableSubmitted ? "text-[#15803D]" : "text-[#78716C]"}`}>
         Deliverable {deliverableSubmitted ? "submitted" : "pending"}

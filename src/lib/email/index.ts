@@ -169,7 +169,7 @@ export async function sendUpsellEmail(to: string, name: string) {
   await getResend().emails.send({
     from: FROM,
     to,
-    subject: "Keep the momentum going",
+    subject: "Build your next tool",
     html: `
       <div style="font-family:Inter,system-ui,sans-serif;max-width:480px;margin:0 auto;padding:40px 24px;color:#16181D">
         <p style="font-size:14px;color:#7B8391;margin:0 0 32px">Torvi</p>
@@ -178,10 +178,10 @@ export async function sendUpsellEmail(to: string, name: string) {
           You shipped one tool. Most people stop here. You don't have to.
         </p>
         <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 16px">
-          Torvi membership gives you access to the growing template library and new guides as they are added, so you can keep building without starting from scratch each time.
+          Your guides stay open. Most roles have three tool paths, so you can build another tool with the same five steps, and it goes faster the second time.
         </p>
-        <a href="${appUrl}/hub" style="display:inline-block;background:#2F5BFF;color:#fff;font-size:14px;font-weight:500;padding:12px 24px;border-radius:8px;text-decoration:none;letter-spacing:-0.01em;margin-bottom:16px">
-          See membership options
+        <a href="${appUrl}/hub" style="display:inline-block;background:#2F5BFF;color:#fff;font-size:14px;font-weight:500;padding:12px 24px;border-radius:8px;text-decoration:none;letter-spacing:-0.01em;margin:0 0 28px">
+          Open your guides
         </a>
         <p style="font-size:13px;color:#7B8391;margin:0">— The Torvi team</p>
       </div>

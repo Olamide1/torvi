@@ -54,6 +54,7 @@ export async function POST(req: Request) {
         },
       ],
       customer_email: email,
+      invoice_creation: { enabled: true },
       metadata: { email, role: role ?? "", tier },
       success_url: `${appUrl}/api/auth/stripe-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl}/quiz`,

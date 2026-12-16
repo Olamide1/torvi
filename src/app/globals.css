@@ -58,3 +58,30 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Landing personality */
+.font-display { font-family: var(--font-display), Georgia, serif; font-weight: 400; }
+
+@keyframes torvi-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.torvi-marquee { animation: torvi-marquee 38s linear infinite; }
+.torvi-marquee:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .torvi-marquee { animation: none; }
+}
+
+@keyframes torvi-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-5px) rotate(var(--r, 0deg)); }
+}
+.torvi-float { animation: torvi-float 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .torvi-float { animation: none; transform: rotate(var(--r, 0deg)); }
+}
+
+.btn-pop { box-shadow: 3px 3px 0 #1C1917; transition: transform .12s ease, box-shadow .12s ease; }
+.btn-pop:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #1C1917; }
+.btn-pop:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1C1917; }

@@ -47,7 +47,7 @@ export default async function GuidePage({
               Hub
             </Link>
             <ChevronRight size={12} className="text-[#C8CDD5]" />
-            <span className="text-xs text-[#7B8391]">Week {guide.weekId}</span>
+            <span className="text-xs text-[#7B8391]">Step {guide.weekId + 1}</span>
             <ChevronRight size={12} className="text-[#C8CDD5]" />
             <span className="text-xs text-[#16181D] font-medium truncate">{guide.title}</span>
           </div>
@@ -58,7 +58,7 @@ export default async function GuidePage({
           <div>
             <div className="flex items-center gap-2 mb-4">
               <span className="text-[10px] font-semibold uppercase tracking-widest text-[#7B8391]">
-                Week {guide.weekId}
+                Step {guide.weekId + 1}
               </span>
               <span className="text-[#DDE1E7]">·</span>
               <span className="text-[10px] font-semibold uppercase tracking-widest text-[#2F5BFF]">

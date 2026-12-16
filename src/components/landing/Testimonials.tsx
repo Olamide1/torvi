@@ -5,7 +5,7 @@ export function Testimonials() {
   if (items.length === 0) return null;
 
   return (
-    <section className="py-[100px] border-t border-[#E7E5E4] bg-white">
+    <section className="py-16 md:py-20 border-t border-[#E7E5E4] bg-white">
       <div className="max-w-page mx-auto px-6 sm:px-10">
         <p className="text-[11px] font-semibold text-[#B45309] uppercase tracking-[0.1em] mb-6">
           FROM PEOPLE WHO TRIED IT

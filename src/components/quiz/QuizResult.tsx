@@ -160,7 +160,7 @@ export function QuizResult() {
           </div>
           <div className="text-right flex-shrink-0">
             <div className="text-[1.5rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-none">from €49</div>
-            <div className="text-xs text-[#78716C] mt-0.5">+ VAT · one-time</div>
+            <div className="text-xs text-[#78716C] mt-0.5">one-time</div>
           </div>
         </div>
         <Link
@@ -173,7 +173,7 @@ export function QuizResult() {
         <p className="text-xs text-[#78716C] mt-2 text-center">
           <Link href="/refund" className="underline underline-offset-2 hover:text-[#1C1917] transition-colors">
             7-day refund policy
-          </Link>{" "}· VAT invoices available
+          </Link>{" "}· invoice by email
         </p>
       </div>
     </div>

@@ -37,27 +37,27 @@ export default async function RolePage({ params }: Props) {
 
   const weeks = [
     {
-      label: "Week 0",
+      label: "Step 1",
       title: "Define your problem",
       desc: "Write a one-page tool brief. Scope it to something you can ship.",
     },
     {
-      label: "Week 1",
+      label: "Step 2",
       title: "Build the core",
       desc: "The logic that does the work. No UI yet — just the thing that runs.",
     },
     {
-      label: "Week 2",
+      label: "Step 3",
       title: "Make it usable",
       desc: "Add the interface. Make it something another person could use.",
     },
     {
-      label: "Week 3",
+      label: "Step 4",
       title: "Connect and test",
       desc: "Integrate with your stack. Test with a real user.",
     },
     {
-      label: "Week 4",
+      label: "Step 5",
       title: "Ship it",
       desc: "Deploy. Use it. Tell people about it.",
     },
@@ -108,10 +108,10 @@ export default async function RolePage({ params }: Props) {
               </ul>
             </div>
 
-            {/* Week-by-week strip */}
+            {/* Step-by-step strip */}
             <div className="bg-white border border-[#E7E5E4] rounded-lg overflow-hidden">
               <div className="p-5 border-b border-[#E7E5E4]">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#78716C]">The build path · Week 0 to Week 4</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#78716C]">The build path · five steps, at your own pace</p>
               </div>
               <div className="divide-y divide-[#E7E5E4]">
                 {weeks.map((w) => (
@@ -156,7 +156,7 @@ export default async function RolePage({ params }: Props) {
                 {body.ctaNote}
               </p>
               <p className="text-[#A8A29E] text-sm mb-5">
-                Four weeks. One tool. Open enrolment — start immediately.
+                Five steps. One tool. Self-paced, start immediately.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link

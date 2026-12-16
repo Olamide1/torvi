@@ -28,7 +28,7 @@ export function FourWeekPath() {
   ];
 
   return (
-    <section id="curriculum" className="py-[120px] border-t border-[#E7E5E4] bg-white">
+    <section id="curriculum" className="py-20 md:py-24 border-t border-[#E7E5E4] bg-white">
       <div className="max-w-page mx-auto px-6 sm:px-10">
         <div className="grid lg:grid-cols-[1fr_340px] gap-16">
           {/* Left: five steps */}

@@ -90,7 +90,7 @@ export function TierCheckout({ role = null, location }: Props) {
               <p className="text-3xl font-semibold text-[#1C1917] tracking-[-0.03em] leading-none">
                 €{TIERS[tier].price}
               </p>
-              <p className="text-xs text-[#78716C] mt-1 mb-5">+ VAT · one-time · lifetime access</p>
+              <p className="text-xs text-[#78716C] mt-1 mb-5">one-time · lifetime access</p>
               <ul className="space-y-2 mb-6 text-sm text-[#1C1917] leading-[1.6] flex-1">
                 {FEATURES[tier].map((f) => (
                   <li key={f} className="flex gap-2.5">
@@ -111,6 +111,7 @@ export function TierCheckout({ role = null, location }: Props) {
               >
                 {loading === tier ? "Redirecting to checkout…" : `Get ${TIERS[tier].label} — €${TIERS[tier].price}`}
               </button>
+              <p className="text-xs text-[#57534E] text-center mt-2.5">7-day full refund, no questions asked</p>
             </div>
           );
         })}
@@ -118,7 +119,7 @@ export function TierCheckout({ role = null, location }: Props) {
 
       {error && <p className="text-xs text-red-600 mt-3">{error}</p>}
       <p className="text-xs text-[#78716C] mt-4">
-        Secure checkout by Stripe · VAT invoice included ·{" "}
+        Secure checkout by Stripe · Invoice by email ·{" "}
         <Link href="/refund" className="underline underline-offset-2 hover:text-[#1C1917]">
           7-day refund policy
         </Link>

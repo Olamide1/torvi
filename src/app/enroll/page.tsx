@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "Can I get a VAT invoice?",
-    a: "Yes. Stripe issues compliant VAT invoices automatically.",
+    a: "Yes. You get an invoice by email after you pay. If you need a VAT number or other paperwork for employer reimbursement, contact us and we will provide it.",
   },
 ];
 

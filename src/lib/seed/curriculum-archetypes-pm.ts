@@ -29,7 +29,7 @@ const RESEARCH_HELPER: ArchetypeGuideData[] = [
     isRequired: true,
     retrievalTags: ["research-helper", "week-0", "pm", "define"],
     commonMistakes: [
-      "Trying to handle transcripts, surveys, and support tickets all at once — pick one input type for the four weeks.",
+      "Trying to handle transcripts, surveys, and support tickets all at once — pick one input type for this whole build.",
       "Scoping for 'insights' in general instead of the specific themes your team actually acts on.",
       "Not deciding upfront how many source documents a typical run will include — 3 transcripts is a different tool than 30.",
     ],
@@ -41,7 +41,7 @@ const RESEARCH_HELPER: ArchetypeGuideData[] = [
     ],
     contentBody: `## Pick your input type
 
-A research helper works best scoped to one input type. Pick the one you actually have on hand this week:
+A research helper works best scoped to one input type. Pick the one you actually have on hand right now:
 - **Interview transcripts** — from user interviews, customer calls, or internal stakeholder interviews
 - **Survey responses** — open-text answers from a structured survey
 - **Support tickets** — recurring complaints or requests that reveal patterns
@@ -68,7 +68,7 @@ Done criteria: cuts your synthesis time by at least half, and a PM peer trusts t
       },
       {
         order: 2,
-        instruction: "Gather 3–5 real examples of your chosen input type from an actual project. These are your test set for week 1.",
+        instruction: "Gather 3–5 real examples of your chosen input type from an actual project. These are your test set for the build step.",
         expectedAction: "Collect real transcripts, surveys, or tickets",
         expectedResult: "A folder of real, usable source material — not invented examples.",
         commonErrorNote: "If your real examples are sensitive, plan how you'll anonymise them before pasting into Claude.",
@@ -86,9 +86,9 @@ Done criteria: cuts your synthesis time by at least half, and a PM peer trusts t
       },
       {
         order: 4,
-        instruction: "Post your brief in the cohort Slack.",
-        expectedAction: "Share your brief with the cohort",
-        expectedResult: "Your brief is visible to the cohort.",
+        instruction: "Share your brief with your team.",
+        expectedAction: "Share your brief with a colleague",
+        expectedResult: "Your brief is shared with a colleague.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -166,9 +166,9 @@ Run it on your worst transcript — background noise transcribed as garbage, a t
       },
       {
         order: 4,
-        instruction: "Fix the single most important problem you found, then record a 2-minute demo and post it to the cohort Slack.",
+        instruction: "Fix the single most important problem you found, then record a 2-minute demo and share it with your team.",
         expectedAction: "Fix the top issue and share a demo",
-        expectedResult: "The cohort has seen your research helper working on a real batch.",
+        expectedResult: "A colleague has seen your research helper working on a real batch.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -240,9 +240,9 @@ One page: what input format to use, roughly how many documents to include, where
       },
       {
         order: 4,
-        instruction: "Write one-page usage instructions covering input format, batch size, and anonymisation if relevant. Record a short Loom and post it in the cohort Slack.",
+        instruction: "Write one-page usage instructions covering input format, batch size, and anonymisation if relevant. Record a short Loom and share it with your team.",
         expectedAction: "Write instructions and share a demo",
-        expectedResult: "A colleague could self-serve from the Slack post alone.",
+        expectedResult: "A colleague could self-serve from your message alone.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -299,8 +299,8 @@ The highest-value fix is almost always accuracy, not formatting — a theme that
       },
       {
         order: 3,
-        instruction: "Attend or watch the peer review workshop and review two other cohort members' tools.",
-        expectedAction: "Participate in peer review",
+        instruction: "Ask two colleagues to try your tool on their own real input, without your help.",
+        expectedAction: "Get feedback from two colleagues",
         expectedResult: "You've reviewed two other tools.",
         commonErrorNote: "",
         aiHintRef: "",
@@ -329,7 +329,7 @@ The highest-value fix is almost always accuracy, not formatting — a theme that
       "Tool lives somewhere your team will actually open it before the next research round",
       "Handoff doc includes a real transcript example and its themed output",
       "The doc states the validated batch size range and any anonymisation step",
-      "Loom demo recorded and posted in #ships; certification submitted",
+      "Loom demo recorded and shared with your team; certification submitted",
     ],
     contentBody: `## Where this actually lives
 
@@ -361,7 +361,7 @@ Submit for certification once the demo and handoff doc are ready.`,
       },
       {
         order: 3,
-        instruction: "Record a 5-minute Loom, post in #ships, and submit for certification in the hub.",
+        instruction: "Record a 5-minute Loom, share it with your team, and submit for certification in the hub.",
         expectedAction: "Record demo, ship, and submit",
         expectedResult: "Tool shipped and certification submitted.",
         commonErrorNote: "",
@@ -432,9 +432,9 @@ Done criteria: cuts prep time in half and a stakeholder can act on it without as
       },
       {
         order: 3,
-        instruction: "Write your done criteria and post the brief in the cohort Slack.",
+        instruction: "Write your done criteria and share the brief with a colleague.",
         expectedAction: "Finalise and share the brief",
-        expectedResult: "Brief posted, visible to the cohort.",
+        expectedResult: "Brief shared with at least one colleague.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -469,7 +469,7 @@ Done criteria: cuts prep time in half and a stakeholder can act on it without as
 
 > You are a roadmap review assistant for a Product Manager. You receive a [Linear/Jira/spreadsheet] export of initiatives and produce a [scorecard / flagged list / summary].
 >
-> Apply this risk rule exactly: [your rule from week 0]. Do not use judgement beyond this rule — flag only what the rule flags.
+> Apply this risk rule exactly: [your rule from the define step]. Do not use judgement beyond this rule — flag only what the rule flags.
 >
 > Format: group by initiative, show status, owner, and risk flag with the specific reason (e.g. "no update in 14 days").
 >
@@ -512,9 +512,9 @@ Real boards have initiatives with no owner, inconsistent status names, or stale 
       },
       {
         order: 4,
-        instruction: "Fix the top problem, then record a 2-minute demo and post it to the cohort Slack.",
+        instruction: "Fix the top problem, then record a 2-minute demo and share it with your team.",
         expectedAction: "Fix the top issue and share a demo",
-        expectedResult: "The cohort has seen it working on a real export.",
+        expectedResult: "A colleague has seen it working on a real export.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -585,9 +585,9 @@ Usable means the colleague would actually bring the output into their next revie
       },
       {
         order: 4,
-        instruction: "Fix the top friction point, record a Loom, and post it in the cohort Slack.",
+        instruction: "Fix the top friction point, record a Loom, and share it with your team.",
         expectedAction: "Fix the issue and share a demo",
-        expectedResult: "Cohort can access and understand the tool from the post.",
+        expectedResult: "A colleague can open and understand the tool from your message alone.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -644,8 +644,8 @@ A tool that occasionally misses a risk is annoying. A tool that flags things as 
       },
       {
         order: 3,
-        instruction: "Attend or watch the peer review workshop and review two other cohort members' tools.",
-        expectedAction: "Participate in peer review",
+        instruction: "Ask two colleagues to try your tool on their own real input, without your help.",
+        expectedAction: "Get feedback from two colleagues",
         expectedResult: "You've reviewed two other tools.",
         commonErrorNote: "",
         aiHintRef: "",
@@ -673,7 +673,7 @@ A tool that occasionally misses a risk is annoying. A tool that flags things as 
     doneChecklist: [
       "Tool lives somewhere you'll open before your next review, not buried in a folder",
       "Handoff doc includes a real export example, the risk rule, and the output it produced",
-      "Loom demo recorded and posted in #ships; certification submitted",
+      "Loom demo recorded and shared with your team; certification submitted",
     ],
     contentBody: `## Where this lives
 
@@ -705,7 +705,7 @@ Submit for certification once the demo and handoff doc are ready.`,
       },
       {
         order: 3,
-        instruction: "Record a 5-minute Loom, post in #ships, and submit for certification in the hub.",
+        instruction: "Record a 5-minute Loom, share it with your team, and submit for certification in the hub.",
         expectedAction: "Record demo, ship, and submit",
         expectedResult: "Tool shipped and certification submitted.",
         commonErrorNote: "",
@@ -731,7 +731,7 @@ const MEETING_PLANNING_TOOL: ArchetypeGuideData[] = [
     isRequired: true,
     retrievalTags: ["meeting-planning-tool", "week-0", "pm", "define"],
     commonMistakes: [
-      "Trying to build both prep and write-up in four weeks — pick one direction.",
+      "Trying to build both prep and write-up in one build — pick one direction.",
       "Scoping for 'all meetings' instead of one recurring meeting type (planning, 1:1s, stakeholder syncs).",
       "Not deciding what counts as a 'decision' vs. a 'discussion point' in your output format.",
     ],
@@ -746,7 +746,7 @@ const MEETING_PLANNING_TOOL: ArchetypeGuideData[] = [
 **Pre-meeting prep** — input is context (past notes, a doc, an agenda) and output is a one-page brief so attendees walk in aligned.
 **Post-meeting write-up** — input is a transcript or raw notes and output is a decisions-and-action-items brief.
 
-Pick one for these four weeks. Both are valuable; only one fits in a scoped build.
+Pick one for this build. Both are valuable; only one fits in a scoped build.
 
 ## Define your output categories
 
@@ -779,9 +779,9 @@ Done criteria: saves measurable time and attendees/readers trust it without cros
       },
       {
         order: 3,
-        instruction: "Finalise your brief with done criteria and post it in the cohort Slack.",
+        instruction: "Finalise your brief with done criteria and share it with your team.",
         expectedAction: "Finalise and share the brief",
-        expectedResult: "Brief posted, visible to the cohort.",
+        expectedResult: "Brief shared with at least one colleague.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -857,9 +857,9 @@ Multi-speaker transcripts with unlabelled speakers, overlapping talk, or a recor
       },
       {
         order: 4,
-        instruction: "Fix the top problem, then record a 2-minute demo and post it to the cohort Slack.",
+        instruction: "Fix the top problem, then record a 2-minute demo and share it with your team.",
         expectedAction: "Fix the top issue and share a demo",
-        expectedResult: "The cohort has seen the tool working on a real transcript.",
+        expectedResult: "A colleague has seen the tool working on a real transcript.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -923,7 +923,7 @@ The colleague would actually send this brief to meeting attendees, not just glan
         order: 3,
         instruction: "Fix any inaccuracy found, document the exact transcript source and format the tool expects, and record a Loom.",
         expectedAction: "Fix issues, document the source format, and share a demo",
-        expectedResult: "Cohort can access and understand the tool from the Slack post.",
+        expectedResult: "A colleague can open and understand the tool from your message alone.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -980,8 +980,8 @@ Fix any misattributed decision or invented action item before touching formattin
       },
       {
         order: 3,
-        instruction: "Attend or watch the peer review workshop and review two other cohort members' tools.",
-        expectedAction: "Participate in peer review",
+        instruction: "Ask two colleagues to try your tool on their own real input, without your help.",
+        expectedAction: "Get feedback from two colleagues",
         expectedResult: "You've reviewed two other tools.",
         commonErrorNote: "",
         aiHintRef: "",
@@ -1009,7 +1009,7 @@ Fix any misattributed decision or invented action item before touching formattin
     doneChecklist: [
       "Tool lives somewhere you'll reach for it right after your next recurring meeting",
       "Handoff doc includes a real transcript example, the source format, and the output produced",
-      "Loom demo recorded and posted in #ships; certification submitted",
+      "Loom demo recorded and shared with your team; certification submitted",
     ],
     contentBody: `## Where this lives
 
@@ -1041,7 +1041,7 @@ Submit for certification once the demo and handoff doc are ready.`,
       },
       {
         order: 3,
-        instruction: "Record a 5-minute Loom, post in #ships, and submit for certification in the hub.",
+        instruction: "Record a 5-minute Loom, share it with your team, and submit for certification in the hub.",
         expectedAction: "Record demo, ship, and submit",
         expectedResult: "Tool shipped and certification submitted.",
         commonErrorNote: "",

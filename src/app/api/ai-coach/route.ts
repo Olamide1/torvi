@@ -4,6 +4,7 @@ import { connectDB } from "@/lib/db/mongodb";
 import { AIHelpThread } from "@/lib/db/models/AIHelpThread";
 import { User } from "@/lib/db/models/User";
 import { Guide } from "@/lib/db/models/Guide";
+import { verifySession } from "@/lib/auth/session";
 import "@/lib/db/models/Track";
 import "@/lib/db/models/Archetype";
 
@@ -13,10 +14,13 @@ const openai = process.env.OPENAI_API_KEY
 
 export async function GET(req: Request) {
   try {
+    const session = await verifySession();
+    if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
     await connectDB();
     const { searchParams } = new URL(req.url);
     const userId = searchParams.get("userId");
     if (!userId) return NextResponse.json({ error: "userId required" }, { status: 400 });
+    if (userId !== session.userId && !session.isAdmin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     const threads = await AIHelpThread.find({ userId })
       .sort({ createdAt: -1 })
       .limit(10)
@@ -29,12 +33,18 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
+    const session = await verifySession();
+    if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
     await connectDB();
     const body = await req.json();
     const { userId, message, threadId } = body;
 
-    if (!userId || !message) {
+    if (!userId || !message || typeof message !== "string") {
       return NextResponse.json({ error: "userId and message required" }, { status: 400 });
+    }
+    if (userId !== session.userId && !session.isAdmin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    if (message.length > 2000) {
+      return NextResponse.json({ error: "Please keep your message under 2,000 characters." }, { status: 400 });
     }
 
     // Load user context
@@ -44,6 +54,21 @@ export async function POST(req: Request) {
       .lean();
 
     if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
+    if (user.billingStatus !== "paid" && !session.isAdmin) {
+      return NextResponse.json({ error: "The AI coach is available once you have the guides." }, { status: 403 });
+    }
+
+    // Daily cap per learner so one account cannot run up the model bill.
+    const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    const sentToday = await AIHelpThread.aggregate([
+      { $match: { userId: user._id } },
+      { $unwind: "$messages" },
+      { $match: { "messages.role": "user", "messages.timestamp": { $gte: since } } },
+      { $count: "n" },
+    ]);
+    if ((sentToday[0]?.n ?? 0) >= 40) {
+      return NextResponse.json({ error: "You have reached today's coach limit. Try again tomorrow." }, { status: 429 });
+    }
 
     const trackName =
       user.trackId && typeof user.trackId === "object" && "name" in user.trackId
@@ -80,7 +105,7 @@ export async function POST(req: Request) {
     // Get or create thread
     let thread;
     if (threadId) {
-      thread = await AIHelpThread.findById(threadId);
+      thread = await AIHelpThread.findOne({ _id: threadId, userId: user._id });
     }
     if (!thread) {
       thread = new AIHelpThread({
@@ -106,7 +131,7 @@ export async function POST(req: Request) {
         `You help learners ship one useful work tool. You do not give generic advice.`,
         ``,
         `Current learner context:`,
-        `- Week: ${user.currentWeek} of 4`,
+        `- Step: ${(user.currentWeek ?? 0) + 1} of 5`,
         `- Track: ${trackName}`,
         `- Build type: ${archetypeName}`,
         `- Learning state: ${user.learningStatus}`,
@@ -126,8 +151,8 @@ export async function POST(req: Request) {
         `- Ask what went wrong and what they already tried`,
         `- Point to the exact guide or step if relevant`,
         `- Give hints in stages, not full solutions`,
-        `- Stay within the scope of their current week and build type`,
-        `- Suggest escalation to office hours if the blocker needs human judgement`,
+        `- Stay within the scope of their current step and build type`,
+        `- If the blocker needs a person, say so plainly: the Guides + support plan includes email help, and anyone can use the contact page. Never mention office hours, a cohort or Slack, they do not exist`,
         `- Do not act like a general chatbot`,
         `- Keep responses short and direct`,
       ]
@@ -138,20 +163,23 @@ export async function POST(req: Request) {
         .slice(-10) // keep last 10 messages for context
         .map((m) => ({ role: m.role as "user" | "assistant", content: m.content }));
 
-      const completion = await openai.chat.completions.create({
-        model: "gpt-4o",
-        messages: [{ role: "system", content: systemPrompt }, ...previousMessages],
-        max_tokens: 600,
-        temperature: 0.4,
-      });
-
-      aiResponse = completion.choices[0]?.message?.content ?? "I was unable to generate a response. Try again.";
+      try {
+        const completion = await openai.chat.completions.create({
+          model: "gpt-4o",
+          messages: [{ role: "system", content: systemPrompt }, ...previousMessages],
+          max_tokens: 600,
+          temperature: 0.4,
+        });
+        aiResponse = completion.choices[0]?.message?.content ?? "I was unable to generate a response. Try again.";
+      } catch (e) {
+        console.error("ai-coach model error:", e instanceof Error ? e.message : e);
+        aiResponse =
+          "The AI coach is temporarily unavailable. Your message is saved. Please try again in a little while, or send us a note on the contact page and we will help you directly.";
+      }
     } else {
       // No API key — return a clear placeholder
       aiResponse =
-        `AI coach is not configured yet.\n\n` +
-        `Add your OPENAI_API_KEY to .env.local to enable it.\n\n` +
-        `Your context: Week ${user.currentWeek} · ${trackName} · ${archetypeName}.`;
+        "The AI coach is temporarily unavailable. Please try again in a little while, or send us a note on the contact page and we will help you directly.";
     }
 
     thread.messages.push({ role: "assistant", content: aiResponse, timestamp: new Date() });
@@ -159,7 +187,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ threadId: thread._id, response: aiResponse });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "AI coach error";
-    return NextResponse.json({ error: msg }, { status: 500 });
+    console.error("ai-coach error:", err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: "The AI coach hit a problem. Please try again." }, { status: 500 });
   }
 }

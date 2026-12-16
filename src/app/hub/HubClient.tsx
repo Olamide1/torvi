@@ -177,14 +177,14 @@ export function HubClient() {
     guides.length > 0
       ? guides[0].title
       : deliverableSubmitted
-      ? `Week ${currentWeekNum} deliverable submitted`
-      : currentWeekData?.assignment.title ?? `Week ${currentWeekNum} build task`;
+      ? `Step ${currentWeekNum + 1} deliverable submitted`
+      : currentWeekData?.assignment.title ?? `Step ${currentWeekNum + 1} build task`;
 
   const nextActionDescription =
     guides.length > 0
       ? guides[0].purpose
       : deliverableSubmitted
-      ? `Your Week ${currentWeekNum} deliverable is in. Ask the AI coach if you need to unblock anything before Week ${currentWeekNum + 1}.`
+      ? `Your Step ${currentWeekNum + 1} deliverable is in. Ask the AI coach if you need to unblock anything before Step ${currentWeekNum + 2}.`
       : `${currentWeekData?.assignment.description ?? ""} Deliverable: ${currentWeekData?.assignment.deliverable ?? ""}.`;
 
   // --- Resources: real DB resources mapped to the Resource type, or mock fallback ---
@@ -282,14 +282,14 @@ export function HubClient() {
       <div className="bg-white border-b border-[#E7E5E4]">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 h-11 flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm">
-            <span className="font-semibold text-[#1C1917]">Week {currentWeekNum}</span>
+            <span className="font-semibold text-[#1C1917]">Step {currentWeekNum + 1}</span>
             <span className="text-[#D6D3D1]">·</span>
             <span className="text-[#78716C]">{currentWeekData?.theme ?? "Build"}</span>
             <span className="ml-1 text-[10px] font-semibold uppercase tracking-[0.06em] bg-[#EFF6FF] text-[#1D4ED8] px-2 py-0.5 rounded-sm">
               Active
             </span>
           </div>
-          <p className="hidden sm:block text-xs text-[#78716C]">{trackLabel ?? "Open enrolment"}</p>
+          <p className="hidden sm:block text-xs text-[#78716C]">{trackLabel ?? "Self-paced"}</p>
         </div>
       </div>
 
@@ -310,12 +310,12 @@ export function HubClient() {
                     }))
                   : [
                       { label: "Prompt pack", href: resources.find((r) => r.type === "template")?.url ?? "#" },
-                      { label: `Week ${currentWeekNum} template`, href: "#" },
+                      { label: `Step ${currentWeekNum + 1} template`, href: "#" },
                     ]
               }
               ctaLabel={
                 guides.length > 0
-                  ? `Open Week ${currentWeekNum} guide`
+                  ? `Open Step ${currentWeekNum + 1} guide`
                   : deliverableSubmitted
                   ? "View deliverable"
                   : "Submit deliverable"

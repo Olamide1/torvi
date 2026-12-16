@@ -65,7 +65,7 @@ Done criteria: cuts triage time by half and colleagues trust the categorisation 
       },
       {
         order: 3,
-        instruction: "Gather 10–15 real requests from the last week as your test set for week 1.",
+        instruction: "Gather 10–15 real requests from the last week as your test set for the build step.",
         expectedAction: "Collect real recent requests",
         expectedResult: "A real, representative batch to test against.",
         commonErrorNote: "",
@@ -74,9 +74,9 @@ Done criteria: cuts triage time by half and colleagues trust the categorisation 
       },
       {
         order: 4,
-        instruction: "Finalise your brief and post it in the cohort Slack.",
+        instruction: "Finalise your brief and share it with your team.",
         expectedAction: "Finalise and share the brief",
-        expectedResult: "Brief posted, visible to the cohort.",
+        expectedResult: "Brief shared with at least one colleague.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -152,9 +152,9 @@ Real intake includes half-written requests, ones missing key context, or ones th
       },
       {
         order: 4,
-        instruction: "Fix the top problem, then record a 2-minute demo and post it to the cohort Slack.",
+        instruction: "Fix the top problem, then record a 2-minute demo and share it with your team.",
         expectedAction: "Fix the top issue and share a demo",
-        expectedResult: "The cohort has seen it working on real requests.",
+        expectedResult: "A colleague has seen it working on real requests.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -225,9 +225,9 @@ The colleague acts directly on the tool's categorisation and priority — they d
       },
       {
         order: 4,
-        instruction: "Fix the top issue, record a Loom, and post it in the cohort Slack.",
+        instruction: "Fix the top issue, record a Loom, and share it with your team.",
         expectedAction: "Fix the issue and share a demo",
-        expectedResult: "Cohort can access and understand the tool from the post.",
+        expectedResult: "A colleague can open and understand the tool from your message alone.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -284,8 +284,8 @@ Prioritise fixing missed-urgency cases over category refinements — that's the 
       },
       {
         order: 3,
-        instruction: "Attend or watch the peer review workshop and review two other cohort members' tools.",
-        expectedAction: "Participate in peer review",
+        instruction: "Ask two colleagues to try your tool on their own real input, without your help.",
+        expectedAction: "Get feedback from two colleagues",
         expectedResult: "You've reviewed two other tools.",
         commonErrorNote: "",
         aiHintRef: "",
@@ -314,7 +314,7 @@ Prioritise fixing missed-urgency cases over category refinements — that's the 
       "Tool runs as part of your team's actual daily or morning triage rhythm",
       "Handoff doc includes a real batch example, the categories, and priority rule",
       "The doc states clearly that ambiguous requests are flagged, not guessed",
-      "Loom demo recorded and posted in #ships; certification submitted",
+      "Loom demo recorded and shared with your team; certification submitted",
     ],
     contentBody: `## Where this lives
 
@@ -346,7 +346,7 @@ Submit for certification once the demo and handoff doc are ready.`,
       },
       {
         order: 3,
-        instruction: "Record a 5-minute Loom, post in #ships, and submit for certification in the hub.",
+        instruction: "Record a 5-minute Loom, share it with your team, and submit for certification in the hub.",
         expectedAction: "Record demo, ship, and submit",
         expectedResult: "Tool shipped and certification submitted.",
         commonErrorNote: "",
@@ -374,7 +374,7 @@ const REPORTING_HELPER: ArchetypeGuideData[] = [
     commonMistakes: [
       "Scoping 'all reporting' instead of one recurring report you actually produce weekly.",
       "Not naming the specific data sources — 'various systems' isn't buildable.",
-      "Trying to automate the analysis and the writing in week 1 — start with formatting known data correctly.",
+      "Trying to automate the analysis and the writing in the first version — start with formatting known data correctly.",
     ],
     doneChecklist: [
       "One recurring report is named, with its actual frequency (weekly, daily, etc.)",
@@ -419,16 +419,16 @@ Done criteria: cuts prep time by at least half with no loss of accuracy.`,
         order: 3,
         instruction: "Gather last week's raw data from each source as your test set.",
         expectedAction: "Collect real raw data",
-        expectedResult: "Real exports/data ready for week 1 testing.",
+        expectedResult: "Real exports/data ready for build-step testing.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
       },
       {
         order: 4,
-        instruction: "Finalise your brief and post it in the cohort Slack.",
+        instruction: "Finalise your brief and share it with your team.",
         expectedAction: "Finalise and share the brief",
-        expectedResult: "Brief posted, visible to the cohort.",
+        expectedResult: "Brief shared with at least one colleague.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -504,9 +504,9 @@ Real reporting weeks sometimes have a missing source or partial data. Test that 
       },
       {
         order: 4,
-        instruction: "Fix the top problem, then record a 2-minute demo and post it to the cohort Slack.",
+        instruction: "Fix the top problem, then record a 2-minute demo and share it with your team.",
         expectedAction: "Fix the top issue and share a demo",
-        expectedResult: "The cohort has seen it working on real data.",
+        expectedResult: "A colleague has seen it working on real data.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -533,16 +533,16 @@ Real reporting weeks sometimes have a missing source or partial data. Test that 
     doneChecklist: [
       "A colleague ran it on real current data with no help",
       "Instructions specify exactly which files/exports to gather and from where",
-      "It handles this week's real data, not just last week's test set",
+      "It handles current real data, not just your earlier test set",
       "The colleague would send the output with little to no editing",
     ],
     contentBody: `## Document the exact gathering steps
 
 For a reporting tool, the real friction is usually gathering the right files from the right places, not running the tool. Write exact steps: which system, which export button, what file format.
 
-## Test with this week's live data
+## Test with current live data
 
-Last week's test set proved the concept. This week's live data proves it actually works going forward — sources drift, formats change slightly, numbers are different.
+Last week's test set proved the concept. Current live data proves it actually works going forward — sources drift, formats change slightly, numbers are different.
 
 ## What "usable" means here
 
@@ -550,7 +550,7 @@ The colleague would send the generated report with little to no rewriting — no
     steps: [
       {
         order: 1,
-        instruction: "Document the exact steps to gather this week's data from each source.",
+        instruction: "Document the exact steps to gather the current data from each source.",
         expectedAction: "Write data-gathering instructions",
         expectedResult: "Clear, specific steps for pulling current data.",
         commonErrorNote: "",
@@ -559,7 +559,7 @@ The colleague would send the generated report with little to no rewriting — no
       },
       {
         order: 2,
-        instruction: "Have a colleague run the tool on this week's real, live data with no help.",
+        instruction: "Have a colleague run the tool on current real, live data with no help.",
         expectedAction: "Run an unassisted usability test with live data",
         expectedResult: "A real report produced from current data.",
         commonErrorNote: "",
@@ -577,9 +577,9 @@ The colleague would send the generated report with little to no rewriting — no
       },
       {
         order: 4,
-        instruction: "Fix the top issue, record a Loom, and post it in the cohort Slack.",
+        instruction: "Fix the top issue, record a Loom, and share it with your team.",
         expectedAction: "Fix the issue and share a demo",
-        expectedResult: "Cohort can access and understand the tool from the post.",
+        expectedResult: "A colleague can open and understand the tool from your message alone.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -636,8 +636,8 @@ Have at least one reviewer cross-check every number against the source. Reportin
       },
       {
         order: 3,
-        instruction: "Attend or watch the peer review workshop and review two other cohort members' tools.",
-        expectedAction: "Participate in peer review",
+        instruction: "Ask two colleagues to try your tool on their own real input, without your help.",
+        expectedAction: "Get feedback from two colleagues",
         expectedResult: "You've reviewed two other tools.",
         commonErrorNote: "",
         aiHintRef: "",
@@ -666,7 +666,7 @@ Have at least one reviewer cross-check every number against the source. Reportin
       "Tool runs as part of your actual weekly (or recurring) reporting rhythm",
       "Handoff doc includes a real data example, the sources, and the output produced",
       "The doc states what happens when a source is missing data",
-      "Loom demo recorded and posted in #ships; certification submitted",
+      "Loom demo recorded and shared with your team; certification submitted",
     ],
     contentBody: `## Where this lives
 
@@ -698,7 +698,7 @@ Submit for certification once the demo and handoff doc are ready.`,
       },
       {
         order: 3,
-        instruction: "Record a 5-minute Loom, post in #ships, and submit for certification in the hub.",
+        instruction: "Record a 5-minute Loom, share it with your team, and submit for certification in the hub.",
         expectedAction: "Record demo, ship, and submit",
         expectedResult: "Tool shipped and certification submitted.",
         commonErrorNote: "",
@@ -769,7 +769,7 @@ Done criteria: correctly routes at least 80% of tasks without human intervention
       },
       {
         order: 3,
-        instruction: "Gather 10–15 real recent tasks/tickets, including a few that don't cleanly fit your rules, as your week 1 test set.",
+        instruction: "Gather 10–15 real recent tasks/tickets, including a few that don't cleanly fit your rules, as your build-step test set.",
         expectedAction: "Collect real tasks including edge cases",
         expectedResult: "A representative batch including ambiguous cases.",
         commonErrorNote: "",
@@ -778,9 +778,9 @@ Done criteria: correctly routes at least 80% of tasks without human intervention
       },
       {
         order: 4,
-        instruction: "Finalise your brief and post it in the cohort Slack.",
+        instruction: "Finalise your brief and share it with your team.",
         expectedAction: "Finalise and share the brief",
-        expectedResult: "Brief posted, visible to the cohort.",
+        expectedResult: "Brief shared with at least one colleague.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -856,9 +856,9 @@ A task that could plausibly go to two different roles is a real, common case —
       },
       {
         order: 4,
-        instruction: "Fix the top problem, then record a 2-minute demo and post it to the cohort Slack.",
+        instruction: "Fix the top problem, then record a 2-minute demo and share it with your team.",
         expectedAction: "Fix the top issue and share a demo",
-        expectedResult: "The cohort has seen it working on real tasks.",
+        expectedResult: "A colleague has seen it working on real tasks.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -920,9 +920,9 @@ The colleague acts on the routing decision directly — they don't quietly secon
       },
       {
         order: 3,
-        instruction: "Fix the top issue, record a Loom, and post it in the cohort Slack.",
+        instruction: "Fix the top issue, record a Loom, and share it with your team.",
         expectedAction: "Fix the issue and share a demo",
-        expectedResult: "Cohort can access and understand the tool from the post.",
+        expectedResult: "A colleague can open and understand the tool from your message alone.",
         commonErrorNote: "",
         aiHintRef: "",
         completionRule: "manual",
@@ -979,8 +979,8 @@ If reviewers say the flag rate feels high, that's real feedback on rule coverage
       },
       {
         order: 3,
-        instruction: "Attend or watch the peer review workshop and review two other cohort members' tools.",
-        expectedAction: "Participate in peer review",
+        instruction: "Ask two colleagues to try your tool on their own real input, without your help.",
+        expectedAction: "Get feedback from two colleagues",
         expectedResult: "You've reviewed two other tools.",
         commonErrorNote: "",
         aiHintRef: "",
@@ -1008,7 +1008,7 @@ If reviewers say the flag rate feels high, that's real feedback on rule coverage
     doneChecklist: [
       "Tool is wired into where tasks actually enter your team's workflow",
       "Handoff doc includes the routing rules, a real example, and the expected manual-routing flag rate",
-      "Loom demo recorded and posted in #ships; certification submitted",
+      "Loom demo recorded and shared with your team; certification submitted",
     ],
     contentBody: `## Where this lives
 
@@ -1040,7 +1040,7 @@ Submit for certification once the demo and handoff doc are ready.`,
       },
       {
         order: 3,
-        instruction: "Record a 5-minute Loom, post in #ships, and submit for certification in the hub.",
+        instruction: "Record a 5-minute Loom, share it with your team, and submit for certification in the hub.",
         expectedAction: "Record demo, ship, and submit",
         expectedResult: "Tool shipped and certification submitted.",
         commonErrorNote: "",
