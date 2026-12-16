@@ -33,6 +33,9 @@ export default function AboutPage() {
 
       <Section title="Who is behind it">
         <p>
+          Torvi was started by Ola, who has spent nine years building software, first as an engineer and then as a product manager. He led product at a digital bank, co-founded Nadia (an AI-assisted primary care assistant that reached 5,000 users), and today leads a team building AI agents for accountants at a global accounting and advisory firm. He builds his own products with Claude and Cursor.
+        </p>
+        <p className="mt-3">
           Torvi is built and operated by a small team at{" "}
           <a href="https://placeholderllc.name.ng" rel="noopener noreferrer" target="_blank" className="text-[#1D4ED8] hover:underline">
             Placeholder LLC

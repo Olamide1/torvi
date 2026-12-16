@@ -7,6 +7,7 @@ import { LpViewTracker } from "@/components/lp/LpViewTracker";
 import { LpCta } from "@/components/lp/LpCta";
 import { StickyCta } from "@/components/lp/StickyCta";
 import { HeroToolCard } from "@/components/lp/HeroToolCard";
+import { FounderNote } from "@/components/landing/FounderNote";
 import { TierCheckout } from "@/components/TierCheckout";
 
 interface Props {
@@ -316,6 +317,8 @@ export default async function RoleLandingPage({ params, searchParams }: Props) {
         </section>
 
         {/* Pricing */}
+        <FounderNote className="py-14 border-b border-[#E7E5E4]" />
+
         <section id="pricing" className="py-14 border-b border-[#E7E5E4] scroll-mt-16">
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#78716C] mb-4">
             GET STARTED

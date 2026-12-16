@@ -40,3 +40,15 @@ there is at least one. Aim for 3 before sending paid traffic.
 ## Better than friends
 Once someone has paid and finished a guide, ask the same three questions. A
 quote from a stranger who paid is worth several from friends.
+
+---
+# Founder section: what I need from you
+Edit `src/lib/founder.ts` (or send me the answers and I'll add them). Real facts only.
+1. Name as you want it shown, and your role (e.g. "Founder, Torvi").
+2. A square photo, at least 400x400, saved in /public (e.g. /public/founder.jpg). A real, friendly photo beats a logo.
+3. Two to four short paragraphs, in your own voice:
+   - What is one thing you built with AI, and what did it replace or save?
+   - Why did you make these guides?
+   - Who are they for, and who are they not for?
+4. Optional: two or three short proof facts, e.g. "Built a lead-routing tool in an afternoon".
+Until this is filled in, the page shows only the team line from the About page.
