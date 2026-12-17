@@ -3,6 +3,8 @@ import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { MetaPixel } from "@/components/MetaPixel";
+import { CookieBanner } from "@/components/CookieBanner";
+import { PricingViewTracker } from "@/components/MetaPageTrackers";
 import { TikTokPixel } from "@/components/TikTokPixel";
 import { AttributionCapture } from "@/components/AttributionCapture";
 
@@ -47,6 +49,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col bg-[#F7F6F3] text-[#1C1917]">
         <GoogleAnalytics />
         <MetaPixel />
+        <PricingViewTracker />
+        <CookieBanner />
         <TikTokPixel />
         <AttributionCapture />
         {children}

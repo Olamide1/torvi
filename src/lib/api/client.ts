@@ -113,6 +113,8 @@ export async function createUser(payload: {
   learningStatus?: string;
   roleLabel?: string;
   quizRole?: string;
+  /** Meta Pixel/CAPI event id so the server-side Lead matches the browser Lead. */
+  eventId?: string;
 }): Promise<TorviUser> {
   const data = await request<{ user: TorviUser }>("/api/users", {
     method: "POST",

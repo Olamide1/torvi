@@ -6,6 +6,7 @@ import { useQuiz } from "@/context/QuizContext";
 import { ROLE_OPTIONS } from "@/lib/types/quiz";
 import { storeUserId } from "@/lib/api/client";
 import { trackConversion } from "@/lib/analytics";
+import { newEventId, trackMetaEvent } from "@/lib/meta-pixel";
 import { ArrowRight } from "lucide-react";
 
 export function StepEmailCapture() {
@@ -26,6 +27,7 @@ export function StepEmailCapture() {
     if (!email) return;
     setSending(true);
     setError(null);
+    const eventId = newEventId();
     try {
       const res = await fetch("/api/users", {
         method: "POST",
@@ -35,6 +37,7 @@ export function StepEmailCapture() {
           learningStatus: "lead",
           roleLabel: role?.label ?? "Torvi",
           quizRole: state.role,
+          eventId,
           ...attributionPayload(),
         }),
       });
@@ -44,6 +47,7 @@ export function StepEmailCapture() {
       }
       const { user } = await res.json();
       storeUserId(user._id);
+      trackMetaEvent("Lead", { content_name: "Role kit", role: state.role ?? undefined }, eventId);
       trackConversion("lead", { role: state.role ?? undefined });
       setSent(true);
       // Advance automatically after a short confirmation pause

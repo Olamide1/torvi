@@ -46,7 +46,7 @@ export default function PrivacyPage() {
 
       <Section title="Cookies">
         <p>
-          We use a session cookie to keep you signed in. Analytics and advertising providers listed above may set their own cookies. You can block or delete cookies in your browser settings, or opt out of Google Analytics with Google&rsquo;s browser add-on. Signing in will not work with session cookies blocked.
+          We use a session cookie to keep you signed in. Analytics and advertising providers listed above may set their own cookies. The Meta Pixel loads only if you accept marketing cookies in the banner; you can change your mind by clearing the torvi_consent cookie. If you decline, we may still send Meta a hashed email address, IP address and browser details server-side when you sign up or buy, without Meta's browser cookies. You can block or delete cookies in your browser settings, or opt out of Google Analytics with Google&rsquo;s browser add-on. Signing in will not work with session cookies blocked.
         </p>
       </Section>
 

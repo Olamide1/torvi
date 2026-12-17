@@ -4,6 +4,8 @@ import { connectDB } from "@/lib/db/mongodb";
 import { User } from "@/lib/db/models/User";
 import { sanitizeAttribution } from "@/lib/attribution-server";
 import { TIERS, parseTier } from "@/lib/tiers";
+import { metaContextFromRequest } from "@/lib/meta-capi";
+import { randomUUID } from "crypto";
 
 function getStripe() {
   return new Stripe(process.env.STRIPE_SECRET_KEY!);
@@ -45,6 +47,17 @@ export async function POST(req: Request) {
 
     const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
+    // Facts the webhook needs to send a server-side Purchase to Meta (read back from session metadata).
+    const ctx = metaContextFromRequest(req);
+    const metaMeta: Record<string, string> = {
+      meta_event_id: randomUUID(),
+      ...(ctx.fbp && { meta_fbp: ctx.fbp }),
+      ...(ctx.fbc && { meta_fbc: ctx.fbc }),
+      ...(ctx.clientIp && { meta_ip: ctx.clientIp }),
+      ...(ctx.userAgent && { meta_ua: ctx.userAgent }),
+      ...(ctx.eventSourceUrl && { meta_url: ctx.eventSourceUrl.slice(0, 450) }),
+    };
+
     const session = await getStripe().checkout.sessions.create({
       mode: "payment",
       line_items: [
@@ -55,7 +68,7 @@ export async function POST(req: Request) {
       ],
       customer_email: email,
       invoice_creation: { enabled: true },
-      metadata: { email, role: role ?? "", tier },
+      metadata: { email, role: role ?? "", tier, ...metaMeta },
       success_url: `${appUrl}/api/auth/stripe-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl}/quiz`,
       allow_promotion_codes: true,

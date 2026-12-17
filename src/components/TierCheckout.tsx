@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { attributionPayload } from "@/lib/attribution";
 import { trackEvent, trackConversion } from "@/lib/analytics";
+import { newEventId, trackMetaEvent } from "@/lib/meta-pixel";
 import { TIERS, type Tier } from "@/lib/tiers";
 
 const FEATURES: Record<Tier, string[]> = {
@@ -39,6 +40,11 @@ export function TierCheckout({ role = null, location }: Props) {
     setLoading(tier);
     setError(null);
     trackEvent("checkout_tier_clicked", { tier, location, role: role ?? undefined });
+    trackMetaEvent(
+      "InitiateCheckout",
+      { value: TIERS[tier].price, currency: "EUR", content_name: TIERS[tier].label },
+      newEventId()
+    );
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",

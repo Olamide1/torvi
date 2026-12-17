@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MarkdownBody } from "@/components/ui/MarkdownBody";
 import { HomeCta } from "@/components/landing/HomeCta";
 import { Accent } from "@/components/landing/Accent";
+import { SampleGuideTracker } from "@/components/MetaPageTrackers";
 import { PM_ARCHETYPE_CURRICULUM } from "@/lib/seed/curriculum-archetypes-pm";
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ const guide = path[0];
 export default function SampleGuidePage() {
   return (
     <>
+      <SampleGuideTracker />
       <Navbar variant="public" />
       <main className="bg-[#FBF8F1]">
         <div className="max-w-3xl mx-auto px-6 sm:px-10 pt-14 pb-6">

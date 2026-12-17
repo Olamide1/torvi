@@ -6,6 +6,7 @@ import { Track } from "@/lib/db/models/Track";
 import { sendWelcomeEmail, sendMembershipWelcomeEmail } from "@/lib/email";
 import { parseTier } from "@/lib/tiers";
 import { applySupportUpgrade } from "@/lib/billing/upgrade";
+import { sendMetaEventOnce } from "@/lib/meta-capi";
 
 // Maps quiz role IDs to track slugs seeded in the DB
 const ROLE_TO_TRACK: Record<string, string> = {
@@ -47,6 +48,23 @@ export async function POST(req: Request) {
     // Only handle one-time payments here; subscriptions are handled below
     if (session.mode !== "payment") {
       return NextResponse.json({ ok: true });
+    }
+
+    // Server-side Purchase to Meta. The webhook is the only source (never the browser), once per session id.
+    {
+      const m = session.metadata ?? {};
+      await sendMetaEventOnce(`Purchase:${session.id}`, {
+        eventName: "Purchase",
+        eventId: m.meta_event_id || session.id,
+        email: session.customer_details?.email ?? m.email,
+        value: (session.amount_total ?? 0) / 100,
+        currency: (session.currency ?? "eur").toUpperCase(),
+        eventSourceUrl: m.meta_url,
+        clientIp: m.meta_ip,
+        userAgent: m.meta_ua,
+        fbp: m.meta_fbp,
+        fbc: m.meta_fbc,
+      });
     }
 
     const email = (

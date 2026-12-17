@@ -20,6 +20,26 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Meta Pixel and Conversions API
+
+Browser pixel (consent-gated) plus server-side events for Lead and Purchase, deduplicated by event id.
+
+Env vars: `NEXT_PUBLIC_META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN` (server only), `META_TEST_EVENT_CODE` (optional).
+
+- Pixel loads only after the visitor clicks **Accept** on the cookie banner (cookie `torvi_consent`). Declining loads nothing in the browser; server-side Lead and Purchase are still sent, without `fbp`/`fbc`.
+- Browser events: `PageView` (first load and every route change), `ViewContent` (pricing scrolled into view, once per session), `Lead` (kit form saved), `InitiateCheckout` (plan button), custom `SampleGuideOpened`.
+- Server events: `Lead` (`/api/users`, same event id as the browser) and `Purchase` (Stripe webhook `checkout.session.completed` only, once per session id via the `metaevents` collection). Purchase is never sent from the browser.
+- Code: `src/lib/meta-pixel.ts` (browser), `src/lib/meta-capi.ts` (server), `src/lib/consent.ts`, `src/components/MetaPixel.tsx`, `CookieBanner.tsx`.
+
+### How to test
+
+1. Set `META_TEST_EVENT_CODE` (Events Manager > Torvi Pixel > Test events shows the code) and `META_CAPI_ACCESS_TOKEN`, then restart the server. Remove the test code before real traffic.
+2. Open the site in a fresh window and click **Accept** on the banner.
+3. Scroll to Pricing, submit the role kit form with an email, click a plan button, then finish a Stripe **test-mode** purchase (use test keys and a test webhook secret, never live keys).
+4. In Events Manager > Torvi Pixel > Test events check for `PageView`, `ViewContent`, `Lead`, `InitiateCheckout` and `Purchase`.
+5. `Lead` should show as "Browser and Server" (deduplicated, counted once). `Purchase` shows as "Server". Repeating the webhook for the same session sends nothing.
+6. Click **Decline** instead (clear the `torvi_consent` cookie first): no browser events, and server events arrive without `fbp`/`fbc`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

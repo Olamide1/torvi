@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createUser, storeUserId } from "@/lib/api/client";
+import { newEventId, trackMetaEvent } from "@/lib/meta-pixel";
 
 interface LeadCaptureProps {
   resourceName: string;
@@ -20,9 +21,11 @@ export function LeadCapture({ resourceName, ctaNote, variant = "inline" }: LeadC
     if (!email) return;
     setLoading(true);
     setError("");
+    const eventId = newEventId();
     try {
-      const user = await createUser({ email, learningStatus: "lead" });
+      const user = await createUser({ email, learningStatus: "lead", eventId });
       storeUserId(user._id);
+      trackMetaEvent("Lead", { content_name: "Role kit" }, eventId);
       setSubmitted(true);
     } catch (err) {
       const msg = err instanceof Error ? err.message : "";

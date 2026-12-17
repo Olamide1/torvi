@@ -46,7 +46,7 @@ export async function GET(req: Request) {
 
     // Server-side purchase conversion (value comes from the Stripe session)
     const amountTotal = stripeSession.amount_total ? stripeSession.amount_total / 100 : 49;
-    serverTrackPurchase(email, amountTotal, stripeSession.id, `${appUrl}/mission`, user.attribution?.last ?? user.attribution?.first).catch(() => {});
+    serverTrackPurchase(email, amountTotal, stripeSession.id, `${appUrl}/mission`).catch(() => {});
 
     const doneUrl = new URL("/auth/done", appUrl);
     doneUrl.searchParams.set("uid", String(user._id));

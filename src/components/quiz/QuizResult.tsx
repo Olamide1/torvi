@@ -6,6 +6,7 @@ import { useQuiz } from "@/context/QuizContext";
 import { ROLE_OPTIONS, GOAL_OPTIONS, TIME_OPTIONS, FORMAT_OPTIONS } from "@/lib/types/quiz";
 import { storeUserId } from "@/lib/api/client";
 import { trackEvent } from "@/lib/analytics";
+import { newEventId, trackMetaEvent } from "@/lib/meta-pixel";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -51,6 +52,7 @@ export function QuizResult() {
     trackEvent("kit_email_submitted", { role: state.role ?? undefined, goal: state.goal ?? undefined });
     setSending(true);
     setError(null);
+    const eventId = newEventId();
     try {
       // Create a lead record in the DB with quiz answers attached
       const res = await fetch("/api/users", {
@@ -62,6 +64,7 @@ export function QuizResult() {
           roleLabel: role?.label ?? "your role",
           quizRole: state.role,
           quizGoal: state.goal,
+          eventId,
           ...attributionPayload(),
         }),
       });
@@ -71,6 +74,7 @@ export function QuizResult() {
       }
       const { user } = await res.json();
       storeUserId(user._id);
+      trackMetaEvent("Lead", { content_name: "Role kit", role: state.role ?? undefined }, eventId);
       trackEvent("kit_sent", { role: state.role ?? undefined, goal: state.goal ?? undefined });
       setKitSent(true);
     } catch (err) {

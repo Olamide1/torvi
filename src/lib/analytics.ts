@@ -9,7 +9,8 @@ export function trackEvent(event: string, params?: EventParams) {
 }
 
 // ─── Unified conversion events ────────────────────────────────────────────────
-// Fires the same conversion across GA4, Meta Pixel, and TikTok Pixel
+// Fires the same conversion across GA4 and TikTok Pixel. Meta Pixel events live in lib/meta-pixel.ts
+// (consent-gated, with event ids for server-side deduplication).
 // using each platform's standard event names so ad optimisation works correctly.
 
 type ConversionEvent =
@@ -36,15 +37,6 @@ const GA4_MAP: Record<ConversionEvent, string> = {
   subscribe: "subscribe",
 };
 
-const META_MAP: Record<ConversionEvent, string> = {
-  view_content: "ViewContent",
-  lead: "Lead",
-  complete_registration: "CompleteRegistration",
-  initiate_checkout: "InitiateCheckout",
-  purchase: "Purchase",
-  subscribe: "Subscribe",
-};
-
 const TIKTOK_MAP: Record<ConversionEvent, string> = {
   view_content: "ViewContent",
   lead: "SubmitForm",
@@ -62,13 +54,6 @@ export function trackConversion(event: ConversionEvent, params?: ConversionParam
 
   // GA4
   w.gtag?.("event", GA4_MAP[event], {
-    value: params?.value,
-    currency,
-    content_name: contentName,
-  });
-
-  // Meta Pixel
-  w.fbq?.("track", META_MAP[event], {
     value: params?.value,
     currency,
     content_name: contentName,

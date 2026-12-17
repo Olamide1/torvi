@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { createUser, storeUserId } from "@/lib/api/client";
 import { trackConversion, trackEvent } from "@/lib/analytics";
+import { newEventId, trackMetaEvent } from "@/lib/meta-pixel";
 
 interface Props {
   roleLabel: string;
@@ -20,14 +21,17 @@ export function RoleCapture({ roleLabel, quizRole, variant = "card", location = 
     e.preventDefault();
     if (!email) return;
     setStatus("loading");
+    const eventId = newEventId();
     try {
       const user = await createUser({
         email,
         learningStatus: "lead",
         roleLabel,
         quizRole,
+        eventId,
       });
       storeUserId(user._id);
+      trackMetaEvent("Lead", { content_name: "Role kit", role: quizRole }, eventId);
       trackConversion("lead", { role: quizRole });
       trackEvent("lp_lead_submitted", { role: quizRole, location });
       trackConversion("complete_registration", { role: quizRole });

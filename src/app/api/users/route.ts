@@ -5,6 +5,7 @@ import "@/lib/db/models/Track";
 import "@/lib/db/models/Archetype";
 import { sendKitEmail } from "@/lib/email";
 import { serverTrackLead } from "@/lib/conversions/server";
+import { sendMetaEvent, metaContextFromRequest } from "@/lib/meta-capi";
 import { sanitizeAttribution } from "@/lib/attribution-server";
 import { verifySession } from "@/lib/auth/session";
 
@@ -69,7 +70,20 @@ export async function POST(req: Request) {
     if (isNew && !email.endsWith("@example.com")) {
       const roleLabel = typeof body.roleLabel === "string" ? body.roleLabel : "Torvi";
       sendKitEmail(email, roleLabel).catch(() => {});
-      serverTrackLead(email, undefined, attribution?.last ?? attribution?.first).catch(() => {});
+      serverTrackLead(email).catch(() => {});
+      // Meta CAPI Lead. Same event id as the browser Lead so Meta counts it once.
+      const ctx = metaContextFromRequest(req);
+      const eventId = typeof body.eventId === "string" ? body.eventId.slice(0, 100) : undefined;
+      await sendMetaEvent({
+        eventName: "Lead",
+        eventId,
+        email,
+        eventSourceUrl: ctx.eventSourceUrl,
+        clientIp: ctx.clientIp,
+        userAgent: ctx.userAgent,
+        fbp: ctx.fbp,
+        fbc: ctx.fbc,
+      });
     }
 
     // Public endpoint: return only the id, and the same status for new and existing emails,
