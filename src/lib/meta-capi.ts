@@ -9,6 +9,7 @@ import { MetaEvent } from "@/lib/db/models/MetaEvent";
  */
 
 const GRAPH_VERSION = "v21.0";
+const DEFAULT_PIXEL_ID = "1896715074663027";
 
 export interface MetaEventInput {
   eventName: string;
@@ -29,9 +30,9 @@ function sha256(value: string): string {
 
 /** Returns true if Meta accepted the event. */
 export async function sendMetaEvent(input: MetaEventInput): Promise<boolean> {
-  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || DEFAULT_PIXEL_ID;
   const token = process.env.META_CAPI_ACCESS_TOKEN;
-  if (!pixelId || !token) return false;
+  if (!token) return false;
 
   const event = {
     event_name: input.eventName,
@@ -58,9 +59,9 @@ export async function sendMetaEvent(input: MetaEventInput): Promise<boolean> {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) {
-      // Never log the request URL: it contains the access token.
-      const detail = await res.text().catch(() => "");
-      console.error(`[meta-capi] ${input.eventName} failed: HTTP ${res.status} ${detail.slice(0, 300)}`);
+      // Log only Meta's status and error message. Never the URL (it carries the token) or the token.
+      const msg = await res.json().then((j) => String(j?.error?.message ?? "").slice(0, 300)).catch(() => "");
+      console.error(`[meta-capi] ${input.eventName} failed: HTTP ${res.status} ${msg}`);
       return false;
     }
     return true;
