@@ -42,6 +42,11 @@ export async function GET(req: Request) {
       return NextResponse.redirect(new URL("/login", appUrl));
     }
 
+    // Stripe has confirmed this payment above. Mark the account paid right away so the buyer is
+    // never bounced to the enrol page if this redirect beats the webhook. The webhook still runs and
+    // sets plan, role and the welcome email. Only free accounts are touched (never refunded ones).
+    await User.updateOne({ _id: user._id, billingStatus: "free" }, { $set: { billingStatus: "paid" } });
+
     await createSession(String(user._id), isAdminEmail(email));
 
     // Server-side purchase conversion (value comes from the Stripe session)

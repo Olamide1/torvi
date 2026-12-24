@@ -1,3 +1,4 @@
+import { isAdminSession } from "@/lib/auth/access";
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/mongodb";
 import { Track } from "@/lib/db/models/Track";
@@ -14,6 +15,9 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    if (!(await isAdminSession())) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
     await connectDB();
     const body = await req.json();
     const track = await Track.create(body);

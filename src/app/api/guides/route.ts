@@ -3,9 +3,18 @@ import { connectDB } from "@/lib/db/mongodb";
 import { Guide } from "@/lib/db/models/Guide";
 import "@/lib/db/models/Track";
 import "@/lib/db/models/Archetype";
+import { getPaidAccess, isAdminSession } from "@/lib/auth/access";
 
 export async function GET(req: Request) {
   try {
+    // Guides are the paid product: signed-in, paid accounts only.
+    const access = await getPaidAccess();
+    if (!access.ok) {
+      return NextResponse.json(
+        { error: access.reason === "signed_out" ? "Sign in required." : "Available once you have the guides." },
+        { status: access.reason === "signed_out" ? 401 : 403 }
+      );
+    }
     await connectDB();
     const { searchParams } = new URL(req.url);
     const weekId = searchParams.get("weekId");
@@ -25,12 +34,14 @@ export async function GET(req: Request) {
         .populate("trackId", "name slug")
         .populate("archetypeId", "name slug")
         .sort({ weekId: 1, isRequired: -1 })
+        .select("-contentBody -commonMistakes -prerequisites")
         .lean();
       if (guides.length === 0 && trackId) {
         guides = await Guide.find({ ...baseQuery, trackId, archetypeId: null })
           .populate("trackId", "name slug")
           .sort({ weekId: 1, isRequired: -1 })
-          .lean();
+          .select("-contentBody -commonMistakes -prerequisites")
+        .lean();
       }
     } else if (trackId) {
       // No archetype chosen yet — only the track-level generic guide, never
@@ -42,12 +53,14 @@ export async function GET(req: Request) {
       })
         .populate("trackId", "name slug")
         .sort({ weekId: 1, isRequired: -1 })
+        .select("-contentBody -commonMistakes -prerequisites")
         .lean();
     } else {
       guides = await Guide.find(baseQuery)
         .populate("trackId", "name slug")
         .populate("archetypeId", "name slug")
         .sort({ weekId: 1, isRequired: -1 })
+        .select("-contentBody -commonMistakes -prerequisites")
         .lean();
     }
 
@@ -60,6 +73,9 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
+    if (!(await isAdminSession())) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
     await connectDB();
     const body = await req.json();
     const guide = await Guide.create(body);

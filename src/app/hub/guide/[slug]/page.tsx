@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { getPaidAccess } from "@/lib/auth/access";
 import Link from "next/link";
 import { connectDB } from "@/lib/db/mongodb";
 import { Guide } from "@/lib/db/models/Guide";
@@ -22,6 +23,11 @@ export default async function GuidePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+
+  const access = await getPaidAccess();
+  if (!access.ok) {
+    redirect(access.reason === "signed_out" ? `/login?next=${encodeURIComponent(`/hub/guide/${slug}`)}` : "/enroll");
+  }
 
   await connectDB();
 

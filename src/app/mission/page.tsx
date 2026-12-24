@@ -1,13 +1,13 @@
 import { redirect } from "next/navigation";
-import { verifySession } from "@/lib/auth/session";
+import { getPaidAccess } from "@/lib/auth/access";
 import { AppNavbar } from "@/components/layout/AppNavbar";
 import { MissionClient } from "./MissionClient";
 
 export const metadata = { title: "You are in — Torvi" };
 
 export default async function MissionPage() {
-  const session = await verifySession();
-  if (!session) redirect("/login?next=/mission");
+  const access = await getPaidAccess();
+  if (!access.ok) redirect(access.reason === "signed_out" ? "/login?next=/mission" : "/enroll");
 
   return (
     <>

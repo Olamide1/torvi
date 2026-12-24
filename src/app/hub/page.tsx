@@ -1,13 +1,13 @@
 import { redirect } from "next/navigation";
-import { verifySession } from "@/lib/auth/session";
+import { getPaidAccess } from "@/lib/auth/access";
 import { AppNavbar } from "@/components/layout/AppNavbar";
 import { HubClient } from "./HubClient";
 
 export const metadata = { title: "Hub — Torvi" };
 
 export default async function HubPage() {
-  const session = await verifySession();
-  if (!session) redirect("/login?next=/hub");
+  const access = await getPaidAccess();
+  if (!access.ok) redirect(access.reason === "signed_out" ? "/login?next=/hub" : "/enroll");
 
   return (
     <>

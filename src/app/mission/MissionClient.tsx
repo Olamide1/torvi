@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { SetupChecklist } from "@/components/mission/SetupChecklist";
 import { ArchetypeSelector, ArchetypeConfirmed } from "@/components/mission/ArchetypeSelector";
-import { getGuides, getRun, type Guide, type Run } from "@/lib/api/client";
+import { getGuides, type Guide } from "@/lib/api/client";
 import { trackEvent } from "@/lib/analytics";
 import Link from "next/link";
 
@@ -12,7 +12,6 @@ import Link from "next/link";
 export function MissionClient() {
   const { user, status, reload } = useCurrentUser();
   const [week0Guide, setWeek0Guide] = useState<Guide | null>(null);
-  const [run, setRun] = useState<Run | null>(null);
 
   const displayName = user?.fullName ?? "there";
   const trackId =
@@ -42,11 +41,6 @@ export function MissionClient() {
   }, [trackId, archetypeId]);
 
   useEffect(() => {
-    if (!user?.runId) return;
-    getRun(user.runId).then(setRun).catch(() => {});
-  }, [user?.runId]);
-
-  useEffect(() => {
     if (status === "authenticated" && user) {
       trackEvent("purchase_complete", { track: trackLabel ?? undefined });
     }
@@ -67,16 +61,16 @@ export function MissionClient() {
       {/* Header */}
       <div>
         <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.06em] bg-[#F0FDF4] text-[#15803D] px-2 py-0.5 rounded-sm mb-4">
-          {user ? "Enrolled" : "Preview"}
+          Enrolled
         </span>
         <h1 className="text-[2.25rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-[1.15] mb-3">
-          {user ? `You are in, ${displayName.split(" ")[0]}.` : "You are in."}
+          {user?.fullName ? `You are in, ${user.fullName.trim().split(/\s+/)[0]}.` : "You are in."}
         </h1>
         <p className="text-[#78716C] leading-[1.75]">
           {trackLabel ? (
             <>You are on the <strong className="text-[#1C1917]">{trackLabel}</strong> track.</>
           ) : (
-            "Open enrolment."
+            "Your role is not set yet."
           )}{" "}
           Access starts immediately. Complete the setup below and begin Step 1.
         </p>
@@ -106,7 +100,7 @@ export function MissionClient() {
 
         {/* Right: first action */}
         <div className="bg-white rounded-lg border border-[#E7E5E4] p-6" style={{ borderLeft: "3px solid #1D4ED8" }}>
-          <p className="text-[11px] font-semibold text-[#1D4ED8] uppercase tracking-[0.1em] mb-3">WEEK 0 · FIRST TASK</p>
+          <p className="text-[11px] font-semibold text-[#1D4ED8] uppercase tracking-[0.1em] mb-3">STEP 1 · FIRST TASK</p>
           <p className="font-semibold text-[#1C1917] mb-2">
             {week0Guide?.title ?? "Write your one-page tool brief"}
           </p>
