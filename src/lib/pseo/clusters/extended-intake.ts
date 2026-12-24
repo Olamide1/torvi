@@ -19,7 +19,7 @@ export const extendedIntakePages: PSEOPage[] = [
         "Escalation matrix: which request types go to which owner and at what SLA",
       ],
       whoItsFor: "Operations managers and IT leads who manage service requests from internal teams and want a consistent intake format that routes work without manual triage.",
-      ctaNote: "Free template. To build an automated service request intake and routing system, the Torvi Ops track covers it.",
+      ctaNote: "Free template. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -40,7 +40,7 @@ export const extendedIntakePages: PSEOPage[] = [
         "Worked example: internal IT service request automation built in three weeks",
       ],
       whoItsFor: "Ops managers and IT leads who manage a service request queue and want to replace manual triage with an automated classification and routing system.",
-      ctaNote: "Free guide. The Torvi Ops track gives you the four-week path to build and ship your service request automation.",
+      ctaNote: "Free to read. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -61,7 +61,7 @@ export const extendedIntakePages: PSEOPage[] = [
         "Variants for project intake, support intake, and change request intake",
       ],
       whoItsFor: "Operations managers who manage intake from multiple internal teams and want a standard form that produces consistently actionable requests.",
-      ctaNote: "Free template. To build an automated intake and routing tool from this form, the Torvi Ops track is the four-week path.",
+      ctaNote: "Free template pack. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -82,7 +82,7 @@ export const extendedIntakePages: PSEOPage[] = [
         "Worked example: consultant intake process automated for three engagement types",
       ],
       whoItsFor: "Independent consultants and fractional executives who onboard new clients regularly and want to replace the intake email chain with an automated system.",
-      ctaNote: "Free guide. To build your client intake automation tool, the Torvi Consultant track gives you the four-week path.",
+      ctaNote: "Free to read. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -103,7 +103,7 @@ export const extendedIntakePages: PSEOPage[] = [
         "Worked example: cross-functional project intake automated for a BizOps team",
       ],
       whoItsFor: "Operations managers and portfolio leads who receive project requests from across the business and want a consistent, fast intake process that reduces decision time.",
-      ctaNote: "Free guide. The Torvi Ops track gives you the four-week guided path to build and ship your project intake automation.",
+      ctaNote: "Free to read. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -124,7 +124,7 @@ export const extendedIntakePages: PSEOPage[] = [
         "Variants for design, ops, content, and engineering requests",
       ],
       whoItsFor: "Team leads and ops managers who receive work requests from across the business and want a standard format that reduces triage time.",
-      ctaNote: "Free template. To automate your work request intake and routing, the Torvi Ops track covers it.",
+      ctaNote: "Free template pack. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -145,7 +145,7 @@ export const extendedIntakePages: PSEOPage[] = [
         "Worked example: PM team requirements intake workflow from Notion form to Jira ticket",
       ],
       whoItsFor: "Product managers and technical leads who receive requirements from stakeholders and want a consistent intake process that produces complete, actionable requirements without a discovery meeting for every request.",
-      ctaNote: "Free guide. To build a requirements intake automation tool, the Torvi PM track is the four-week path.",
+      ctaNote: "Free to read. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -166,7 +166,7 @@ export const extendedIntakePages: PSEOPage[] = [
         "Worked example: HR intake form with AI-driven completeness checking",
       ],
       whoItsFor: "Ops managers who manage high-volume request intake and want to eliminate the back-and-forth of incomplete requests without making the form longer.",
-      ctaNote: "Free guide. To build your AI intake form tool, the Torvi Ops track gives you the four-week guided path.",
+      ctaNote: "Free to read. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];

@@ -19,7 +19,7 @@ export const internalToolsPages: PSEOPage[] = [
         "Worked example: ops intake tool built by a non-developer PM in three weeks",
       ],
       whoItsFor: "Senior professionals who have a tool idea and want to build it themselves using AI assistance — without hiring a developer or learning to code from scratch.",
-      ctaNote: "Free guide. The Torvi run gives you a structured four-week path to ship your internal tool with weekly guidance and office hours support.",
+      ctaNote: "Free to read. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -40,7 +40,7 @@ export const internalToolsPages: PSEOPage[] = [
         "Maintenance and update design: how to build a dashboard that stays current without manual intervention",
       ],
       whoItsFor: "Ops managers and team leads who need an internal dashboard for their function and want to build it themselves rather than wait for an engineering sprint.",
-      ctaNote: "Free guide. The Torvi Ops track gives you the guided four-week path to build and ship your dashboard.",
+      ctaNote: "Free to read. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -61,7 +61,7 @@ export const internalToolsPages: PSEOPage[] = [
         "Worked example: weekly ops report tool built and deployed in four weeks",
       ],
       whoItsFor: "Ops managers and PMs who produce the same report type week after week and want to build a tool that generates it automatically.",
-      ctaNote: "Free guide. The Torvi Ops or PM track gives you the structured path to ship your reporting tool in four weeks.",
+      ctaNote: "Free to read. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -79,10 +79,10 @@ export const internalToolsPages: PSEOPage[] = [
         "Internal tool build process: scope the problem → design the logic → build with AI assistance → test → deploy",
         "Stack selection guide: when to use no-code, low-code, or AI-assisted custom code",
         "The most buildable internal tools for PMs, ops leads, and consultants",
-        "A four-week build schedule that gets you from idea to deployed tool",
+        "A five-step build path that gets you from idea to a finished tool",
       ],
       whoItsFor: "Senior professionals with a tool idea who want to build it themselves — without a development background and without waiting for an engineering sprint.",
-      ctaNote: "The Torvi run gives you the four-week guided path: weekly structure, an AI coach, and office hours when you get stuck. Open enrolment, €200.",
+      ctaNote: "Free to read. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -103,7 +103,7 @@ export const internalToolsPages: PSEOPage[] = [
         "Worked example: Series A startup ops lead builds intake routing tool in three weeks",
       ],
       whoItsFor: "Founders, ops leads, and Chiefs of Staff at early-stage companies who want to automate internal workflows without a dedicated engineering resource.",
-      ctaNote: "Free guide. The Torvi run gives you the guided four-week path to ship your startup's internal tool.",
+      ctaNote: "Free to read. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -124,7 +124,7 @@ export const internalToolsPages: PSEOPage[] = [
         "Worked example: startup ops lead builds a client onboarding app in three weeks",
       ],
       whoItsFor: "Founders, ops leads, and senior team members at early-stage startups who want to build internal apps for their team without hiring a developer.",
-      ctaNote: "Free guide. The Torvi run gives you the guided path from app brief to deployed product in four weeks.",
+      ctaNote: "Free to read. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -145,7 +145,7 @@ export const internalToolsPages: PSEOPage[] = [
         "Worked example: project intake app spec for an ops team",
       ],
       whoItsFor: "Ops managers, PMs, and senior professionals who want to build an internal app and need a structured spec before they start.",
-      ctaNote: "Free template. The Torvi run turns your spec into a shipped app in four weeks.",
+      ctaNote: "Free template. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -166,7 +166,7 @@ export const internalToolsPages: PSEOPage[] = [
         "Team adoption guide: how to get your team using the tool from week one",
       ],
       whoItsFor: "Team leads and ops managers who have a specific workflow that off-the-shelf tools do not quite fit and want to build something custom.",
-      ctaNote: "Free guide. The Torvi run gives you the four-week guided path to ship your workflow tool.",
+      ctaNote: "Free to read. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -179,7 +179,7 @@ export const internalToolsPages: PSEOPage[] = [
     pageType: "solution_page",
     priorityScore: 21.7,
     body: {
-      intro: "An operations dashboard that your team actually uses has two properties: it shows the metrics that drive decisions, and it updates without manual effort. Building one that does both is the Torvi Ops track's Week 3 deliverable for most participants.",
+      intro: "An operations dashboard that your team actually uses has two properties: it shows the metrics that drive decisions, and it updates without manual effort. Building one that does both is one of the tools the Torvi ops guides walk you through building.",
       whatYouGet: [
         "Ops dashboard design guide: metric selection, data source mapping, and update frequency",
         "Build approach by data maturity: from Notion database to custom dashboard",
@@ -187,7 +187,7 @@ export const internalToolsPages: PSEOPage[] = [
         "Worked example: ops team dashboard built in three weeks",
       ],
       whoItsFor: "Operations managers who want a team dashboard that shows the metrics that matter — updated automatically, without a data team.",
-      ctaNote: "Free guide. The Torvi Ops track gives you the guided path to ship your ops dashboard.",
+      ctaNote: "Free to read. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];

@@ -20,6 +20,9 @@ export function Footer() {
                 { label: "Role paths", href: "#paths" },
                 { label: "Pricing", href: "#pricing" },
                 { label: "FAQ", href: "#faq" },
+                { label: "For product managers", href: "/for/vibe-coding-for-product-managers" },
+                { label: "For operations managers", href: "/for/ai-coding-training-for-operations-manager" },
+                { label: "Choosing a course", href: "/for/best-vibe-coding-course-for-non-developers" },
               ].map((item) => (
                 <div key={item.label}>
                   <Link href={item.href} className="text-sm text-[#78716C] hover:text-white transition-colors">{item.label}</Link>

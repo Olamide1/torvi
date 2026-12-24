@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 
-export function StickyBuyBar() {
+export function StickyBuyBar({ href = "#pricing", location = "sticky_bar" }: { href?: string; location?: string } = {}) {
   const [pastHero, setPastHero] = useState(false);
   const [atPricing, setAtPricing] = useState(false);
 
@@ -39,9 +39,9 @@ export function StickyBuyBar() {
           <p className="text-xs text-[#57534E] leading-tight">7-day full refund</p>
         </div>
         <Link
-          href="#pricing"
+          href={href}
           tabIndex={show ? 0 : -1}
-          onClick={() => trackEvent("home_cta_click", { location: "sticky_bar", href: "#pricing" })}
+          onClick={() => trackEvent("home_cta_click", { location, href })}
           className="ml-auto inline-flex items-center justify-center h-11 px-5 text-sm font-medium rounded bg-[#1D4ED8] text-white whitespace-nowrap"
         >
           Get the guides

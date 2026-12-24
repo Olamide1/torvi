@@ -19,7 +19,7 @@ export const extendedConsultPages: PSEOPage[] = [
         "Worked example from an ops transformation proposal",
       ],
       whoItsFor: "Independent consultants and small consulting firms who write proposals regularly and want a format that is fast to produce and consistently professional.",
-      ctaNote: "Free template. To build a proposal generation tool for your practice, the Torvi Consultant track covers it.",
+      ctaNote: "Free guide. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -40,7 +40,7 @@ export const extendedConsultPages: PSEOPage[] = [
         "Escalation logic: when to escalate a risk before the client notices",
       ],
       whoItsFor: "Consultants managing multi-week engagements who want a simple system for tracking delivery and generating client-ready progress updates without manual writing.",
-      ctaNote: "Free guide. To build a delivery tracking tool for your consulting practice, the Torvi Consultant track is the path.",
+      ctaNote: "Free to read. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -61,7 +61,7 @@ export const extendedConsultPages: PSEOPage[] = [
         "Worked example from a client workshop",
       ],
       whoItsFor: "Consultants and project managers who send meeting summaries to clients and internal stakeholders and want a consistent, fast format.",
-      ctaNote: "Free template. To build a meeting summary automation tool, the Torvi Consultant or Ops track covers it.",
+      ctaNote: "Free template. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -82,7 +82,7 @@ export const extendedConsultPages: PSEOPage[] = [
         "Worked example: discovery workshop agenda for a process transformation engagement",
       ],
       whoItsFor: "Consultants and transformation leads who design and facilitate client workshops and want a consistent agenda format that produces clear, actionable outputs.",
-      ctaNote: "Free template. To build a workshop design and facilitation tool, the Torvi Consultant track is the guided path.",
+      ctaNote: "Free template pack. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -103,7 +103,7 @@ export const extendedConsultPages: PSEOPage[] = [
         "Worked example from a process improvement engagement",
       ],
       whoItsFor: "Independent consultants who write proposals for new engagements and want a professional, consistent format that is faster to produce without feeling templated.",
-      ctaNote: "Free template. To build a proposal generation tool for your practice, the Torvi Consultant track covers it.",
+      ctaNote: "Free template. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -124,7 +124,7 @@ export const extendedConsultPages: PSEOPage[] = [
         "AI prompt to generate a client update email from the tracker status",
       ],
       whoItsFor: "Consultants managing engagements with multiple deliverables and timelines who want a simple tracker they can share with clients as a live progress reference.",
-      ctaNote: "Free template. To build a client-facing delivery tracking tool, the Torvi Consultant track is the guided path.",
+      ctaNote: "Free guide. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -145,7 +145,7 @@ export const extendedConsultPages: PSEOPage[] = [
         "A 4-week implementation plan for integrating AI into your consulting practice",
       ],
       whoItsFor: "Independent consultants and fractional executives who want a clear, practical guide to deploying AI in their practice without hype or oversimplification.",
-      ctaNote: "Free guide. To go beyond using AI tools and start building tools for your practice, the Torvi Consultant track is the path.",
+      ctaNote: "Free to read. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -166,7 +166,7 @@ export const extendedConsultPages: PSEOPage[] = [
         "Worked example from a strategy consulting engagement",
       ],
       whoItsFor: "Independent consultants and project managers who write SOWs for client engagements and want a format that protects scope without being unnecessarily legalistic.",
-      ctaNote: "Free template. To build a SOW generation tool integrated with your intake process, the Torvi Consultant track covers it.",
+      ctaNote: "Free template. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];

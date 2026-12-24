@@ -20,7 +20,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Worked example: ops team weekly report automated from Notion and Linear data",
       ],
       whoItsFor: "Operations managers and team leads who produce weekly reports for leadership and want to reduce the time spent on data assembly and drafting.",
-      ctaNote: "Free guide. To build your own automated weekly reporting tool, the Torvi Ops track gives you the four-week guided path. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -41,7 +41,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Tool options: which AI tools handle status report generation best and why",
       ],
       whoItsFor: "Project managers and ops leads who write status reports for multiple audiences and want a consistent, fast generation process.",
-      ctaNote: "Free guide. The Torvi PM or Ops track covers building a status report automation tool in four weeks. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -62,7 +62,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Worked example: ops KPI dashboard built in two weeks, updated daily without manual work",
       ],
       whoItsFor: "Operations managers and team leads who need a clean KPI view for leadership and want it to update itself.",
-      ctaNote: "Free guide. To build your own custom KPI dashboard, the Torvi Ops track is the four-week guided path. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -83,7 +83,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Worked example: finance team monthly ops report automated from a structured Notion database",
       ],
       whoItsFor: "Ops managers and analysts who produce monthly reports and want to cut production time from half a day to under one hour.",
-      ctaNote: "Free guide. Build your monthly reporting automation in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -104,7 +104,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Review process: how to get executive feedback early and adjust before you over-engineer it",
       ],
       whoItsFor: "Chiefs of Staff and ops leads who own executive reporting and want a clean, auto-updating dashboard rather than a slide deck prepared every week.",
-      ctaNote: "Free guide. Build your executive dashboard in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -125,7 +125,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Maintenance guide: how to keep a reporting workflow running without dedicated maintenance time",
       ],
       whoItsFor: "Operations managers and analysts who own reporting for a function and want a systematic, repeatable process rather than a monthly scramble.",
-      ctaNote: "Free guide. The Torvi Ops track walks you through building a reporting workflow tool in four weeks. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -146,7 +146,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Worked example: PM team automating biweekly project updates across five concurrent workstreams",
       ],
       whoItsFor: "Project managers and ops leads who send status updates to multiple stakeholders and want to cut writing time without cutting quality.",
-      ctaNote: "Free guide. Build a project status update tool in four weeks with the Torvi PM or Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -167,7 +167,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Distribution and access: how to get reports to clients on schedule without manual effort",
       ],
       whoItsFor: "Independent consultants and small agencies who report to multiple clients simultaneously and spend too much time on report production.",
-      ctaNote: "Free guide. Build your client reporting tool in four weeks with the Torvi Consultant track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   // ─── Meetings and action items ───────────────────────────────────────────
@@ -189,7 +189,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Worked example: recurring project meeting automated from recording to Notion and Linear in under 3 minutes",
       ],
       whoItsFor: "Team leads and project managers who run several recurring meetings a week and want structured notes distributed without any post-meeting effort.",
-      ctaNote: "Free guide. Build a custom meeting notes tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -210,7 +210,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Edge cases: how to handle ambiguous commitments, shared ownership, and 'let me check' placeholders",
       ],
       whoItsFor: "Team leads and PMs who run meetings where commitments are made but accountability is inconsistent.",
-      ctaNote: "Free guide. Build an action item extraction and routing tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -231,7 +231,7 @@ export const howToGuidePages: PSEOPage[] = [
         "AI summary workflow: how to use AI to synthesise standup notes into a team status view",
       ],
       whoItsFor: "Engineering managers and team leads who run daily standups and want them to be shorter, more useful, and actually change what the team does.",
-      ctaNote: "Free guide. Build a standup automation tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -252,7 +252,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Post-meeting template: the output document that captures the key outputs from the agenda",
       ],
       whoItsFor: "Project managers and team leads who organise recurring meetings and want structured, purposeful agendas without spending time writing them.",
-      ctaNote: "Free guide. Build a meeting agenda generation tool in four weeks with the Torvi PM or Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -273,7 +273,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Follow-through tracking: how to carry retrospective actions into the next cycle without a separate system",
       ],
       whoItsFor: "Team leads, Scrum Masters, and PMs who run recurring retrospectives and want them to produce visible, lasting improvements.",
-      ctaNote: "Free guide. Build a retrospective tool in four weeks with the Torvi PM or Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -294,7 +294,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Difficult conversation guide: how to use the 1:1 format to surface and address performance issues",
       ],
       whoItsFor: "Managers who run weekly or biweekly 1:1s and want a consistent format that builds trust and produces real development conversations.",
-      ctaNote: "Free guide. Build a 1:1 tracking and note tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -315,7 +315,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Adoption guide: how to get a team to use the system consistently, not just the people who set it up",
       ],
       whoItsFor: "Operations managers and PMs who want institutional memory from meetings — not notes that sit in a folder nobody opens.",
-      ctaNote: "Free guide. Build a full meeting notes system in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -336,7 +336,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Build path guide: Cursor, prompt engineering, and lightweight deployment for non-developers",
       ],
       whoItsFor: "Operations managers and team leads who want a meeting notes tool that works exactly the way their team works, not a generic product they have to adapt to.",
-      ctaNote: "Free guide. Build a meeting notes tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -357,7 +357,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Review workflow: weekly action item review template for closing the loop on outstanding items",
       ],
       whoItsFor: "Team leads and project managers whose action items consistently fall through the cracks between meetings.",
-      ctaNote: "Free guide. Build an action item tracking tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   // ─── Intake and routing ──────────────────────────────────────────────────
@@ -379,7 +379,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Worked example: BizOps team intake system handling requests from six internal functions",
       ],
       whoItsFor: "Operations managers who receive work requests from across the business and want a consistent, trackable intake process instead of an ad hoc queue.",
-      ctaNote: "Free guide. Build your intake system in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -400,7 +400,7 @@ export const howToGuidePages: PSEOPage[] = [
         "SLA trigger: how to start the response clock automatically and send routing confirmations",
       ],
       whoItsFor: "Ops leads and IT managers who manually triage and route a high volume of incoming requests and want to remove that bottleneck.",
-      ctaNote: "Free guide. Build a request routing automation in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -421,7 +421,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Build options: form builder + AI integration vs. custom application — when each is right",
       ],
       whoItsFor: "Ops managers who manage high-volume intake and want to eliminate back-and-forth clarification without making the form longer.",
-      ctaNote: "Free guide. Build an AI intake form in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -442,7 +442,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Worked example: IT service desk triage automating 200+ monthly requests",
       ],
       whoItsFor: "IT leads and ops managers who review and route incoming requests manually and want to automate the majority of that work.",
-      ctaNote: "Free guide. Build your triage automation in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -463,7 +463,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Prioritisation framework: how to apply a consistent effort/impact lens across diverse project types",
       ],
       whoItsFor: "Portfolio managers and ops leads who receive project requests from across the business and want a consistent intake process that reduces ambiguity at the start.",
-      ctaNote: "Free guide. Build a project intake tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -484,7 +484,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Escalation logic: what happens when an approval is overdue and how to handle exceptions",
       ],
       whoItsFor: "Operations managers who manage approval queues for budget, vendor, or operational requests and want to remove the manual coordination overhead.",
-      ctaNote: "Free guide. Build an approval workflow tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   // ─── PM AI tools ─────────────────────────────────────────────────────────
@@ -506,7 +506,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Review checklist: the ten things to verify in any AI-generated requirements document",
       ],
       whoItsFor: "Product managers who write requirements regularly and want to cut the time spent on scaffolding and formatting without losing quality.",
-      ctaNote: "Free guide. Build a requirements generation tool in four weeks with the Torvi PM track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -527,7 +527,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Distribution and publication workflow: how to get approved release notes to the right places automatically",
       ],
       whoItsFor: "Product managers at software companies who write release notes for each release and want to automate the production without sacrificing accuracy.",
-      ctaNote: "Free guide. Build a release notes automation tool in four weeks with the Torvi PM track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -548,7 +548,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Scheduling and distribution: how to send updates on a regular cadence without manual triggers",
       ],
       whoItsFor: "Product managers and project leads who communicate with multiple stakeholder groups and want a consistent, efficient update workflow.",
-      ctaNote: "Free guide. Build a stakeholder update tool in four weeks with the Torvi PM track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -569,7 +569,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Splitting guide: how to use AI to help split large stories into sprint-sized pieces",
       ],
       whoItsFor: "Product managers who write user stories regularly and want to produce first drafts faster while maintaining the quality standards engineering requires.",
-      ctaNote: "Free guide. Build a user story generation tool in four weeks with the Torvi PM track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -590,7 +590,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Worked example: five-criteria set generated for a form submission feature from a two-sentence description",
       ],
       whoItsFor: "Product managers and BAs who write acceptance criteria as part of story creation and want to produce complete first drafts faster.",
-      ctaNote: "Free guide. Build a requirements and acceptance criteria tool in four weeks with the Torvi PM track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -611,7 +611,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Build path: Cursor-based development approach for non-developers — from brief to deployed tool",
       ],
       whoItsFor: "Product managers who want a roadmap tool that works the way they think about roadmaps, not the way Jira thinks about them.",
-      ctaNote: "Free guide. Build your roadmap tool in four weeks with the Torvi PM track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -632,7 +632,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Time audit: where documentation automation saves the most time for the average PM",
       ],
       whoItsFor: "Product managers who spend more than three hours a week writing documentation that follows known patterns and want to cut that time significantly.",
-      ctaNote: "Free guide. Build a PM documentation automation tool in four weeks with the Torvi PM track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   // ─── Ops AI tools ────────────────────────────────────────────────────────
@@ -654,7 +654,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Prioritisation guide: which workflows to automate first for the fastest return",
       ],
       whoItsFor: "Operations managers who know they should be automating more but are not sure where to start or how to justify the investment.",
-      ctaNote: "Free guide. Build your first ops workflow automation in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -675,7 +675,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Alert logic: how to add threshold-based alerts so anomalies surface before the weekly review",
       ],
       whoItsFor: "Operations managers who need visibility into team metrics and want a dashboard that is always current without manual maintenance.",
-      ctaNote: "Free guide. Build your ops dashboard in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -696,7 +696,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Audit process: how to identify and prioritise undocumented processes in your function",
       ],
       whoItsFor: "Operations managers who manage multiple processes and want documentation that is accurate and actually maintained, not a set of PDFs from two years ago.",
-      ctaNote: "Free guide. Build a process documentation tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -717,7 +717,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Format and storage: SOP template, approval workflow, and version control guidance",
       ],
       whoItsFor: "Operations managers who have a backlog of undocumented processes and want to clear it without spending weeks writing documentation from scratch.",
-      ctaNote: "Free guide. Build an SOP automation tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -738,7 +738,7 @@ export const howToGuidePages: PSEOPage[] = [
         "AI-assisted contract review: how to use AI to extract key terms from vendor contracts",
       ],
       whoItsFor: "Operations managers who manage a vendor portfolio and want a system that ensures nothing is missed without manual monitoring.",
-      ctaNote: "Free guide. Build a vendor management tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -759,7 +759,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Build path: the simplest technical approach for a custom capacity planning tool",
       ],
       whoItsFor: "Operations managers and resourcing leads who manage team capacity across multiple projects and want better visibility without spreadsheet maintenance overhead.",
-      ctaNote: "Free guide. Build a capacity planning tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   // ─── Prompt templates ────────────────────────────────────────────────────
@@ -781,7 +781,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Iteration guide: how to improve a prompt that is almost right without starting from scratch",
       ],
       whoItsFor: "Professionals who use AI tools daily but get inconsistent results and want a systematic approach to prompting that produces reliable output.",
-      ctaNote: "Free guide. Build a custom prompt library for your team in four weeks with the Torvi PM or Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -802,7 +802,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Adoption guide: how to get the team to use the library rather than continuing to improvise",
       ],
       whoItsFor: "Team leads and operations professionals who want their team to benefit from standardised AI prompts, not just the people who enjoy experimenting with them.",
-      ctaNote: "Free guide. Build a custom prompt library tool in four weeks with the Torvi PM or Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -823,7 +823,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Worked examples: before and after for an executive summary, a project update, and a client proposal",
       ],
       whoItsFor: "Senior professionals who write work documents regularly and want to use AI to produce first drafts faster without losing their voice or standard.",
-      ctaNote: "Free guide. Build a document automation tool for your team in four weeks with the Torvi PM or Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -844,7 +844,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Iteration guide: how to improve report output quality through prompt refinement",
       ],
       whoItsFor: "Operations managers and project leads who use AI for report generation and want to move from mediocre outputs to reports they would send without heavy editing.",
-      ctaNote: "Free guide. Build a reporting automation tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -865,7 +865,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Format guide: the SOP structure that works for both compliance and usability",
       ],
       whoItsFor: "Operations managers and team leads who need to document processes quickly and want to use AI to eliminate the blank-page problem.",
-      ctaNote: "Free guide. Build a process documentation tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -886,7 +886,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Iteration approach: how to improve a system prompt without breaking what already works",
       ],
       whoItsFor: "Professionals building custom AI tools and anyone who wants their AI workflows to produce consistent output across different users and inputs.",
-      ctaNote: "Free guide. Build a custom AI tool with well-designed system prompts in four weeks with the Torvi PM or Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   // ─── Consulting AI tools ─────────────────────────────────────────────────
@@ -908,7 +908,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Client perception guide: how to use AI without it showing in the quality of your output",
       ],
       whoItsFor: "Independent consultants and fractional executives who produce a consistent set of client deliverables and want to reduce production time without reducing quality.",
-      ctaNote: "Free guide. Build a consulting deliverable automation tool in four weeks with the Torvi Consultant track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -929,7 +929,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Build path: how to build this tool with Cursor and basic prompting without a development background",
       ],
       whoItsFor: "Consultants managing multiple client engagements who produce status reports regularly and want a tool that makes the process systematic and scalable.",
-      ctaNote: "Free guide. Build your client reporting tool in four weeks with the Torvi Consultant track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -950,7 +950,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Review and calibration: how to turn a solid first draft into a proposal that wins",
       ],
       whoItsFor: "Independent consultants who write proposals regularly and want to cut the production time without compromising the quality of their approach narrative.",
-      ctaNote: "Free guide. Build a proposal automation tool in four weeks with the Torvi Consultant track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -971,7 +971,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Follow-up automation: how to send a confirmation and next-steps email automatically after intake completion",
       ],
       whoItsFor: "Independent consultants who onboard new clients regularly and want to replace the intake email chain with a professional, automated process.",
-      ctaNote: "Free guide. Build a client intake tool in four weeks with the Torvi Consultant track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -992,7 +992,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Maintenance process: how to keep the playbook current as your methodology evolves",
       ],
       whoItsFor: "Independent consultants who want to systematise their delivery, reduce onboarding time for collaborators, and build a practice that is not entirely dependent on their personal involvement.",
-      ctaNote: "Free guide. Build your consulting playbook tool in four weeks with the Torvi Consultant track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   // ─── Vibe coding / training ──────────────────────────────────────────────
@@ -1014,7 +1014,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Deployment basics: how to get a working tool accessible to you or your team in under an hour",
       ],
       whoItsFor: "Senior professionals with no development background who want to build a working internal tool and are willing to put in 3–5 hours a week for four to six weeks.",
-      ctaNote: "Free guide. Get a structured four-week path to a working tool with the Torvi programme. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a working tool for your own job? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1035,7 +1035,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Deployment guide: how to host a working tool your team can access without a DevOps background",
       ],
       whoItsFor: "Professionals who have an idea for a tool that would save their team time and want a practical path to building and shipping it themselves.",
-      ctaNote: "Free guide. Get a structured guided path to a working tool with the Torvi programme. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a working tool for your own job? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1056,7 +1056,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Debugging guide: what to do when Cursor produces code that does not work as expected",
       ],
       whoItsFor: "Non-developers who want to use Cursor to build internal tools and need a practical guide to getting useful output, not just an introduction to the interface.",
-      ctaNote: "Free guide. Build a complete tool with Cursor in four weeks with the Torvi programme. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a working tool for your own job? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1077,7 +1077,7 @@ export const howToGuidePages: PSEOPage[] = [
         "First project guide: the scope and structure that gives a first tool-building project the best chance of success",
       ],
       whoItsFor: "Operations managers, PMs, and consultants who want to build internal tools but do not have a development background and are not sure what approach to take.",
-      ctaNote: "Free guide. Get a structured path to your first tool in four weeks with the Torvi programme. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a working tool for your own job? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1092,13 +1092,13 @@ export const howToGuidePages: PSEOPage[] = [
     body: {
       intro: "Four weeks is enough time to build and ship one well-scoped AI tool. The discipline is in the scoping: one workflow, one user type, one input format, one output format. This guide breaks the four weeks into a day-by-day plan that works for someone spending 3–5 hours a week on the build.",
       whatYouGet: [
-        "Week 0 scoping: the brief format and the constraints that make a four-week build realistic",
+        "Scoping: the brief format and the constraints that keep a first build small enough to finish",
         "Weeks 1–4 build plan: what to build each week, how to test it, and how to know when to move on",
         "Decision guide: when to scope down, when to push forward, and when to stop and ship what you have",
         "Deployment checklist: what needs to be true before you can call the tool shipped",
       ],
       whoItsFor: "Professionals who have been thinking about building a tool for months and want a structured, time-boxed path to actually shipping it.",
-      ctaNote: "Free guide. Get a guided four-week build with office hours support through the Torvi programme. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a working tool for your own job? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   // ─── Internal tools ──────────────────────────────────────────────────────
@@ -1120,7 +1120,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Deployment guide: how to host an internal tool your team can access without infrastructure overhead",
       ],
       whoItsFor: "Operations managers and PMs who want to build a working internal tool and ship it without hiring a developer or waiting in the engineering queue.",
-      ctaNote: "Free guide. Build your internal tool in four weeks with the Torvi programme. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1141,7 +1141,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Maintenance workflow: how to keep the knowledge base accurate without a dedicated content team",
       ],
       whoItsFor: "Operations managers and team leads who want institutional knowledge to be accessible to the whole team, not just the people who have been around the longest.",
-      ctaNote: "Free guide. Build a custom knowledge base tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1162,7 +1162,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Sharing and access: how to make the dashboard available to the right people without a complex permissions setup",
       ],
       whoItsFor: "Operations managers and team leads who need a shared, always-current view of team metrics and project status for their function.",
-      ctaNote: "Free guide. Build your internal dashboard in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1183,7 +1183,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Build path: Cursor-based approach for non-developers building their first task tool",
       ],
       whoItsFor: "Operations managers and team leads whose current task tool does not fit their workflow and who are willing to invest four weeks in building something that does.",
-      ctaNote: "Free guide. Build a custom task management tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1204,7 +1204,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Status tracking: how to give requesters visibility into where their request is in the process",
       ],
       whoItsFor: "Operations managers who coordinate approval processes across multiple people and want to replace email chains with a purpose-built workflow tool.",
-      ctaNote: "Free guide. Build an approval workflow tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   // ─── PRD and requirements ────────────────────────────────────────────────
@@ -1226,7 +1226,7 @@ export const howToGuidePages: PSEOPage[] = [
         "AI-assisted drafting: how to use AI to generate the scaffolding so you can focus on the content",
       ],
       whoItsFor: "Product managers who write PRDs regularly and want a reliable structure that works for simple features and complex initiatives alike.",
-      ctaNote: "Free guide. Build a PRD generation tool in four weeks with the Torvi PM track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1247,7 +1247,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Prioritisation guide: how to rank NFRs when you cannot specify everything perfectly",
       ],
       whoItsFor: "Product managers and BAs who write requirements for development teams and want their non-functional requirements to be actionable, not aspirational.",
-      ctaNote: "Free guide. Build a requirements generation tool in four weeks with the Torvi PM track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1268,7 +1268,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Worked example: requirements gathering for a reporting automation project using AI throughout",
       ],
       whoItsFor: "Product managers and business analysts who lead requirements gathering for development projects and want to reduce the cycles of clarification and rewrite.",
-      ctaNote: "Free guide. Build a requirements gathering tool in four weeks with the Torvi PM track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   // ─── Ops and general ─────────────────────────────────────────────────────
@@ -1290,7 +1290,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Worked example: product backlog prioritised using AI across twelve items",
       ],
       whoItsFor: "Product managers and ops leads who manage a large queue of competing work and want to apply consistent criteria without manual scoring for every item.",
-      ctaNote: "Free guide. Build a prioritisation tool in four weeks with the Torvi PM or Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1311,7 +1311,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Template library: the five professional email structures used most often by senior professionals",
       ],
       whoItsFor: "Senior professionals who write complex, high-stakes emails regularly and want to reduce the time spent on drafting without losing their professional standard.",
-      ctaNote: "Free guide. Build an email workflow tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1332,7 +1332,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Build options: Notion database, Airtable, or custom build — when each is right",
       ],
       whoItsFor: "Operations managers and Chiefs of Staff who manage a portfolio of concurrent projects and want a tracking system that produces reliable visibility without manual data assembly.",
-      ctaNote: "Free guide. Build a project tracking tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1353,7 +1353,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Completion tracking: how to give HR visibility into onboarding progress across new starters",
       ],
       whoItsFor: "HR leads and operations managers who run onboarding for a growing team and want a consistent, low-maintenance process that does not depend on any individual's attention.",
-      ctaNote: "Free guide. Build an onboarding automation tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1374,7 +1374,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Action tracking: how to close the loop on feedback so respondents know it was acted on",
       ],
       whoItsFor: "Product managers and ops leads who collect feedback from customers, users, or internal stakeholders and want a system rather than a spreadsheet of open-ended responses.",
-      ctaNote: "Free guide. Build a feedback system tool in four weeks with the Torvi PM or Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1395,7 +1395,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Maintenance light approach: how to keep shared knowledge current without a dedicated librarian",
       ],
       whoItsFor: "Operations managers and team leads at growing organisations where institutional knowledge is starting to concentrate in individuals rather than systems.",
-      ctaNote: "Free guide. Build a knowledge sharing tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1416,7 +1416,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Build path: how to build a custom CRM with Cursor and a lightweight database without a developer",
       ],
       whoItsFor: "Independent consultants and small teams who have outgrown spreadsheet CRM but do not need the complexity or cost of an enterprise CRM platform.",
-      ctaNote: "Free guide. Build a custom CRM in four weeks with the Torvi Consultant track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1437,7 +1437,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Tool selection: Notion, Confluence, and custom — what each is best for",
       ],
       whoItsFor: "Operations leads and team leads at growing companies who need to scale institutional knowledge without the overhead of a full-time knowledge management role.",
-      ctaNote: "Free guide. Build a company wiki tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -1458,7 +1458,7 @@ export const howToGuidePages: PSEOPage[] = [
         "Build path: a non-engineer approach to building a data pipeline with Cursor and lightweight infrastructure",
       ],
       whoItsFor: "Operations managers and analysts who need data from multiple sources in one place for reporting, and want to stop doing the consolidation manually.",
-      ctaNote: "Free guide. Build a data pipeline tool in four weeks with the Torvi Ops track. Founding rate €200.",
+      ctaNote: "Free guide. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];

@@ -19,7 +19,7 @@ export const meetingsActionItemsPages: PSEOPage[] = [
         "Worked example for a weekly ops review",
       ],
       whoItsFor: "Team leads and project managers who run recurring meetings and want to stop wasting 30 minutes at the end asking what was decided and who is doing what.",
-      ctaNote: "Free template. If you want to build an AI meeting tool that generates agendas and captures action items automatically, the Torvi Ops track covers it.",
+      ctaNote: "Free template pack. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -40,7 +40,7 @@ export const meetingsActionItemsPages: PSEOPage[] = [
         "Worked example from a project review meeting",
       ],
       whoItsFor: "Team leads and project managers who track action items across multiple meetings and want a consistent format that makes follow-through impossible to avoid.",
-      ctaNote: "Free template. To build an action item tracking tool that pulls from your meetings automatically, the Torvi Ops track is how.",
+      ctaNote: "Free template pack. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -61,7 +61,7 @@ export const meetingsActionItemsPages: PSEOPage[] = [
         "Worked example for a steering committee meeting",
       ],
       whoItsFor: "Chiefs of Staff, project managers, and executive assistants who take minutes regularly and want a consistent, professional format they can produce in under 10 minutes.",
-      ctaNote: "Free template. To build an automated meeting minutes tool that generates these from recordings, the Torvi Ops track covers it.",
+      ctaNote: "Free template. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -82,7 +82,7 @@ export const meetingsActionItemsPages: PSEOPage[] = [
         "Worked example from a product review meeting",
       ],
       whoItsFor: "Anyone who takes notes in meetings and wants a format that is faster to produce and more useful to receive than a wall of bullet points.",
-      ctaNote: "Free template. To build a meeting notes tool that automates this entirely, the Torvi Ops or PM track shows you how.",
+      ctaNote: "Free template pack. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -103,7 +103,7 @@ export const meetingsActionItemsPages: PSEOPage[] = [
         "Async standup guide: how to run standups that do not require a meeting",
       ],
       whoItsFor: "Team leads, PMs, and ops managers who run standups and want a format that is quick to complete and useful to read — without another 15-minute meeting.",
-      ctaNote: "Free template. To build an automated standup tool that pulls from your task tracker, the Torvi Ops track covers it in Week 1.",
+      ctaNote: "Free template pack. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -124,7 +124,7 @@ export const meetingsActionItemsPages: PSEOPage[] = [
         "Worked example from a senior ops manager's weekly review",
       ],
       whoItsFor: "Senior professionals who feel reactive and want a simple weekly planning practice that keeps them focused on what actually matters.",
-      ctaNote: "Free template. If you want to build a weekly planning tool for your team, the Torvi run gives you the path from idea to shipped in four weeks.",
+      ctaNote: "Free template pack. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -145,7 +145,7 @@ export const meetingsActionItemsPages: PSEOPage[] = [
         "Worked example from a project team after a challenging sprint",
       ],
       whoItsFor: "Team leads and project managers who run retrospectives and want a format that produces real change, not just a record of complaints.",
-      ctaNote: "Free template. To build a retro and continuous improvement tool for your team, the Torvi Ops track is the guided path.",
+      ctaNote: "Free template pack. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -166,7 +166,7 @@ export const meetingsActionItemsPages: PSEOPage[] = [
         "A worked end-to-end example with a real 30-minute team meeting",
       ],
       whoItsFor: "Chiefs of Staff, project managers, and executive assistants who take minutes for multiple recurring meetings and want to eliminate the 30-minute post-meeting writing session.",
-      ctaNote: "Free guide. To build a custom meeting minutes tool integrated with your specific workflow, the Torvi Ops track is the structured path.",
+      ctaNote: "Free to read. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];

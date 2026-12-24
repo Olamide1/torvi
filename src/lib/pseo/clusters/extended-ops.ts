@@ -19,7 +19,7 @@ export const extendedOpsPages: PSEOPage[] = [
         "A short evaluation checklist for any ops tool you are considering",
       ],
       whoItsFor: "Operations managers evaluating automation options who want a practical framework for decision-making, not a vendor comparison article.",
-      ctaNote: "Free guide. If you want to build the custom automation your ops function actually needs, the Torvi Ops track is the four-week path to ship it.",
+      ctaNote: "Free to read. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -40,7 +40,7 @@ export const extendedOpsPages: PSEOPage[] = [
         "Variants for project intake, support intake, and change request intake",
       ],
       whoItsFor: "Operations managers who handle incoming requests from across the business and want a consistent, fast intake process that routes work to the right place every time.",
-      ctaNote: "Free template. To build an automated intake and routing tool, the Torvi Ops track covers it in Weeks 1–2.",
+      ctaNote: "Free template pack. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -61,7 +61,7 @@ export const extendedOpsPages: PSEOPage[] = [
         "Worked example for an ops function handling requests from five internal teams",
       ],
       whoItsFor: "Operations leads and project managers who receive requests from multiple teams and want to standardise the intake so requests arrive complete and routable.",
-      ctaNote: "Free template. To automate your request intake process end to end, the Torvi Ops track gives you the guided four-week path.",
+      ctaNote: "Free template. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -82,7 +82,7 @@ export const extendedOpsPages: PSEOPage[] = [
         "Worked example: project intake to Notion routing automation",
       ],
       whoItsFor: "Ops managers and process owners planning workflow automation who want to reduce re-work by getting the design right before the build starts.",
-      ctaNote: "Free template. To build and ship your workflow automation in four weeks, the Torvi Ops track gives you the guided path.",
+      ctaNote: "Free template. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -103,7 +103,7 @@ export const extendedOpsPages: PSEOPage[] = [
         "Worked example: internal IT helpdesk routing built with AI classification",
       ],
       whoItsFor: "Ops managers who manage a task or request queue and want to eliminate manual triage without losing routing accuracy.",
-      ctaNote: "Free guide. To build your task routing tool in four weeks, the Torvi Ops track is the guided path.",
+      ctaNote: "Free to read. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -124,7 +124,7 @@ export const extendedOpsPages: PSEOPage[] = [
         "Escalation logic template: what happens when the AI is not confident",
       ],
       whoItsFor: "Operations managers building intake automation for the first time who want a clear blueprint before they start building.",
-      ctaNote: "Free guide. The Torvi Ops track gives you a four-week guided path to ship your intake automation.",
+      ctaNote: "Free to read. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -145,7 +145,7 @@ export const extendedOpsPages: PSEOPage[] = [
         "Worked example: consultant project intake built and deployed in three weeks",
       ],
       whoItsFor: "Ops managers who want to replace a manual intake queue with an automated system that handles the triage work.",
-      ctaNote: "Free guide. The Torvi Ops track is the four-week path to ship this.",
+      ctaNote: "Free to read. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -166,7 +166,7 @@ export const extendedOpsPages: PSEOPage[] = [
         "Evaluation framework: how to assess any AI tool before committing",
       ],
       whoItsFor: "Operations managers who want a clear, opinionated view of the AI tools landscape for their function — without a sales pitch.",
-      ctaNote: "Free guide. If you want to build the specific tool your ops team needs, the Torvi Ops track gives you the four-week path.",
+      ctaNote: "Free to read. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -187,7 +187,7 @@ export const extendedOpsPages: PSEOPage[] = [
         "Distribution guide: format and channel by audience",
       ],
       whoItsFor: "Ops managers and team leads who send weekly reports to multiple audiences and want a format that is fast to produce and consistently useful to receive.",
-      ctaNote: "Free template. To automate your weekly reporting workflow, the Torvi Ops track covers it.",
+      ctaNote: "Free template. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -208,7 +208,7 @@ export const extendedOpsPages: PSEOPage[] = [
         "Variants for ops, product, revenue, and people dashboards",
       ],
       whoItsFor: "Operations managers and team leads who need a dashboard their leadership team will actually read and act on.",
-      ctaNote: "Free template. To build a live KPI dashboard that populates automatically, the Torvi Ops track is how.",
+      ctaNote: "Free template pack. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -229,7 +229,7 @@ export const extendedOpsPages: PSEOPage[] = [
         "Escalation logic for stalled approvals",
       ],
       whoItsFor: "Ops managers and Chiefs of Staff who manage approval workflows across multiple functions and want a consistent process that does not require chasing people.",
-      ctaNote: "Free template. To build an automated approvals tool, the Torvi Ops track covers it.",
+      ctaNote: "Free template pack. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -250,7 +250,7 @@ export const extendedOpsPages: PSEOPage[] = [
         "Renewal alert workflow: how to set up automated reminders for contract renewals",
       ],
       whoItsFor: "Ops managers responsible for vendor relationships who want a simple, maintainable vendor register without a complex procurement tool.",
-      ctaNote: "Free template. To build a vendor management tool for your ops function, the Torvi Ops track is the guided path.",
+      ctaNote: "Free template pack. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];

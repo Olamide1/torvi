@@ -1,0 +1,442 @@
+keyword,demand_tier,relative_interest_vs_ai_coding_course_100,recent_vs_12mo_avg,intent_score,intent_tags,autocomplete_rank
+"ai tools for business",A,788.06,0.75,5,tool/software|role-specific,1
+"claude code for vs code",A,785.37,0.26,5,comparison,1
+"ai meeting notes",A,312.99,0.33,5,own-target,0
+"best ai for cursor",A,223.45,0.15,4,best/review,4
+"best vibe coding",A,184.8,0.4,4,best/review,5
+"best claude code to use",A,158.93,0.39,4,best/review,4
+"ai tools for operations",A,157.94,2.03,5,tool/software|role-specific,2
+"cursor ai for vs",A,146.1,0.11,5,comparison,6
+"vibe coding vs coding",A,121.58,0.37,5,comparison,6
+"what is the best cursor",A,117.21,0.25,5,best/review|informational,2
+"best claude code for coding",A,103.21,0.41,4,best/review,1
+"ai coding course",A,100,1,5,anchor,1
+"best for vibe coding",A,93.55,0.47,4,best/review,5
+"ai tools for beginners",A,85.3,0.24,5,tool/software|role-specific,3
+"best ai tools for operations",A,77.48,2.32,9,best/review|tool/software|role-specific,2
+"best vibe coding ai",A,73.75,0.3,4,best/review,4
+"meeting notes ai best",A,64.93,0.32,4,best/review,1
+"claude code for vs code extension",A,64.47,0.14,5,comparison,4
+"best ai for operations management",A,62.36,0.61,6,best/review|role-specific,1
+"course for claude code",A,57.07,0.18,5,course/training,7
+"best cursor ai for coding",A,54.31,0.19,4,best/review,1
+"ai tools for product operations",A,51.29,5.17,5,tool/software|role-specific,1
+"ai coding courses",A,50.47,0.22,5,course/training,1
+"ai code review course",B,47.61,0.04,9,course/training|best/review,2
+"ai coding programs",B,46.96,0.22,5,course/training,6
+"best ai coding training",B,44.24,0.19,9,course/training|best/review,7
+"ai tools for business development",B,43.77,0.45,5,tool/software|role-specific,4
+"vibe coding cost",B,36.56,0.14,4,price,7
+"ai tools for literature review",B,34.04,0.1,7,best/review|tool/software,1
+"best ai tools for business operations",B,32.97,4.55,9,best/review|tool/software|role-specific,1
+"best vibe coding tools",B,31.27,0.31,4,best/review,1
+"ai coding classes",B,30.57,0.13,5,course/training,2
+"best vibe coding app",B,26.59,0.2,4,best/review,3
+"vibe coding course",B,25.56,0.33,5,course/training,1
+"best ai coding course",B,25.23,0.14,9,course/training|best/review,7
+"ai tools for operations management",B,24.63,0.68,5,tool/software|role-specific,1
+"ai app builder for business",B,24.58,0.1,5,tool/software|role-specific,1
+"best ai tools for sales operations",B,24.02,6.02,7,best/review|tool/software,4
+"ai tools for consultants",B,23.31,0.59,5,tool/software|role-specific,1
+"ai tools for contract review",B,22.94,0.3,7,best/review|tool/software,5
+"cursor ai for code review",B,22.85,0,4,best/review,5
+"best ai coding for beginners",B,22.1,0.07,6,best/review|role-specific,1
+"ai tools for beginners free",B,22,0.11,5,tool/software|role-specific,7
+"best claude code model for coding",B,19.62,0.54,4,best/review,7
+"best ai tools for brand management",B,18.05,1.12,7,best/review|tool/software,5
+"best ai coding courses",B,17.69,0.05,9,course/training|best/review,1
+"best ai for product managers",B,16.62,0.9,6,best/review|role-specific,1
+"training vibe coding",B,15.45,0.1,5,course/training,3
+"ai coding course price",B,15.28,0,9,course/training|price,1
+"vibe coding best practices",B,15.07,0.04,4,best/review,2
+"prompt template best practices",B,14.56,0,6,best/review|template,4
+"ai coding agent course",B,14.04,0.04,5,course/training,1
+"how to cursor ai in vs code",B,13.62,0.05,6,comparison|informational,2
+"ai coding course free",B,13.62,0.11,5,course/training,1
+"ai tools for business analyst",B,13.25,0.28,5,tool/software|role-specific,2
+"ai code development course",B,12.97,0.07,5,course/training,3
+"best ai for chief of staff",B,12.64,0.12,6,best/review|role-specific,1
+"ai coding course online",B,12.2,0,5,course/training,1
+"best ai tools for operations management",B,12.17,0.97,9,best/review|tool/software|role-specific,1
+"ai coding course google",B,12.03,0.05,5,course/training,2
+"what is ai coding course",B,11.61,0.29,6,course/training|informational,3
+"best cursor rules for ai",B,11.52,0,4,best/review,3
+"best meeting notes ai app",B,11.47,0.05,4,best/review,2
+"best vibe coding for free",B,10.77,0.4,4,best/review,8
+"best ai app builder for business",C,9.93,0.16,9,best/review|tool/software|role-specific,1
+"alternative for claude code for free",C,9.88,0.31,5,comparison,1
+"ai tools for nonprofits",C,9.88,0.28,5,tool/software|role-specific,8
+"ai coding course claude",C,9.83,0.13,5,course/training,1
+"best ai tools for consultants",C,9.64,0.9,9,best/review|tool/software|role-specific,1
+"best vibe coding platform",C,9.18,0.17,7,best/review|tool/software,2
+"ai vibe coding course",C,9.18,0.07,5,course/training,1
+"ai tools for consulting firms",C,8.99,0.52,5,tool/software|role-specific,3
+"best prompt templates for ai",C,8.43,0.07,6,best/review|template,3
+"ai coding course github",C,8.38,0,5,course/training,1
+"best meeting notes ai free",C,7.63,0,4,best/review,4
+"ai coding tools course",C,7.07,0.04,5,course/training,1
+"ai coding learning course",C,6.88,0.09,5,course/training,2
+"best ai coding classes",C,6.79,0.09,9,course/training|best/review,8
+"cursor ai for programming",C,6.67,0,5,course/training,6
+"ai coding training course",C,6.04,0,5,course/training,3
+"notion meeting notes ai price",C,5.85,0,4,price,6
+"best app for meeting notes ai",C,5.52,0.11,4,best/review,5
+"ai coding assistant course",C,5.48,0,5,course/training,2
+"ai product manager professional certificate",C,5.2,0.12,5,course/training,6
+"ai code generator course",C,5.15,0,8,course/training|tool/software,3
+"course for vibe coding",C,5.06,0.12,5,course/training,4
+"best ai tools for a product manager",C,4.96,2.19,7,best/review|tool/software,2
+"chief of staff courses",C,4.96,0,5,course/training,6
+"best ai coding courses online",C,4.82,0,9,course/training|best/review,3
+"best claude code fork",C,4.78,0.19,4,best/review,2
+"best vibe coding for apps",C,4.78,0.13,4,best/review,6
+"best skills for cursor ai",C,4.68,0,4,best/review,8
+"retool alternatives",C,4.59,0.61,5,comparison,1
+"best ai for vibe coding for free",C,4.45,0.35,4,best/review,1
+"vibe coding vs agentic coding",C,4.17,0.6,5,comparison,1
+"best prd document",C,3.98,0,4,best/review,8
+"vibe coding course google",C,3.75,0,5,course/training,1
+"vibe coding certification",C,3.75,0,5,course/training,4
+"no code ai course online",C,3.65,0,5,course/training,8
+"ai for operations management course",C,3.51,0,7,course/training|role-specific,1
+"best cursor ai model for coding",C,3.46,0,4,best/review,2
+"cursor ai for vs code extension",C,3.4,0,5,comparison,2
+"course claude code in action",C,3.37,0.37,5,course/training,1
+"best meeting notes ai tool",C,3.14,0.59,4,best/review,3
+"cursor ai vs xai",C,3.04,0,5,comparison,8
+"ai product manager best course",C,2.95,0.11,9,course/training|best/review,5
+"chief of staff ai training",C,2.81,0,5,course/training,6
+"ai coding tools for beginners",C,2.76,0.11,5,tool/software|role-specific,8
+"best vibe coding website builder",C,2.62,0,7,best/review|tool/software,7
+"vibe coding ai class",C,2.53,0,5,course/training,7
+"vibe coding course best",C,2.48,0.13,9,course/training|best/review,4
+"ai tools for business consultants",C,2.39,0.26,5,tool/software|role-specific,5
+"ai vibe coding course google",C,2.34,0,5,course/training,2
+"best ai tools for product managers",C,2.29,0.81,9,best/review|tool/software|role-specific,1
+"best alternative for cursor ai",C,2.15,0,9,comparison|best/review,5
+"ai meeting notes notion pricing",C,2.11,0,4,price,3
+"ai coding course fees",C,1.83,0.17,5,course/training,3
+"ai agents vibe coding course",C,1.78,0,5,course/training,5
+"vibe coding course with google",C,1.73,0,5,course/training,4
+"ai coding course online free",C,1.69,0.18,5,course/training,2
+"intensive vibe coding course with google",C,1.69,0,5,course/training,6
+"ai operations manager certification",C,1.64,0,5,course/training,2
+"ai coding course name",C,1.26,0,5,course/training,2
+"ai courses for product managers",C,1.22,0.51,7,course/training|role-specific,3
+"vibe coding udemy",C,1.22,0.51,5,course/training,8
+"ai tools for chief of staff",C,1.2,0,5,tool/software|role-specific,2
+"ai coding course udemy",C,1.12,0.28,5,course/training,1
+"vibe coding course free",C,1.08,0.29,5,course/training,1
+"vibe coding course kaggle",C,1.03,0,5,course/training,2
+"vibe coding classes",C,1.03,0,5,course/training,3
+"ai course without coding",C,1.03,0.6,5,course/training,7
+"best ai tools for internal audit",D,0.89,0.35,7,best/review|tool/software,1
+"best ai coding agent for beginners",D,0.84,0,6,best/review|role-specific,4
+"ai coding crash course",D,0.84,4.42,5,course/training,3
+"google vibe coding course kaggle",D,0.84,0,5,course/training,5
+"best ai research helper",D,0.84,0,4,best/review,1
+"for vibe coding which ai is best",D,0.84,0.74,4,best/review,1
+"ai coding course duration",D,0.8,0,5,course/training,1
+"best vibe coding for beginners",D,0.75,0,6,best/review|role-specific,7
+"coursera ai coding course",D,0.75,0,5,course/training,1
+"best vibe coding projects",D,0.75,0,4,best/review,8
+"anthropic course claude code in action",D,0.7,0.88,5,course/training,2
+"ai product manager workshop",D,0.7,0,5,course/training,7
+"ai for product managers training",D,0.66,0.95,7,course/training|role-specific,1
+"what is the best mouse cursor",D,0.66,0.47,5,best/review|informational,4
+"what is the best way to take meeting notes",D,0.66,1.42,5,best/review|informational,4
+"ai for product managers course",D,0.61,0.51,7,course/training|role-specific,1
+"vibe coding course claude",D,0.61,0,5,course/training,1
+"kaggle intensive vibe coding course",D,0.61,0,5,course/training,7
+"ai product manager online course",D,0.56,0,5,course/training,2
+"vibe coding bootcamp",D,0.56,0,5,course/training,3
+"best extensions for cursor ai",D,0.56,0,4,best/review,6
+"ai coding course singapore",D,0.51,0,5,course/training,1
+"vibe coding course price",D,0.47,0,9,course/training|price,3
+"best internal tool builder",D,0.42,6.63,7,best/review|tool/software,1
+"ai certification for operations manager",D,0.42,0,7,course/training|role-specific,8
+"ai tools for product management tasks",D,0.42,6.63,5,tool/software|role-specific,1
+"google vibe coding course june 2026",D,0.42,0,5,course/training,1
+"ai coding workflow course",D,0.42,0,5,course/training,1
+"vibe coding vs agentic engineering",D,0.42,0,5,comparison,8
+"vibe coding vs no code",D,0.42,0,5,own-target,0
+"best ai app builder for small business",D,0.37,0,7,best/review|tool/software,1
+"ai product manager training course",D,0.37,0,5,course/training,4
+"intensive vibe coding course with google kaggle",D,0.37,0,5,course/training,7
+"claude code for personal use cost",D,0.37,0,4,price,2
+"the complete ai coding course",D,0.33,0,5,course/training,4
+"vibe coding vs traditional coding",D,0.33,0,5,comparison,7
+"ai agents intensive vibe coding course with google 2026",D,0.3,0,5,course/training,6
+"best ai for product managers course",D,0.28,0,11,course/training|best/review|role-specific,2
+"best prompt template for claude code",D,0.28,0,6,best/review|template,5
+"vibe coding course pdf",D,0.28,0,5,course/training,1
+"github vibe coding course",D,0.28,0,5,course/training,2
+"ai no code automation course",D,0.28,0,5,course/training,8
+"alternative to retool",D,0.23,0,5,comparison,1
+"ai coding crash course pocock",D,0.23,6.62,5,course/training,3
+"vibe coding ai agents course with kaggle",D,0.23,0,5,course/training,8
+"best ai training for product managers",D,0.19,1.66,11,course/training|best/review|role-specific,6
+"best prompt templates for claude",D,0.19,0,6,best/review|template,2
+"vibe coding vs ai assisted coding",D,0.19,3.31,5,comparison,2
+"vibe coding course uk",D,0.19,0,5,course/training,3
+"vibe coding course india",D,0.19,0,5,course/training,5
+"ai product manager google certification",D,0.19,0,5,course/training,5
+"claude code for individuals pricing",D,0.19,0,4,price,7
+"ai coding course stanford",D,0.15,0,5,course/training,2
+"vibe coding course for free",D,0.15,0,5,course/training,6
+"best vibe coding courses",D,0.14,0,9,course/training|best/review,1
+"ai for product managers certification",D,0.14,0,7,course/training|role-specific,2
+"best ai tools for internal communications",D,0.14,0,7,best/review|tool/software,3
+"claude code course for beginners",D,0.14,0,7,course/training|role-specific,3
+"best ai books for product managers",D,0.14,0,6,best/review|role-specific,7
+"vibe coding course online",D,0.14,0,5,course/training,1
+"coursera vibe coding course",D,0.14,0,5,course/training,1
+"ai coding course london",D,0.14,0,5,course/training,1
+"ai coding course mit",D,0.14,0,5,course/training,1
+"vibe coding course replit",D,0.14,0,5,course/training,2
+"vibe coding course google and kaggle",D,0.14,0,5,course/training,3
+"the ultimate ai coding course with cursor",D,0.14,0,5,course/training,4
+"ai chief of staff course",D,0.14,0,5,course/training,4
+"vibe coding learning course",D,0.14,0,5,course/training,5
+"vibe coding website course",D,0.14,0,5,course/training,5
+"prd example software",D,0.14,0,5,tool/software|template,5
+"vibe coding linkedin course",D,0.14,0,5,course/training,6
+"vibe coding open course",D,0.14,0,5,course/training,6
+"ai product manager google course",D,0.14,0,5,course/training,6
+"vibe coding courses online",D,0.14,0,5,course/training,8
+"best plugins for cursor ai",D,0.14,0,4,best/review,7
+"ai coding training with cursor",D,0.14,0,5,own-target,0
+"internal tools for operations managers",D,0.14,0,5,own-target,0
+"prompt templates vs skills",D,0.12,0,7,comparison|template,4
+"list of ai tools for product managers",D,0.09,6.63,5,tool/software|role-specific,1
+"best ai courses for operations managers",E,0,,11,course/training|best/review|role-specific,2
+"best vibe coding course for beginners",E,0,,11,course/training|best/review|role-specific,4
+"best ai certifications for product managers",E,0,,11,course/training|best/review|role-specific,5
+"ai tools for product managers course",E,0,,10,course/training|tool/software|role-specific,1
+"best retool alternatives",E,0,,9,comparison|best/review,1
+"top ai tools for product managers",E,0,,9,best/review|tool/software|role-specific,2
+"best ai tools for chief of staff",E,0,,9,best/review|tool/software|role-specific,2
+"best free ai tools for product managers",E,0,,9,best/review|tool/software|role-specific,2
+"best vibe coding course on coursera",E,0,,9,course/training|best/review,2
+"best vibe coding course on udemy",E,0,,9,course/training|best/review,3
+"best ai prototyping tools for product managers",E,0,,9,best/review|tool/software|role-specific,3
+"ai coding crash course review",E,0,,9,course/training|best/review,3
+"best ai coding course udemy",E,0,,9,course/training|best/review,4
+"vibe coding course cost",E,0,,9,course/training|price,5
+"best vibe coding courses online",E,0,,9,course/training|best/review,5
+"best free ai tools for consultants",E,0,,9,best/review|tool/software|role-specific,6
+"best vibe coding course free",E,0,,9,course/training|best/review,7
+"vibe coding saas course",E,0,,8,course/training|tool/software,7
+"vibe coding vs software engineering",E,0,,8,comparison|tool/software,8
+"vibe coding course for beginners",E,0,,7,course/training|role-specific,1
+"ai for product managers free course",E,0,,7,course/training|role-specific,1
+"ai for product managers udemy",E,0,,7,course/training|role-specific,1
+"ai courses for chief of staff",E,0,,7,course/training|role-specific,1
+"cursor crash course & ai coding for beginners",E,0,,7,course/training|role-specific,1
+"cursor ai course for beginners",E,0,,7,course/training|role-specific,1
+"ai for product managers maven",E,0,,7,course/training|role-specific,1
+"ai courses for operations managers",E,0,,7,course/training|role-specific,1
+"ai coding course for beginners",E,0,,7,course/training|role-specific,2
+"ai coding course free for beginners",E,0,,7,course/training|role-specific,2
+"vibe coding for non programmers",E,0,,7,course/training|role-specific,2
+"ai prototyping for product managers maven",E,0,,7,course/training|role-specific,2
+"ai for product managers coursera",E,0,,7,course/training|role-specific,3
+"generative ai for product managers udemy",E,0,,7,course/training|role-specific,3
+"vibe coding course for non coders",E,0,,7,course/training|role-specific,4
+"ai for product management bootcamp",E,0,,7,course/training|role-specific,4
+"cursor ai for beginners ai coding crash course",E,0,,7,course/training|role-specific,5
+"claude code course for product managers",E,0,,7,course/training|role-specific,5
+"ai for product management pendo certification",E,0,,7,course/training|role-specific,5
+"claude code course for non coders",E,0,,7,course/training|role-specific,6
+"generative ai for product managers specialization certification",E,0,,7,course/training|role-specific,6
+"agentic ai course for product managers",E,0,,7,course/training|role-specific,6
+"best ai tool for writing standard operating procedures",E,0,,7,best/review|tool/software,6
+"vibe coding course for product managers",E,0,,7,course/training|role-specific,7
+"claude code for non programmers",E,0,,7,course/training|role-specific,7
+"ai for product management course pendo",E,0,,7,course/training|role-specific,7
+"generative ai for product managers specialization coursera",E,0,,7,course/training|role-specific,7
+"google ai course for product managers",E,0,,7,course/training|role-specific,7
+"best prompt templates for chatgpt",E,0,,6,best/review|template,1
+"how to vibe code course",E,0,,6,course/training|informational,1
+"best prd templates",E,0,,6,best/review|template,1
+"best prd templates from companies we adore",E,0,,6,best/review|template,2
+"vibe coding tutorial course",E,0,,6,course/training|informational,3
+"best ai coding assistant for beginners",E,0,,6,best/review|role-specific,3
+"best prd template for ai",E,0,,6,best/review|template,3
+"prompt template best practices salesforce",E,0,,6,best/review|template,6
+"best prompt template for copilot",E,0,,6,best/review|template,6
+"design prompt templates for consistency which is best",E,0,,6,best/review|template,7
+"best ai prompts for product managers",E,0,,6,best/review|role-specific,8
+"ai coding course in hindi",E,0,,5,course/training,1
+"learn cursor ai course",E,0,,5,course/training,1
+"free ai tools for product managers",E,0,,5,tool/software|role-specific,1
+"vibe coding course singapore",E,0,,5,course/training,1
+"vibe coding course andrew ng",E,0,,5,course/training,1
+"deep learning vibe coding course",E,0,,5,course/training,1
+"vibe coding course in delhi",E,0,,5,course/training,1
+"vibe coding course hong kong",E,0,,5,course/training,1
+"ai for vibe coding coursera",E,0,,5,course/training,1
+"ai coding course kya hota hai",E,0,,5,course/training,1
+"learn cursor ai udemy",E,0,,5,course/training,1
+"retool alternatives self hosted",E,0,,5,comparison,1
+"retool ai alternatives",E,0,,5,comparison,1
+"retool alternative open source",E,0,,5,comparison,1
+"ai prototyping tools for product managers",E,0,,5,tool/software|role-specific,1
+"gen ai tools for product managers",E,0,,5,tool/software|role-specific,1
+"prompt template for software development",E,0,,5,tool/software|template,1
+"vibe coding course by google",E,0,,5,course/training,1
+"vibe coding course edx",E,0,,5,course/training,1
+"vibe coding course kerala",E,0,,5,course/training,1
+"vibe coding course lovable",E,0,,5,course/training,1
+"vibe coding course malaysia",E,0,,5,course/training,1
+"vibe coding course telegram",E,0,,5,course/training,1
+"vibe coding course udemy",E,0,,5,course/training,1
+"vibe coding course with certificate free",E,0,,5,course/training,1
+"retool alternative free",E,0,,5,comparison,1
+"latest ai tools for product managers",E,0,,5,tool/software|role-specific,1
+"prd template software",E,0,,5,tool/software|template,1
+"ai coding course kitne saal ka hota hai",E,0,,5,course/training,2
+"vibe coding course bangla",E,0,,5,course/training,2
+"ai coding course in delhi",E,0,,5,course/training,2
+"online classes ai coding course",E,0,,5,course/training,2
+"prompt template for ai image generator",E,0,,5,tool/software|template,2
+"prompt template for software engineer",E,0,,5,tool/software|template,2
+"vibe coding course anthropic",E,0,,5,course/training,2
+"vibe coding course duration",E,0,,5,course/training,2
+"vibe coding prompt engineering course",E,0,,5,course/training,2
+"vibe coding course hindi",E,0,,5,course/training,2
+"vibe coding course in bangladesh",E,0,,5,course/training,2
+"vibe coding course london",E,0,,5,course/training,2
+"vibe coding course mit",E,0,,5,course/training,2
+"vibe coding course nsu",E,0,,5,course/training,2
+"vibe coding course outline",E,0,,5,course/training,2
+"vibe coding course pakistan",E,0,,5,course/training,2
+"vibe coding course stanford",E,0,,5,course/training,2
+"vibe coding tools course",E,0,,5,course/training,2
+"vibe coding course with certificate",E,0,,5,course/training,2
+"cursor ai alternative for xcode free",E,0,,5,comparison,2
+"cursor ai for designers course",E,0,,5,course/training,2
+"build vs buy internal tools",E,0,,5,comparison,2
+"retool alternatives open source",E,0,,5,comparison,2
+"vibe coding course for designers",E,0,,5,course/training,3
+"the ultimate ai coding course with cursor full stack",E,0,,5,course/training,3
+"vibe coding course bd",E,0,,5,course/training,3
+"ai agents vibe coding course from google and kaggle",E,0,,5,course/training,3
+"ai coding course in pune",E,0,,5,course/training,3
+"vibe coding course australia",E,0,,5,course/training,3
+"vibe coding course cursor",E,0,,5,course/training,3
+"vibe coding course download",E,0,,5,course/training,3
+"google vibe coding/agentic engineering course",E,0,,5,course/training,3
+"vibe coding course harvard",E,0,,5,course/training,3
+"vibe coding course linkedin learning",E,0,,5,course/training,3
+"vibe coding course microsoft",E,0,,5,course/training,3
+"vibe coding course syllabus",E,0,,5,course/training,3
+"vibe coding course with claude",E,0,,5,course/training,3
+"ai coder course udemy",E,0,,5,course/training,3
+"prd document vs brd",E,0,,5,comparison,3
+"vibe coding vs ai assisted development",E,0,,5,comparison,4
+"vibe coding with backend course in hyderabad",E,0,,5,course/training,4
+"ai coding crash course download",E,0,,5,course/training,4
+"ai coding crash course github",E,0,,5,course/training,4
+"ai coding for real engineers course download",E,0,,5,course/training,4
+"ai agent vibe coding course google",E,0,,5,course/training,4
+"vibe coding course codex",E,0,,5,course/training,4
+"ed donner vibe coding course",E,0,,5,course/training,4
+"vibe coding certification google",E,0,,5,course/training,4
+"vibe coding certification lovable",E,0,,5,course/training,4
+"vibe coding course melbourne",E,0,,5,course/training,4
+"vibe coding class nyc",E,0,,5,course/training,4
+"vibe coding courses on udemy",E,0,,5,course/training,4
+"vibe coding course skillsfuture",E,0,,5,course/training,4
+"yann dubois vibe coding course",E,0,,5,course/training,4
+"claude code course for developers",E,0,,5,course/training,4
+"ai product manager microsoft certification",E,0,,5,course/training,4
+"ai product manager offline course",E,0,,5,course/training,4
+"ai product manager vs data scientist",E,0,,5,comparison,4
+"vibe coding course for ux designers",E,0,,5,course/training,5
+"vibe coding vs spec driven development",E,0,,5,comparison,5
+"vibe coding beginner course",E,0,,5,course/training,5
+"vibe coding with frontend course in hyderabad",E,0,,5,course/training,5
+"vibe coding training malaysia",E,0,,5,course/training,5
+"vibe coding classes online",E,0,,5,course/training,5
+"vibe coding training philippines",E,0,,5,course/training,5
+"google vibe coding course registration",E,0,,5,course/training,5
+"vibe coding course sydney",E,0,,5,course/training,5
+"vibe coding tools training",E,0,,5,course/training,5
+"yann dubois stanford vibe coding course",E,0,,5,course/training,5
+"ai coding crash course bilibili",E,0,,5,course/training,5
+"principled ai coding course download",E,0,,5,course/training,5
+"ai coding for real engineers course",E,0,,5,course/training,5
+"ai coding crash course hero",E,0,,5,course/training,5
+"ai coding classes surrey",E,0,,5,course/training,5
+"retool alternatives free",E,0,,5,comparison,5
+"vibe coding app course",E,0,,5,course/training,6
+"intensive vibe coding course by google",E,0,,5,course/training,6
+"vibe coding crash course",E,0,,5,course/training,6
+"stanford vibe coding course github",E,0,,5,course/training,6
+"vibe coding course indonesia",E,0,,5,course/training,6
+"vibe coding master course",E,0,,5,course/training,6
+"vibe coding paid course",E,0,,5,course/training,6
+"vibe coding short course",E,0,,5,course/training,6
+"vibe coding training course",E,0,,5,course/training,6
+"uw vibe coding course",E,0,,5,course/training,6
+"complete ai coding course udemy",E,0,,5,course/training,6
+"ai product manager free certification",E,0,,5,course/training,6
+"ai product manager udemy course",E,0,,5,course/training,6
+"vibe coding vs prompt engineering",E,0,,5,comparison,7
+"vibe coding course for developers",E,0,,5,course/training,7
+"vibe coding complete course",E,0,,5,course/training,7
+"vibe coding certification linkedin",E,0,,5,course/training,7
+"vibe coding mastermind course",E,0,,5,course/training,7
+"google new vibe coding course",E,0,,5,course/training,7
+"vibe coding online course free",E,0,,5,course/training,7
+"vibe coding class purdue",E,0,,5,course/training,7
+"uae vibe coding course",E,0,,5,course/training,7
+"ai coding for designers course",E,0,,5,course/training,7
+"genai coding course",E,0,,5,course/training,7
+"vibe coding course in chennai",E,0,,5,course/training,8
+"vibe coding course for working professionals in 2026",E,0,,5,course/training,8
+"stanford ai vibe coding course",E,0,,5,course/training,8
+"vibe coding articulate classes",E,0,,5,course/training,8
+"vibe coding app development course",E,0,,5,course/training,8
+"vibe coding course fees",E,0,,5,course/training,8
+"new ai agent vibe coding course from google and kaggle",E,0,,5,course/training,8
+"vibe coding training online",E,0,,5,course/training,8
+"vibe coding training program",E,0,,5,course/training,8
+"replit free vibe coding course",E,0,,5,course/training,8
+"vibe coding training singapore",E,0,,5,course/training,8
+"intro to vibe coding course",E,0,,5,course/training,8
+"uwaterloo vibe coding course",E,0,,5,course/training,8
+"harvard ai coding course",E,0,,5,course/training,8
+"ai coding crash course udemy",E,0,,5,course/training,8
+"vibe coding with cursor ai course",E,0,,5,course/training,8
+"claude code for everyone course",E,0,,5,course/training,8
+"claude code course for designers",E,0,,5,course/training,8
+"ai product manager explorer certificate",E,0,,5,course/training,8
+"ai product manager free course with certificate",E,0,,5,course/training,8
+"notion ai meeting notes vs granola",E,0,,5,comparison,8
+"best way to learn cursor ai",E,0,,4,best/review,1
+"cursor ai sold for how much",E,0,,4,price,1
+"cursor ai yearly subscription",E,0,,4,price,2
+"best vibe coding for mobile apps",E,0,,4,best/review,3
+"best chief of staff ai agent",E,0,,4,best/review,3
+"best vibe coding for websites",E,0,,4,best/review,4
+"best vibe coding for ios apps",E,0,,4,best/review,5
+"cursor ai yearly price",E,0,,4,price,5
+"best claude code skills for developers",E,0,,4,best/review,5
+"best claude code plugins for developers",E,0,,4,best/review,6
+"best prd format",E,0,,4,best/review,7
+"best claude code skills for web design",E,0,,4,best/review,8
+"ai coding training for product managers",E,0,,5,own-target,0
+"ai coding training for operations managers",E,0,,5,own-target,0
+"ai coding course for managers",E,0,,5,own-target,0
+"ai coding training for consultants",E,0,,5,own-target,0
+"vibe coding workshop online",E,0,,5,own-target,0
+"build an internal tool without engineers",E,0,,5,own-target,0
+"retool alternative for non developers",E,0,,5,own-target,0
+"cursor vs claude code for beginners",E,0,,5,own-target,0
+"best vibe coding course for non developers",E,0,,5,own-target,0
+"is vibe coding safe for business",E,0,,5,own-target,0
+"cost to build an internal tool with ai",E,0,,5,own-target,0
+"ai tools product managers can build",E,0,,5,own-target,0
+"prompt templates for product managers",E,0,,5,own-target,0

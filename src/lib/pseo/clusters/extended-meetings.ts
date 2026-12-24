@@ -19,7 +19,7 @@ export const extendedMeetingsPages: PSEOPage[] = [
         "Worked example: sprint planning for a PM-built internal tool team",
       ],
       whoItsFor: "Product managers and engineering leads who run sprint planning and want to reduce the meeting time and the prep time without losing plan quality.",
-      ctaNote: "Free guide and templates. To build a sprint planning tool your team uses, the Torvi PM track covers it.",
+      ctaNote: "Free template. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -40,7 +40,7 @@ export const extendedMeetingsPages: PSEOPage[] = [
         "Worked example: distributed team retro synthesised from async Notion input",
       ],
       whoItsFor: "Team leads and Scrum Masters who run retrospectives and want a process that produces real actions, not just a shared document of complaints.",
-      ctaNote: "Free guide. To build a retrospective and continuous improvement tool for your team, the Torvi Ops track is the path.",
+      ctaNote: "Free to read. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -61,7 +61,7 @@ export const extendedMeetingsPages: PSEOPage[] = [
         "Worked example: full meeting notes pipeline for a product team",
       ],
       whoItsFor: "PMs and ops leads who attend multiple meetings daily and want a system that captures, structures, and routes everything without manual effort.",
-      ctaNote: "Free guide. To build a custom meeting notes automation tool, the Torvi PM or Ops track gives you the guided path.",
+      ctaNote: "Free to read. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -82,7 +82,7 @@ export const extendedMeetingsPages: PSEOPage[] = [
         "Worked example: project kickoff agenda generated from a brief",
       ],
       whoItsFor: "Team leads and PMs who prepare agendas for multiple meeting types and want a consistent, fast process that produces better agendas than writing from scratch.",
-      ctaNote: "Free guide. To build a meeting management tool for your team, the Torvi Ops track covers it.",
+      ctaNote: "Free to read. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -103,7 +103,7 @@ export const extendedMeetingsPages: PSEOPage[] = [
         "A meeting management system design guide for ops-heavy teams",
       ],
       whoItsFor: "Team leads and ops managers evaluating meeting tools who want a clear recommendation based on their team's specific context.",
-      ctaNote: "Free guide. To build a custom meeting management tool for your team, the Torvi Ops track is the guided path.",
+      ctaNote: "Free to read. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -124,7 +124,7 @@ export const extendedMeetingsPages: PSEOPage[] = [
         "A guide to getting consistent, high-quality minutes output from any AI tool",
       ],
       whoItsFor: "Ops managers and team leads evaluating meeting minutes tools who want a clear, unbiased guide to the options and their trade-offs.",
-      ctaNote: "Free guide. To build a custom meeting minutes tool for your specific workflow, the Torvi Ops track is how.",
+      ctaNote: "Free to read. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -145,7 +145,7 @@ export const extendedMeetingsPages: PSEOPage[] = [
         "Variants for internal team, stakeholder, and client audiences",
       ],
       whoItsFor: "Project managers and team leads who send recurring project updates and want a consistent, fast format that keeps everyone informed without becoming a reporting burden.",
-      ctaNote: "Free template. To automate project update generation from your project data, the Torvi PM or Ops track covers it.",
+      ctaNote: "Free template pack. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -166,7 +166,7 @@ export const extendedMeetingsPages: PSEOPage[] = [
         "Worked example: automated weekly project update from a Linear workspace",
       ],
       whoItsFor: "PMs and project leads who send weekly project updates to stakeholders and want to replace the manual write-up with an automated workflow.",
-      ctaNote: "Free guide. To build and ship your project update automation tool, the Torvi PM track gives you the four-week guided path.",
+      ctaNote: "Free to read. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -187,7 +187,7 @@ export const extendedMeetingsPages: PSEOPage[] = [
         "Worked example: team of 8 async standup automated with Notion + ChatGPT",
       ],
       whoItsFor: "Team leads and ops managers running async standups who spend too much time manually synthesising the daily updates.",
-      ctaNote: "Free guide. To build a standup automation tool for your team, the Torvi Ops track covers it.",
+      ctaNote: "Free to read. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -208,7 +208,7 @@ export const extendedMeetingsPages: PSEOPage[] = [
         "Worked example: a senior PM's weekly planning process using Notion and ChatGPT",
       ],
       whoItsFor: "Senior professionals who want a consistent weekly planning practice that keeps them focused and adapts to their actual workload.",
-      ctaNote: "Free guide. To build a weekly planning tool for your team, the Torvi run gives you the four-week path.",
+      ctaNote: "Free to read. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -229,7 +229,7 @@ export const extendedMeetingsPages: PSEOPage[] = [
         "Post-sprint review template that feeds into the next sprint plan",
       ],
       whoItsFor: "Product managers and engineering leads who run two-week sprints and want a planning process that starts and ends the session with clarity.",
-      ctaNote: "Free template. To build a sprint planning tool for your team, the Torvi PM track covers it.",
+      ctaNote: "Free template pack. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];

@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { LeadCapture } from "@/components/pseo/LeadCapture";
+import { PseoOffer } from "@/components/pseo/PseoOffer";
+import { RelatedPages } from "@/components/pseo/RelatedPages";
+import { StickyBuyBar } from "@/components/landing/StickyBuyBar";
+import { roleForPage, pseoPath } from "@/lib/pseo/pages";
 import { howToGuidePages } from "@/lib/pseo/clusters/how-to-guides";
 
 interface Props {
@@ -20,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: page.title,
     description: page.metaDescription,
+    alternates: { canonical: pseoPath(page) },
     openGraph: {
       title: page.title,
       description: page.metaDescription,
@@ -104,32 +109,13 @@ export default async function HowToPage({ params }: Props) {
               variant="banner"
             />
 
-            {/* Related templates nudge */}
-            <div className="border-t border-[#E7E5E4] pt-8">
-              <p className="text-xs text-[#78716C] uppercase tracking-[0.08em] font-semibold mb-3">
-                Free templates
-              </p>
-              <p className="text-sm text-[#78716C] leading-[1.75] mb-4">
-                Guides explain the approach. Templates give you the starting point. Browse the free library.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Link
-                  href="/templates"
-                  className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium rounded border border-[#E7E5E4] bg-white text-[#1C1917] hover:border-[#D6D3D1] transition-colors"
-                >
-                  Browse templates
-                </Link>
-                <Link
-                  href="/quiz"
-                  className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors"
-                >
-                  Get your free role kit
-                </Link>
-              </div>
-            </div>
+            <PseoOffer page={page} location="howto" />
+
+            <RelatedPages page={page} />
           </div>
         </div>
       </main>
+      <StickyBuyBar href={roleForPage(page) ? `/enroll?role=${roleForPage(page)}` : "/enroll"} location={`pseo_howto_sticky:${page.slug}`} />
     </>
   );
 }

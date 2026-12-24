@@ -19,7 +19,7 @@ export const opsToolPages: PSEOPage[] = [
         "Worked example for a project intake routing system",
       ],
       whoItsFor: "Operations managers and BizOps leads who handle incoming requests from multiple sources and want to replace ad hoc routing with a documented, repeatable system.",
-      ctaNote: "Free template. To build an automated task routing tool that applies this logic without manual intervention, the Torvi Ops track is how.",
+      ctaNote: "Free template. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -40,7 +40,7 @@ export const opsToolPages: PSEOPage[] = [
         "Worked example: ops intake SOP for a cross-functional team",
       ],
       whoItsFor: "Operations managers responsible for process documentation who need SOPs that are actually followed — not filed and forgotten.",
-      ctaNote: "Free template. To build a tool that generates and maintains SOPs from your team's actual process data, the Torvi Ops track covers it.",
+      ctaNote: "Free template pack. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -61,7 +61,7 @@ export const opsToolPages: PSEOPage[] = [
         "A worked example: a weekly ops report generated from a Notion database",
       ],
       whoItsFor: "Operations managers and PMs who produce the same weekly report every Friday and want to eliminate the 45-minute production process without sacrificing quality.",
-      ctaNote: "Free guide. To build a custom weekly reporting tool for your team, the Torvi Ops track is the guided path to ship it in four weeks.",
+      ctaNote: "Free template. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];
@@ -85,7 +85,7 @@ export const pmToolPages: PSEOPage[] = [
         "Worked example for a B2B workflow tool",
       ],
       whoItsFor: "Product managers who run quarterly or ad hoc competitive reviews and want a consistent format that produces strategic insight, not just a spreadsheet of features.",
-      ctaNote: "Free template. To build a competitive intelligence tool for your team, the Torvi PM track is the guided path.",
+      ctaNote: "Free template pack. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -106,7 +106,7 @@ export const pmToolPages: PSEOPage[] = [
         "Affinity mapping guide for large research volumes",
       ],
       whoItsFor: "Product managers who run user research regularly and want a process that produces usable insights, not just a folder full of interview recordings.",
-      ctaNote: "Free template. To build a research synthesis tool for your team, the Torvi PM track covers it.",
+      ctaNote: "Free template. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -127,7 +127,7 @@ export const pmToolPages: PSEOPage[] = [
         "Distribution guide: who needs what level of detail",
       ],
       whoItsFor: "Product managers who are in five or more meetings a week and want a consistent, fast meeting notes process that keeps everyone aligned without a 30-minute write-up.",
-      ctaNote: "Free template. To build an automated meeting notes tool for your team, the Torvi PM track covers it.",
+      ctaNote: "Free template. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -148,7 +148,7 @@ export const pmToolPages: PSEOPage[] = [
         "Worked example: a 45-minute product review meeting turned into structured notes in 3 minutes",
       ],
       whoItsFor: "Product managers who already use ChatGPT but want a repeatable, consistent workflow for meeting notes — not an improvised prompt every time.",
-      ctaNote: "Free guide. To build a meeting notes tool that runs this process automatically for your team, the Torvi PM track is the path.",
+      ctaNote: "Free to read. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -169,7 +169,7 @@ export const pmToolPages: PSEOPage[] = [
         "Worked example for an internal PM tool",
       ],
       whoItsFor: "Product managers who write requirements for engineering teams and want a format that is complete enough to prevent back-and-forth without being a 30-page document.",
-      ctaNote: "Free template. To build a requirements generation tool for your team, the Torvi PM track covers it.",
+      ctaNote: "Free template. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -190,7 +190,7 @@ export const pmToolPages: PSEOPage[] = [
         "Weekly and monthly variants",
       ],
       whoItsFor: "Product managers who send stakeholder updates to senior audiences and want a format that keeps people informed without creating work for themselves every week.",
-      ctaNote: "Free template. To build a stakeholder update automation tool for your team, the Torvi PM track covers it.",
+      ctaNote: "Free template. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];

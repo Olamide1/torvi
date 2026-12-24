@@ -19,7 +19,7 @@ export const promptTemplatePages: PSEOPage[] = [
         "Worked examples with before/after comparisons",
       ],
       whoItsFor: "PMs, project leads, and consultants who send stakeholder updates weekly and want a consistent, professional format without the 30-minute writing session.",
-      ctaNote: "Free templates. If you want to build a stakeholder update tool that pulls from your project data automatically, the Torvi PM or Consultant track covers it.",
+      ctaNote: "Free to read. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -40,7 +40,7 @@ export const promptTemplatePages: PSEOPage[] = [
         "Worked examples for project and operational contexts",
       ],
       whoItsFor: "Operations managers, PMs, and team leads who send recurring status updates and want to stop starting from a blank page each time.",
-      ctaNote: "Download the library free. To build a status update tool that generates these from your actual project data, the Torvi run is how.",
+      ctaNote: "Free template pack. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -61,7 +61,7 @@ export const promptTemplatePages: PSEOPage[] = [
         "A guide on feeding context to get accurate procedure steps, not generic ones",
       ],
       whoItsFor: "Operations leads and Chiefs of Staff responsible for process documentation who want to go from messy notes to a usable SOP in under an hour.",
-      ctaNote: "Free library. If you want to build a tool that generates and maintains SOPs from your team's actual process activity, the Torvi Ops track shows you how.",
+      ctaNote: "Free template pack. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -82,7 +82,7 @@ export const promptTemplatePages: PSEOPage[] = [
         "A guide on building a personal prompt system from this library",
       ],
       whoItsFor: "Senior professionals who use AI tools daily but want a reliable library to pull from instead of improvising prompts from scratch.",
-      ctaNote: "Free library. If you want to embed these into a tool that automates the workflow entirely, the Torvi run is the structured path.",
+      ctaNote: "Free to read. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -103,7 +103,7 @@ export const promptTemplatePages: PSEOPage[] = [
         "Worked example: quarterly roadmap review from a product team",
       ],
       whoItsFor: "Product managers who run quarterly or monthly roadmap reviews and want to spend less time in spreadsheets and more time on the actual decision.",
-      ctaNote: "Free prompts. To build a prioritisation tool your team uses every sprint, the Torvi PM track covers it in Weeks 1–2.",
+      ctaNote: "Free to read. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -124,7 +124,7 @@ export const promptTemplatePages: PSEOPage[] = [
         "Ops-specific tone guidance: direct, unambiguous, actionable",
       ],
       whoItsFor: "Operations managers, BizOps leads, and Chiefs of Staff who produce the same document types week after week and want to do it in less time.",
-      ctaNote: "Free pack. If you want to automate the ops workflow entirely — building a tool that generates these from live data — the Torvi Ops track walks you through it.",
+      ctaNote: "Free template pack. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -145,7 +145,7 @@ export const promptTemplatePages: PSEOPage[] = [
         "Worked example with a real ops week's worth of notes transformed into a clean report",
       ],
       whoItsFor: "Team leads and ops managers who write weekly reports every Friday and want to get it done in under 15 minutes without cutting corners.",
-      ctaNote: "Free prompts. To build an automated weekly reporting tool, the Torvi Ops track covers it in Week 2.",
+      ctaNote: "Free template. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -166,7 +166,7 @@ export const promptTemplatePages: PSEOPage[] = [
         "Worked example: internal intake tool requirements built from discovery notes",
       ],
       whoItsFor: "PMs and senior ICs who write requirements regularly and want a consistent, complete format that engineering can act on without a clarification meeting.",
-      ctaNote: "Free library. To build a requirements generation tool for your team, the Torvi PM track covers it.",
+      ctaNote: "Free to read. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -187,7 +187,7 @@ export const promptTemplatePages: PSEOPage[] = [
         "Worked example from a process transformation diagnostic",
       ],
       whoItsFor: "Independent consultants and transformation leads who run client diagnostics regularly and want a more consistent, faster process from discovery to findings.",
-      ctaNote: "Free prompts. To build a client diagnostic tool you can deploy with clients directly, the Torvi Consultant track is how.",
+      ctaNote: "Free to read. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];

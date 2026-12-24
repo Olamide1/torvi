@@ -19,7 +19,7 @@ const ROLES = [
     intro: (topic: string) =>
       `Product managers use ${topic} to keep delivery moving and stakeholders informed without spending half their week on documentation. The format is lean enough to complete in 15 minutes, structured enough to be useful to anyone who reads it.`,
     whoItsFor: "Product managers at software companies who write the same formats every sprint and want a consistent, fast process that does not require starting from scratch each time.",
-    ctaNote: "Free. To build a tool that generates this for your team automatically, the Torvi PM track gives you the four-week guided path.",
+    ctaNote: "Free template. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
   },
   {
     key: "operations-managers",
@@ -29,7 +29,7 @@ const ROLES = [
     intro: (topic: string) =>
       `Operations managers use ${topic} to manage the recurring communication work that comes with running a cross-functional function. The format reduces the time spent writing without reducing the clarity of what gets sent.`,
     whoItsFor: "Operations managers and Chiefs of Staff who produce the same documentation formats week after week and want a consistent structure that takes minutes, not an hour.",
-    ctaNote: "Free. To build an automated tool that generates this from your ops data, the Torvi Ops track is the four-week path.",
+    ctaNote: "Free template. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
   },
   {
     key: "consultants",
@@ -39,7 +39,7 @@ const ROLES = [
     intro: (topic: string) =>
       `Consultants use ${topic} to deliver professional, consistent outputs to clients without spending disproportionate time on formatting. The format is structured enough to meet client expectations and fast enough to be sustainable across multiple engagements.`,
     whoItsFor: "Independent consultants and fractional executives who produce the same deliverable formats across multiple client engagements and want a consistent professional standard without the overhead.",
-    ctaNote: "Free. To build a client-facing tool using this format, the Torvi Consultant track covers it.",
+    ctaNote: "Free template. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
   },
   {
     key: "chiefs-of-staff",
@@ -49,7 +49,7 @@ const ROLES = [
     intro: (topic: string) =>
       `Chiefs of Staff use ${topic} to manage executive communication and cross-functional coordination at pace. The format captures what leadership needs to see without requiring the full context of every operational detail.`,
     whoItsFor: "Chiefs of Staff and senior executive operations professionals who support C-suite decision-making and need documentation formats that communicate clearly to senior audiences.",
-    ctaNote: "Free. To build a tool that automates executive reporting and coordination workflows, the Torvi Ops track is the path.",
+    ctaNote: "Free template. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
   },
   {
     key: "team-leads",
@@ -59,7 +59,7 @@ const ROLES = [
     intro: (topic: string) =>
       `Team leads use ${topic} to manage the recurring communication and planning work that comes with running a team. The format is designed to take minimal time to produce while keeping the team aligned and stakeholders informed.`,
     whoItsFor: "Team leads and managers who run recurring meetings, send updates, and track team progress — and want a consistent format that does not add to their administrative overhead.",
-    ctaNote: "Free. To build a team management tool that automates this workflow, the Torvi run gives you the four-week guided path.",
+    ctaNote: "Free template. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
   },
   {
     key: "founders",
@@ -69,7 +69,7 @@ const ROLES = [
     intro: (topic: string) =>
       `Founders use ${topic} to maintain clarity and alignment as the company grows and more people need context. The format is lightweight by design — the goal is keeping everyone informed without turning communication into a full-time job.`,
     whoItsFor: "Founders and early-stage CEOs who are building process foundations for a growing team and want documentation formats that scale without adding bureaucratic overhead.",
-    ctaNote: "Free. To build internal tools that automate these processes for your team, the Torvi run is the four-week path.",
+    ctaNote: "Free template. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
   },
   {
     key: "engineering-leads",
@@ -79,7 +79,7 @@ const ROLES = [
     intro: (topic: string) =>
       `Engineering leads use ${topic} to manage the documentation and communication work that comes with running a technical team — without letting it crowd out the technical work itself. The format is lean by design and produces output that non-technical stakeholders can read without translation.`,
     whoItsFor: "Engineering managers and tech leads who want consistent, low-overhead documentation formats for their team — shipping notes, technical summaries, and cross-functional updates.",
-    ctaNote: "Free. To build a tool that automates engineering documentation and reporting for your team, the Torvi PM track covers it in four weeks.",
+    ctaNote: "Free template. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
   },
   {
     key: "people-ops",
@@ -89,7 +89,7 @@ const ROLES = [
     intro: (topic: string) =>
       `People ops and HR leads use ${topic} to manage the documentation and process communication work that comes with a growing team. The format is structured for consistency and clear enough for employees to action without a follow-up conversation.`,
     whoItsFor: "HR managers and people ops leads who produce the same documentation formats regularly — onboarding, performance, role definitions, and team communications — and want a consistent, low-effort process.",
-    ctaNote: "Free. To build an automated people ops tool that handles this workflow, the Torvi Ops track is the four-week path.",
+    ctaNote: "Free template. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
   },
 ] as const;
 

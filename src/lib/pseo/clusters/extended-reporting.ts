@@ -19,7 +19,7 @@ export const extendedReportingPages: PSEOPage[] = [
         "Worked example: project reporting system for a consulting firm managing eight concurrent engagements",
       ],
       whoItsFor: "Project managers and consultants who report on multiple projects simultaneously and want a reporting system that is consistent, fast, and low-maintenance.",
-      ctaNote: "Free guide. To build your own project status reporting tool, the Torvi Consultant or PM track is the four-week path.",
+      ctaNote: "Free to read. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -40,7 +40,7 @@ export const extendedReportingPages: PSEOPage[] = [
         "Worked example: operations monthly report generated from a Notion database",
       ],
       whoItsFor: "Ops managers and analysts who produce monthly reports and want to reduce the production time from half a day to under two hours.",
-      ctaNote: "Free guide. To build an automated monthly reporting tool, the Torvi Ops track gives you the four-week path.",
+      ctaNote: "Free to read. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -61,7 +61,7 @@ export const extendedReportingPages: PSEOPage[] = [
         "Worked example: project status report generated from Jira data and meeting notes",
       ],
       whoItsFor: "Project managers and ops leads who send status reports to multiple audiences and want to eliminate the manual writing work without sacrificing quality.",
-      ctaNote: "Free guide. To build a status report generation tool for your team, the Torvi Ops or PM track covers it.",
+      ctaNote: "Free to read. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -82,7 +82,7 @@ export const extendedReportingPages: PSEOPage[] = [
         "Worked example: ops KPI dashboard built custom in two weeks",
       ],
       whoItsFor: "Ops managers evaluating KPI dashboard options who want a clear recommendation based on their team size, data maturity, and update frequency requirements.",
-      ctaNote: "Free guide. To build a custom KPI dashboard for your function, the Torvi Ops track is the four-week path.",
+      ctaNote: "Free to read. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -103,7 +103,7 @@ export const extendedReportingPages: PSEOPage[] = [
         "Worked example: automated ops dashboard with daily data refresh",
       ],
       whoItsFor: "Ops managers and analysts who maintain business dashboards and want to replace manual data entry with automated data flows.",
-      ctaNote: "Free guide. To build a fully automated business dashboard, the Torvi Ops track gives you the guided four-week path.",
+      ctaNote: "Free to read. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -124,7 +124,7 @@ export const extendedReportingPages: PSEOPage[] = [
         "Worked example: automated weekly ops report for a BizOps team",
       ],
       whoItsFor: "Ops managers who produce regular operations reports and want to automate the data collection and drafting without losing the analytical quality.",
-      ctaNote: "Free guide. To build your ops report generator, the Torvi Ops track is the four-week path.",
+      ctaNote: "Free to read. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -145,7 +145,7 @@ export const extendedReportingPages: PSEOPage[] = [
         "When to build custom: the signals that indicate an off-the-shelf tool will not cut it",
       ],
       whoItsFor: "Ops managers and analysts evaluating reporting automation options who want a clear framework for selecting the right tool for their specific workflow.",
-      ctaNote: "Free guide. To build a custom reporting tool for your function, the Torvi Ops track is the path.",
+      ctaNote: "Free to read. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];

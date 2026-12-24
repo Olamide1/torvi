@@ -19,7 +19,7 @@ export const prdRequirementsPages: PSEOPage[] = [
         "Worked example: PRD for an internal reporting tool",
       ],
       whoItsFor: "Product managers who write PRDs regularly and want a format that is fast to fill out and easy for stakeholders to read and act on.",
-      ctaNote: "Free template. To build a PRD generation tool that pulls from your research system, the Torvi PM track covers it in Week 2.",
+      ctaNote: "Free template pack. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -40,7 +40,7 @@ export const prdRequirementsPages: PSEOPage[] = [
         "Worked example: requirements for an ops intake tool",
       ],
       whoItsFor: "PMs, senior engineers, and technical leads who write requirements as part of a regular process and want a format that reduces back-and-forth with engineering.",
-      ctaNote: "Free template. To build a requirements generator for your team, the Torvi PM track walks you through it.",
+      ctaNote: "Free template pack. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -61,7 +61,7 @@ export const prdRequirementsPages: PSEOPage[] = [
         "Worked example for an internal workflow tool",
       ],
       whoItsFor: "Product managers working on internal tools, SaaS features, or workflow automation who need a requirements format that engineering, design, and leadership can all work from.",
-      ctaNote: "Free download. If you want to build a product requirements tool that generates this from your discovery inputs automatically, the Torvi PM track covers it.",
+      ctaNote: "Free template. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -82,7 +82,7 @@ export const prdRequirementsPages: PSEOPage[] = [
         "Worked example for a reporting automation tool",
       ],
       whoItsFor: "PMs and technical leads at startups and scale-ups who want a spec format that moves fast without losing clarity.",
-      ctaNote: "Free template. To build spec generation into your product workflow, the Torvi PM track is the guided path.",
+      ctaNote: "Free template. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -103,7 +103,7 @@ export const prdRequirementsPages: PSEOPage[] = [
         "Worked example for an internal ops dashboard",
       ],
       whoItsFor: "PMs and technical leads building internal tools or SaaS features who need a complete NFR format that engineering can design against without ambiguity.",
-      ctaNote: "Free template. To build a tool that generates comprehensive requirements from your product inputs, the Torvi PM track covers it.",
+      ctaNote: "Free template pack. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -124,7 +124,7 @@ export const prdRequirementsPages: PSEOPage[] = [
         "Worked example for a B2B workflow tool",
       ],
       whoItsFor: "PMs and founders building SaaS products who want to catch the common requirements gaps before they become engineering rework.",
-      ctaNote: "Free template. To build a requirements generation tool for your SaaS team, the Torvi PM track walks you through it.",
+      ctaNote: "Free template pack. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -145,7 +145,7 @@ export const prdRequirementsPages: PSEOPage[] = [
         "Worked example: MVP requirements for an internal intake tool",
       ],
       whoItsFor: "PMs, founders, and senior professionals building their first internal tool who need to scope ruthlessly and start building without getting lost in edge cases.",
-      ctaNote: "Free template. If you want a guided process to take your MVP from requirements to shipped tool in four weeks, Torvi is the structured path.",
+      ctaNote: "Free template pack. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -166,7 +166,7 @@ export const prdRequirementsPages: PSEOPage[] = [
         "Worked example: automated weekly report generator PRD",
       ],
       whoItsFor: "PMs and ops leads building workflow automation tools who need a PRD format that covers the operational realities of automations, not just the happy path.",
-      ctaNote: "Free template. To build and ship your automation in four weeks with a guided process, the Torvi Ops or PM track is how.",
+      ctaNote: "Free template pack. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -187,7 +187,7 @@ export const prdRequirementsPages: PSEOPage[] = [
         "Worked example for an ops intake routing automation",
       ],
       whoItsFor: "Ops managers and PMs building workflow automation tools who need requirements that engineering can implement without a follow-up meeting for every edge case.",
-      ctaNote: "Free template. To ship your automation in four weeks, the Torvi run gives you the guided path from requirements to deployed tool.",
+      ctaNote: "Free template. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -208,7 +208,7 @@ export const prdRequirementsPages: PSEOPage[] = [
         "Worked example for a B2B internal tool",
       ],
       whoItsFor: "PMs building tools for business customers who need to think beyond the core feature and into the operational and compliance requirements that enterprise buyers need.",
-      ctaNote: "Free template. To build and ship your B2B tool in four weeks, the Torvi PM or Consultant track gives you the guided path.",
+      ctaNote: "Free template. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -229,7 +229,7 @@ export const prdRequirementsPages: PSEOPage[] = [
         "Worked example: PRD for an internal project intake tool",
       ],
       whoItsFor: "PMs, ops managers, and consultants building tools for their own team or client teams — not shipping to external users.",
-      ctaNote: "Free template. This is exactly what Week 0 of the Torvi run produces — a clear brief for the tool you are building.",
+      ctaNote: "Free template. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];

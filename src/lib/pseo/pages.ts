@@ -35,6 +35,12 @@ export interface PSEOPage {
     whoItsFor: string;
     ctaNote: string;
   };
+  /** Optional long-form body. When present, the role page shows these instead of the short bullet list. */
+  sections?: { heading: string; body: string[] }[];
+  /** Optional per-page questions. Rendered on the page and as FAQPage structured data. */
+  faq?: { q: string; a: string }[];
+  /** Role slug used to prefill the checkout page (pm, ops, consultant). */
+  role?: "product_manager" | "ops_leader" | "consultant";
 }
 
 // ─── Template pages ──────────────────────────────────────────────────────────
@@ -62,7 +68,7 @@ export const templatePages: PSEOPage[] = [
       whoItsFor:
         "Operations managers, project leads, and PMs who run more than three recurring meetings a week and are tired of spending 30 minutes writing notes that nobody reads.",
       ctaNote:
-        "The prompts are free. If you want to build your own meeting-notes tool — one that captures, summarises, and routes action items automatically — the Torvi Ops track walks you through it in four weeks.",
+        "Free template. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -87,7 +93,7 @@ export const templatePages: PSEOPage[] = [
       whoItsFor:
         "Independent consultants and fractional executives who want to spend less time formatting and more time thinking. Also useful for in-house strategy and transformation teams.",
       ctaNote:
-        "Download the pack free. If you want to go further — building a client-facing reporting tool or intake workflow your clients can use directly — that is the Torvi Consultant track.",
+        "Free template. Want to build a client-ready tool you can reuse across engagements? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -112,7 +118,7 @@ export const templatePages: PSEOPage[] = [
       whoItsFor:
         "Senior professionals who use AI tools daily but want to move beyond improvised prompts to consistent, repeatable outputs.",
       ctaNote:
-        "Take the free library. If you want to embed these prompts into a tool your team actually uses — not just a personal workflow — the Torvi run helps you build and ship that in four weeks.",
+        "Free template. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -137,7 +143,7 @@ export const templatePages: PSEOPage[] = [
       whoItsFor:
         "Professionals who already use ChatGPT but want better, more consistent results without spending time prompt-engineering from scratch.",
       ctaNote:
-        "The templates are free. If you want to build something your team uses — a tool that automates the workflow behind these prompts — the Torvi run is the structured way to do it.",
+        "Free template. Want to build a tool that runs these prompts for your whole team? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -162,7 +168,7 @@ export const templatePages: PSEOPage[] = [
       whoItsFor:
         "PMs, ops leads, and consultants who have a tool idea but keep deferring it because it feels too big. This template makes the scope small enough to actually start.",
       ctaNote:
-        "Use the template free. If you want a guided process — office hours, peer feedback, and a structured path from brief to shipped — that is Torvi.",
+        "Free template. Want to build an internal tool your team actually uses? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -187,7 +193,7 @@ export const templatePages: PSEOPage[] = [
       whoItsFor:
         "Product managers at startups and scale-ups who ship frequently and want a consistent, low-effort format for communicating changes without writing from scratch each time.",
       ctaNote:
-        "The template is free. If you want to build a tool that auto-generates release notes from your changelog or ticketing system, the Torvi PM track covers it in Week 2.",
+        "Free template. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -212,7 +218,7 @@ export const templatePages: PSEOPage[] = [
       whoItsFor:
         "Independent consultants and small consulting teams who want to send professional, consistent status reports without spending two hours writing them.",
       ctaNote:
-        "Download the template free. If you want to build a client reporting tool — something your clients log into directly to see project status — the Torvi Consultant track is how you do it.",
+        "Free template. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -237,7 +243,7 @@ export const templatePages: PSEOPage[] = [
       whoItsFor:
         "Analysts, consultants, and PMs who need to present findings to senior stakeholders and want a format that communicates clearly without burying the lead.",
       ctaNote:
-        "Free download. If you want to automate insight generation — building a tool that takes data inputs and surfaces findings automatically — the Torvi run gives you a four-week path to ship it.",
+        "Free template. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -262,7 +268,7 @@ export const templatePages: PSEOPage[] = [
       whoItsFor:
         "Team leads, ops managers, and PMs who run recurring meetings and want to eliminate the \"did we agree on that?\" problem without manually tracking every discussion.",
       ctaNote:
-        "Free prompts. If you want to build an action item tracking tool that pulls from your meetings automatically, the Torvi Ops track covers that in Weeks 1–2.",
+        "Free template. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];
@@ -272,78 +278,93 @@ export const templatePages: PSEOPage[] = [
 export const rolePages: PSEOPage[] = [
   {
     slug: "operations-manager",
-    title: "Vibe Coding for Operations Managers — Torvi",
-    h1: "Build your first AI tool as an operations manager",
+    title: "Build Internal Tools as an Operations Manager | Torvi",
+    h1: "Build your first internal tool as an operations manager",
     metaDescription:
-      "A 4-week guided build for ops managers who want to ship one AI-powered internal tool — without a dev team. Open enrolment, start immediately.",
-    keyword: "vibe coding bootcamp for operations manager",
+      "Intake routers, trackers and report builders, made by the person who runs the process. Step-by-step guides for ops managers, self-paced, from €49.",
+    keyword: "internal tools for operations managers",
     cluster: "vibe_coding_training",
     pageType: "role_page",
+    role: "ops_leader",
     priorityScore: 51.7,
     body: {
       intro:
-        "Operations managers sit on the most automatable work in any company: intake, routing, reporting, handoffs, status updates. You know exactly what is broken. You just do not have the engineering capacity to fix it. Torvi is the structured path to building that fix yourself — in four weeks.",
+        "Operations managers sit on the most automatable work in any company: intake, routing, reporting, handoffs, status updates. You know exactly what is broken. You just do not have the engineering capacity to fix it. These guides are the step-by-step path to building that fix yourself, at your own pace.",
       whatYouGet: [
-        "Week 0: Define your problem and write a one-page tool brief",
-        "Weeks 1–4: Guided build path specific to the ops archetype — intake tools, routing logic, reporting dashboards, workflow automation",
-        "Weekly office hours to unblock you when you get stuck",
-        "A shipped, working tool at the end — not a prototype, not a spec doc",
+        "A guide for the ops path, such as a request intake router or a weekly report builder",
+        "Five steps each: define it, build it, make it usable, get feedback, ship it",
+        "A working example tool you can open before you buy",
+        "An AI coach for questions about your own build",
+        "A certificate for a shipped tool",
       ],
       whoItsFor:
-        "Operations managers, Chiefs of Staff, and BizOps leads who are comfortable with process thinking, want to learn AI-native tooling, and are willing to put in 3–5 focused hours a week for four weeks.",
-      ctaNote:
-        "Open enrolment — start when you are ready. Founding rate is €200.",
+        "Operations managers, chiefs of staff and BizOps leads who understand their process better than anyone, and want to fix it themselves instead of waiting in the engineering queue.",
+      ctaNote: "From €49, one-time. Start today. If it is not for you, ask within 7 days for a full refund.",
     },
+    faq: [
+      { q: "Do I need to know how to code?", a: "No. You build by describing what you want to Claude and Cursor, then testing and refining. The guides tell you what to ask for at each step." },
+      { q: "What if it is not right for me?", a: "Ask within 7 days of buying and you get a full refund. You can also read one full guide free on the sample guide page first." },
+    ],
   },
   {
     slug: "product-manager",
-    title: "Build AI Tools as a Product Manager — Torvi",
-    h1: "Build your first AI tool as a product manager",
+    title: "Build Your Own Work Tools as a Product Manager | Torvi",
+    h1: "Build your first work tool as a product manager",
     metaDescription:
-      "A 4-week guided build for PMs who want to ship an AI-powered work tool — prompt packs, PRD automation, changelog tools. Start immediately.",
-    keyword: "vibe coding for product managers",
+      "Research helpers, roadmap reviews and PRD checkers, built by the PM who needs them. Step-by-step guides with Claude and Cursor. Self-paced, from €49.",
+    keyword: "ai tools product managers can build",
     cluster: "pm_ai_tools",
     pageType: "role_page",
+    role: "product_manager",
     priorityScore: 48.2,
     body: {
       intro:
-        "PMs write the specs. They rarely build the tools. Torvi changes that: four weeks, one AI-powered tool, built and shipped by you. Most PM track participants build tools around their daily workflow — PRD generation, release notes, stakeholder updates, or changelog automation.",
+        "PMs write the specs. They rarely build the tools. These guides change that: pick one repeat task from your week, such as turning interview notes into themes or reviewing a roadmap against your criteria, and build a tool that does it. Five steps, self-paced, with an AI coach for the sticking points.",
       whatYouGet: [
-        "Week 0: Tool brief scoped to your PM workflow",
-        "Weeks 1–4: PM-specific build path covering prompt engineering, lightweight UI, and integration with your existing stack",
-        "Weekly office hours with practitioners who have shipped PM tooling",
-        "A working tool — not a side project that sits in a folder",
+        "A PM path with guides like the research helper and the roadmap review tool",
+        "Five steps each: define it, build it, make it usable, get feedback, ship it",
+        "A free full sample guide so you can see the style before paying",
+        "An AI coach for questions about your own build",
+        "A certificate for a shipped tool",
       ],
       whoItsFor:
-        "Product managers who are close to AI tools (use them daily) but want to go one level deeper — building something that saves their team real time, not just their own.",
-      ctaNote:
-        "Open enrolment. Founding rate €200. Buy now, start immediately.",
+        "Product managers who use AI tools every day and want to go one level deeper: building something that saves their whole team time, not just their own.",
+      ctaNote: "From €49, one-time. Start today. If it is not for you, ask within 7 days for a full refund.",
     },
+    faq: [
+      { q: "How is this different from learning to code?", a: "You are not learning a programming language. You learn to scope a small tool, direct an AI to build it, and judge whether it works." },
+      { q: "What if it is not right for me?", a: "Ask within 7 days of buying and you get a full refund. You can also read one full guide free on the sample guide page first." },
+    ],
   },
   {
     slug: "consultant",
-    title: "Build AI Tools as a Consultant — Torvi",
-    h1: "Build your first AI tool as a consultant",
+    title: "Build Client-Ready Tools as a Consultant | Torvi",
+    h1: "Build your first client-ready tool as a consultant",
     metaDescription:
-      "A 4-week guided build for consultants and fractional executives. Ship a client-facing or internal AI tool. Start immediately.",
-    keyword: "ai tools for consultants",
+      "Turn a repeatable part of your method into a tool clients use: intake forms, trackers, report builders. Step-by-step guides, self-paced, from €49.",
+    keyword: "ai tools consultants can build for clients",
     cluster: "consult_ai_tools",
     pageType: "role_page",
+    role: "consultant",
     priorityScore: 46.1,
     body: {
       intro:
-        "Consultants who ship tools retain clients longer and command higher day rates. Torvi is the structured path to building your first client-facing or internal tool — from intake brief to deployed product — in four weeks.",
+        "Consultants who ship tools give clients something to keep using after the engagement ends. These guides help you turn a repeatable part of your method into a small working tool, using Claude and Cursor, one step at a time and at your own pace.",
       whatYouGet: [
-        "Week 0: Define which client problem your tool solves and write the brief",
-        "Weeks 1–4: Consultant-specific build path — client reporting, intake automation, scoping tools, or deliverable generators",
-        "Weekly office hours to review your build and get unblocked",
-        "A tool you can demo to clients or deploy in your practice",
+        "A consultant path with guides for client-facing tools such as intake and status reporting",
+        "Five steps each: define it, build it, make it usable, get feedback, ship it",
+        "Reminders to anonymise client material before it goes into an AI tool",
+        "An AI coach for questions about your own build",
+        "A certificate for a shipped tool you can show clients",
       ],
       whoItsFor:
-        "Independent consultants, fractional executives, and small consulting teams who want to differentiate by building proprietary tools — not just delivering analysis.",
-      ctaNote:
-        "Open enrolment. Founding rate €200. Your tool is the deliverable.",
+        "Independent consultants, fractional executives and small advisory teams who want a proprietary tool to set them apart, without hiring a developer.",
+      ctaNote: "From €49, one-time. Start today. If it is not for you, ask within 7 days for a full refund.",
     },
+    faq: [
+      { q: "Can I use what I build with clients?", a: "Yes, the tool is yours. Anonymise client material while building, and follow your client agreements before connecting any real client information." },
+      { q: "What if it is not right for me?", a: "Ask within 7 days of buying and you get a full refund. You can also read one full guide free on the sample guide page first." },
+    ],
   },
 ];
 
@@ -372,7 +393,7 @@ export const resourcePages: PSEOPage[] = [
       whoItsFor:
         "Team leads and ops managers who spend 30+ minutes after every meeting writing notes that could be automated.",
       ctaNote:
-        "This guide is free. If you want to build a custom meeting notes tool — one tailored to your team's workflow and integrated with your stack — the Torvi Ops track is how.",
+        "Free guide. Want to build a tool that turns meetings into notes and action items on its own? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -397,7 +418,7 @@ export const resourcePages: PSEOPage[] = [
       whoItsFor:
         "Operations managers and Chiefs of Staff who want a clear view of the AI tools landscape for their function, without vendor noise.",
       ctaNote:
-        "Free guide. If you want to go from reading about tools to shipping one, the Torvi Ops track is the structured path.",
+        "Free to read. Want to build an ops tool that removes a repeat task? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -422,7 +443,7 @@ export const resourcePages: PSEOPage[] = [
       whoItsFor:
         "Product managers and senior ICs who write PRDs regularly and want a faster, more consistent process without sacrificing quality.",
       ctaNote:
-        "Free guide and templates. If you want to build a PRD generation tool for your team — one that pulls from your research system automatically — the Torvi PM track covers it.",
+        "Free guide. Want to build a requirements and PRD helper your team can reuse? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];
@@ -446,7 +467,10 @@ export { extendedReportingPages } from "./clusters/extended-reporting";
 export { extendedIntakePages } from "./clusters/extended-intake";
 export { extendedVibeCodingPages } from "./clusters/extended-vibe-coding";
 export { combinationPages } from "./generators/combinations";
+export { decisionPages } from "./clusters/decision";
 
+import { howToGuidePages } from "./clusters/how-to-guides";
+import { decisionPages } from "./clusters/decision";
 import { promptTemplatePages } from "./clusters/prompt-templates";
 import { prdRequirementsPages } from "./clusters/prd-requirements";
 import { meetingsActionItemsPages } from "./clusters/meetings-action-items";
@@ -473,6 +497,7 @@ export const allPSEOPages: PSEOPage[] = [
   ...meetingsActionItemsPages,
   ...consultantToolPages,
   ...vibeCodingPages,
+  ...decisionPages,
   ...opsToolPages,
   ...pmToolPages,
   ...reportingPages,
@@ -501,4 +526,37 @@ const generatedPages = new Set<PSEOPage>(combinationPages);
 
 export function isGeneratedPage(page: PSEOPage): boolean {
   return generatedPages.has(page);
+}
+
+
+const howToSet = new Set<PSEOPage>(howToGuidePages);
+
+/** Public URL path of a page (shared by the sitemap, links and structured data). */
+export function pseoPath(page: PSEOPage): string {
+  if (howToSet.has(page)) return `/how-to/${page.slug}`;
+  if (page.pageType === "role_page") return `/for/${page.slug}`;
+  if (page.pageType === "guide_page" || page.pageType === "resource_page") return `/resources/${page.slug}`;
+  return `/templates/${page.slug}`;
+}
+
+const CLUSTER_ROLE: Partial<Record<PSEOCluster, NonNullable<PSEOPage["role"]>>> = {
+  pm_ai_tools: "product_manager",
+  prd_and_requirements: "product_manager",
+  ops_ai_tools: "ops_leader",
+  intake_and_routing: "ops_leader",
+  reporting_automation: "ops_leader",
+  consult_ai_tools: "consultant",
+};
+
+/** Role used to prefill checkout: explicit on the page, otherwise inferred from its cluster. */
+export function roleForPage(page: PSEOPage): PSEOPage["role"] {
+  return page.role ?? CLUSTER_ROLE[page.cluster];
+}
+
+/** Other indexable pages worth linking to: same cluster first, highest priority first. */
+export function relatedPages(page: PSEOPage, count = 4): PSEOPage[] {
+  const pool = [...allPSEOPages, ...howToGuidePages].filter((p) => p.slug !== page.slug && !isGeneratedPage(p));
+  const same = pool.filter((p) => p.cluster === page.cluster).sort((a, b) => b.priorityScore - a.priorityScore);
+  const rest = pool.filter((p) => p.cluster !== page.cluster && p.pageType === page.pageType).sort((a, b) => b.priorityScore - a.priorityScore);
+  return [...same, ...rest].slice(0, count);
 }

@@ -19,7 +19,7 @@ export const extendedPmPages: PSEOPage[] = [
         "The five PM workflows with the highest AI leverage in 2024–2025",
       ],
       whoItsFor: "Product managers who use AI tools regularly and want a structured view of how to deploy them across their workflow — not just for one-off prompting.",
-      ctaNote: "Free guide. To build a custom PM tool that automates your specific workflow, the Torvi PM track is the four-week path.",
+      ctaNote: "Free to read. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -40,7 +40,7 @@ export const extendedPmPages: PSEOPage[] = [
         "Worked examples for three PM archetypes: feature PM, platform PM, and growth PM",
       ],
       whoItsFor: "Product managers at any stage of AI adoption who want a clear, honest guide to what AI can and cannot do for their role.",
-      ctaNote: "Free guide. To go beyond prompting and build a tool your team uses daily, the Torvi PM track is the guided path.",
+      ctaNote: "Free to read. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -61,7 +61,7 @@ export const extendedPmPages: PSEOPage[] = [
         "Worked example: weekly roadmap update workflow from Jira to stakeholder email",
       ],
       whoItsFor: "Product managers who spend significant time keeping their roadmap documentation and stakeholder communications current and want to automate the formatting work.",
-      ctaNote: "Free guide. To build a roadmap automation tool for your team, the Torvi PM track walks you through it.",
+      ctaNote: "Free to read. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -82,7 +82,7 @@ export const extendedPmPages: PSEOPage[] = [
         "Worked example: product strategy one-pager generated from market notes",
       ],
       whoItsFor: "Product managers and product leaders who want to use AI to accelerate strategy work without outsourcing the thinking.",
-      ctaNote: "Free prompts. To build a strategy documentation tool for your product team, the Torvi PM track covers it.",
+      ctaNote: "Free to read. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -103,7 +103,7 @@ export const extendedPmPages: PSEOPage[] = [
         "Worked example: customer research synthesis for a B2B workflow tool",
       ],
       whoItsFor: "Product managers who run regular discovery research and want to reduce the time between interviews and actionable insights.",
-      ctaNote: "Free guide. To build a research synthesis tool for your team, the Torvi PM track is the guided path.",
+      ctaNote: "Free to read. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -124,7 +124,7 @@ export const extendedPmPages: PSEOPage[] = [
         "Sprint planning preparation checklist: how to review your backlog before refinement",
       ],
       whoItsFor: "Product managers who manage a backlog in Jira, Linear, or Notion and want a consistent item format that reduces refinement time.",
-      ctaNote: "Free template. To build a backlog management tool for your team, the Torvi PM track is the path.",
+      ctaNote: "Free template pack. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -145,7 +145,7 @@ export const extendedPmPages: PSEOPage[] = [
         "Worked example for a PM-built internal tool",
       ],
       whoItsFor: "Product managers who write PRDs for engineering teams and want a format that is fast to produce and immediately actionable to receive.",
-      ctaNote: "Free template. To build a PRD generation tool your team uses in their workflow, the Torvi PM track covers it.",
+      ctaNote: "Free template. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -166,7 +166,7 @@ export const extendedPmPages: PSEOPage[] = [
         "Quarterly roadmap review process guide",
       ],
       whoItsFor: "Product managers who maintain a roadmap for multiple audiences and want a format that is honest about uncertainty without being unhelpfully vague.",
-      ctaNote: "Free template. To build a roadmap communication tool for your team, the Torvi PM track is the guided path.",
+      ctaNote: "Free guide. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -187,7 +187,7 @@ export const extendedPmPages: PSEOPage[] = [
         "Worked example: discovery phase for an internal workflow tool",
       ],
       whoItsFor: "Product managers who run discovery for new features or tools and want a consistent, structured process from problem framing to recommendation.",
-      ctaNote: "Free template. To build a discovery and synthesis tool for your team, the Torvi PM track covers it.",
+      ctaNote: "Free template. Want to build a product tool that fits how you work? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];

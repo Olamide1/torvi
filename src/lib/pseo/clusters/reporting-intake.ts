@@ -19,7 +19,7 @@ export const reportingPages: PSEOPage[] = [
         "Worked example: monthly ops report for a cross-functional team",
       ],
       whoItsFor: "Operations managers and analysts who produce monthly reports and want to reduce the production time from half a day to under two hours without sacrificing quality.",
-      ctaNote: "Free guide. To build an automated monthly reporting tool, the Torvi Ops track gives you the guided path to ship it.",
+      ctaNote: "Free template. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -40,7 +40,7 @@ export const reportingPages: PSEOPage[] = [
         "Worked example: weekly client status report generated from project notes in under 10 minutes",
       ],
       whoItsFor: "Independent consultants and small consulting firms who send weekly or biweekly client status reports and want to reduce production time from 90 minutes to under 15.",
-      ctaNote: "Free guide. To build a client reporting tool that automates this end to end, the Torvi Consultant track is the path.",
+      ctaNote: "Free template. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -61,7 +61,7 @@ export const reportingPages: PSEOPage[] = [
         "Worked example for an ops function monthly report",
       ],
       whoItsFor: "Operations managers, project leads, and PMs who produce monthly reports for senior stakeholders and want a consistent format that is fast to produce and clear to read.",
-      ctaNote: "Free template. To automate monthly report generation from your data sources, the Torvi Ops track walks you through building the tool.",
+      ctaNote: "Free template. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -82,7 +82,7 @@ export const reportingPages: PSEOPage[] = [
         "Variants for ops, product, revenue, and team dashboards",
       ],
       whoItsFor: "Operations managers and team leads who want a dashboard that drives decisions, not one that just displays data for its own sake.",
-      ctaNote: "Free template. To build a live business dashboard tool that populates automatically from your data sources, the Torvi Ops track is the path.",
+      ctaNote: "Free template pack. Want to build a reporting tool that assembles itself? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];
@@ -106,7 +106,7 @@ export const intakeRoutingPages: PSEOPage[] = [
         "Worked example: internal IT support intake built and deployed in two weeks",
       ],
       whoItsFor: "Operations managers and Chiefs of Staff who manage a support or request intake function and want to replace manual triage with an automated classification and routing system.",
-      ctaNote: "Free templates. To build and deploy your support intake tool, the Torvi Ops track gives you the four-week guided path.",
+      ctaNote: "Free template. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -127,7 +127,7 @@ export const intakeRoutingPages: PSEOPage[] = [
         "Worked example for an internal ops support intake",
       ],
       whoItsFor: "Operations managers and team leads who handle incoming requests from multiple teams and want a consistent intake format that reduces the clarification back-and-forth.",
-      ctaNote: "Free template. To build an automated intake and routing tool, the Torvi Ops track covers it.",
+      ctaNote: "Free template. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -148,7 +148,7 @@ export const intakeRoutingPages: PSEOPage[] = [
         "Worked example for a cross-functional ops team",
       ],
       whoItsFor: "Operations managers and portfolio leads who receive project requests from across the business and want a structured, consistent intake process that reduces the time from request to decision.",
-      ctaNote: "Free templates. To build and deploy a project intake tool, the Torvi Ops track is the guided four-week path.",
+      ctaNote: "Free template. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -169,7 +169,7 @@ export const intakeRoutingPages: PSEOPage[] = [
         "Worked example from a consulting engagement",
       ],
       whoItsFor: "Independent consultants and fractional executives who start new engagements regularly and want a consistent intake process that gets the right information before the work begins.",
-      ctaNote: "Free template. To build a client intake tool that clients complete before engagement kick-off, the Torvi Consultant track covers it.",
+      ctaNote: "Free template. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -190,7 +190,7 @@ export const intakeRoutingPages: PSEOPage[] = [
         "Worked example for an internal tool requirements intake",
       ],
       whoItsFor: "PMs and technical leads who receive feature or tool requests from stakeholders and want a structured intake process that captures enough information to write good requirements without a 30-minute meeting.",
-      ctaNote: "Free guide. To build an automated requirements intake tool for your team, the Torvi PM track walks you through it.",
+      ctaNote: "Free template. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
   {
@@ -211,7 +211,7 @@ export const intakeRoutingPages: PSEOPage[] = [
         "Worked example for an ops team intake process",
       ],
       whoItsFor: "Operations managers and project leads who receive project requests from across the business and want to standardise the intake process so projects start with clarity instead of ambiguity.",
-      ctaNote: "Free template. To automate your project intake process end to end, the Torvi Ops track gives you the four-week path to ship the tool.",
+      ctaNote: "Free template pack. Want to build an intake and routing tool that sorts requests for you? The Torvi guides take you through it step by step, at your own pace. From €49, one-time, with a 7-day refund.",
     },
   },
 ];
