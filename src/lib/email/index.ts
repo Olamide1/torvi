@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { unsubscribeUrl } from "@/lib/unsubscribe";
+import { tagKitLinks } from "./utm";
 
 export function getResend() {
   return new Resend(process.env.RESEND_API_KEY);
@@ -66,7 +67,7 @@ export async function sendKitEmail(to: string, roleLabel: string) {
     from: FROM,
     to,
     subject: ROLE_TO_SLUG[roleLabel] ? `Your ${roleLabel} starter kit` : "Your Torvi starter kit",
-    html: `
+    html: tagKitLinks(`
       <div style="font-family:Inter,system-ui,sans-serif;max-width:480px;margin:0 auto;padding:40px 24px;color:#16181D">
         <p style="font-size:14px;color:#7B8391;margin:0 0 32px">Torvi</p>
         <h1 style="font-size:22px;font-weight:600;margin:0 0 12px;letter-spacing:-0.02em">Your ${roleLabel} starter kit</h1>
@@ -104,7 +105,7 @@ export async function sendKitEmail(to: string, roleLabel: string) {
         <p style="font-size:13px;color:#7B8391;margin:20px 0 0;line-height:1.5">— The Torvi team</p>
         ${kitFooter(to)}
       </div>
-    `,
+    `, "day0"),
   });
 }
 

@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useQuiz } from "@/context/QuizContext";
 import { trackEvent } from "@/lib/analytics";
+import { newEventId, trackMetaEvent } from "@/lib/meta-pixel";
+import { metaRole } from "@/lib/meta-role";
 import { StepRole } from "./StepRole";
 import { StepEmailCapture } from "./StepEmailCapture";
 import { StepBuildGoal } from "./StepBuildGoal";
@@ -29,9 +31,14 @@ export function QuizShell() {
 
   useEffect(() => { trackEvent("quiz_started"); }, []);
 
+  const completedRef = useRef(false);
   useEffect(() => {
     if (state.currentStep === "result") {
       trackEvent("quiz_result_viewed", { role: state.role ?? undefined });
+      if (!completedRef.current) {
+        completedRef.current = true;
+        trackMetaEvent("QuizCompleted", { role: metaRole(state.role) }, newEventId());
+      }
     }
   }, [state.currentStep, state.role]);
 

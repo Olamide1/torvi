@@ -2,6 +2,7 @@ import { getResend, FROM } from "@/lib/email";
 import { makeUnsubToken } from "@/lib/unsubscribe";
 
 const appUrl = () => process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+import { tagKitLinks } from "./utm";
 
 /** quizRole ids (product_manager) to kit/landing slugs (product-manager) and labels. */
 const ROLES: Record<string, { slug: string; label: string }> = {
@@ -49,7 +50,14 @@ async function send(to: string, subject: string, html: string) {
 
 export interface NurtureTarget { email: string; quizRole?: string | null }
 
+const KIT_DAY = { 1: "day2", 2: "day4", 3: "day7" } as const; // matches DUE_DAYS in automation/nurture.ts
+
 export function nurtureEmail(step: 1 | 2 | 3, u: NurtureTarget): { subject: string; html: string } {
+  const e = nurtureEmailRaw(step, u);
+  return { ...e, html: tagKitLinks(e.html, KIT_DAY[step]) };
+}
+
+function nurtureEmailRaw(step: 1 | 2 | 3, u: NurtureTarget): { subject: string; html: string } {
   const r = roleOf(u.quizRole);
   const url = appUrl();
   const isPM = r.slug === "product-manager";

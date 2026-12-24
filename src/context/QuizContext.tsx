@@ -1,8 +1,10 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import type { QuizState, QuizStep } from "@/lib/types/quiz";
 import { trackEvent } from "@/lib/analytics";
+import { newEventId, trackMetaEvent } from "@/lib/meta-pixel";
+import { metaRole } from "@/lib/meta-role";
 
 interface QuizContextType {
   state: QuizState;
@@ -27,6 +29,8 @@ export function QuizProvider({ children }: { children: ReactNode }) {
     format: null,
   });
 
+  const startedRef = useRef(false);
+
   const advance = () => {
     setState((prev) => {
       const idx = STEP_ORDER.indexOf(prev.currentStep);
@@ -39,7 +43,15 @@ export function QuizProvider({ children }: { children: ReactNode }) {
     <QuizContext.Provider
       value={{
         state,
-        setRole: (role) => { trackEvent("quiz_step_completed", { step: "role", value: role }); setState((prev) => ({ ...prev, role })); setTimeout(advance, 200); },
+        setRole: (role) => {
+          trackEvent("quiz_step_completed", { step: "role", value: role });
+          if (!startedRef.current) {
+            startedRef.current = true; // first answer of this quiz run
+            trackMetaEvent("QuizStarted", { role: metaRole(role) }, newEventId());
+          }
+          setState((prev) => ({ ...prev, role }));
+          setTimeout(advance, 200);
+        },
         setGoal: (goal) => { trackEvent("quiz_step_completed", { step: "goal", value: goal }); setState((prev) => ({ ...prev, goal })); setTimeout(advance, 200); },
         setTimeCommitment: (timeCommitment) => { trackEvent("quiz_step_completed", { step: "time", value: timeCommitment }); setState((prev) => ({ ...prev, timeCommitment })); setTimeout(advance, 200); },
         setFormat: (format) => { trackEvent("quiz_step_completed", { step: "format", value: format }); setState((prev) => ({ ...prev, format })); setTimeout(advance, 200); },

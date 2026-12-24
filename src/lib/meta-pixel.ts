@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { readConsent } from "@/lib/consent";
+import { metaRole } from "@/lib/meta-role";
 
 type Params = Record<string, string | number | boolean | undefined>;
 
@@ -41,4 +42,20 @@ export function ensureFbcCookie(): void {
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
   const value = `fb.1.${Date.now()}.${fbclid.slice(0, 200)}`;
   document.cookie = `_fbc=${encodeURIComponent(value)}; Max-Age=${60 * 60 * 24 * 90}; Path=/; SameSite=Lax${secure}`;
+}
+
+/**
+ * Lead, at most once per email address per browser. The same form can be submitted from several
+ * places (quiz email step, quiz result, landing page), but it is still one signup.
+ */
+export function trackLead(email: string, role: string | null | undefined, eventId: string): void {
+  if (typeof window === "undefined") return;
+  let h = 5381;
+  for (const ch of email.trim().toLowerCase()) h = ((h << 5) + h + ch.charCodeAt(0)) | 0;
+  const key = `torvi_meta_lead_${(h >>> 0).toString(36)}`;
+  try {
+    if (localStorage.getItem(key)) return;
+    if (readConsent() === "granted") localStorage.setItem(key, "1");
+  } catch { /* storage blocked: fall through and send */ }
+  trackMetaEvent("Lead", { content_name: "Role kit", ...(metaRole(role) && { role: metaRole(role) }) }, eventId);
 }

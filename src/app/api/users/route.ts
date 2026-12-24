@@ -6,6 +6,7 @@ import "@/lib/db/models/Archetype";
 import { sendKitEmail } from "@/lib/email";
 import { serverTrackLead } from "@/lib/conversions/server";
 import { sendMetaEvent, metaContextFromRequest } from "@/lib/meta-capi";
+import { metaRole } from "@/lib/meta-role";
 import { sanitizeAttribution } from "@/lib/attribution-server";
 import { verifySession } from "@/lib/auth/session";
 
@@ -77,6 +78,7 @@ export async function POST(req: Request) {
       await sendMetaEvent({
         eventName: "Lead",
         eventId,
+        customData: { content_name: "Role kit", ...(metaRole(safe.quizRole) && { role: metaRole(safe.quizRole)! }) },
         email,
         eventSourceUrl: ctx.eventSourceUrl,
         clientIp: ctx.clientIp,

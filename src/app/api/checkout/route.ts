@@ -4,7 +4,7 @@ import { connectDB } from "@/lib/db/mongodb";
 import { User } from "@/lib/db/models/User";
 import { sanitizeAttribution } from "@/lib/attribution-server";
 import { TIERS, parseTier } from "@/lib/tiers";
-import { metaContextFromRequest } from "@/lib/meta-capi";
+import { metaContextFromRequest, sendMetaEvent } from "@/lib/meta-capi";
 import { randomUUID } from "crypto";
 
 function getStripe() {
@@ -13,7 +13,7 @@ function getStripe() {
 
 export async function POST(req: Request) {
   try {
-    const { email: rawEmail, role, tier: rawTier, attribution: rawAttribution } = await req.json();
+    const { email: rawEmail, role, tier: rawTier, attribution: rawAttribution, eventId: rawEventId } = await req.json();
     const tier = parseTier(rawTier);
     const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : rawEmail;
     if (!email || typeof email !== "string") {
@@ -72,6 +72,21 @@ export async function POST(req: Request) {
       success_url: `${appUrl}/api/auth/stripe-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl}/quiz`,
       allow_promotion_codes: true,
+    });
+
+    // Server-side InitiateCheckout, same event id as the browser event so Meta counts it once.
+    await sendMetaEvent({
+      eventName: "InitiateCheckout",
+      eventId: typeof rawEventId === "string" ? rawEventId.slice(0, 100) : undefined,
+      email,
+      value: TIERS[tier].price,
+      currency: "EUR",
+      customData: { content_name: TIERS[tier].label },
+      eventSourceUrl: ctx.eventSourceUrl,
+      clientIp: ctx.clientIp,
+      userAgent: ctx.userAgent,
+      fbp: ctx.fbp,
+      fbc: ctx.fbc,
     });
 
     return NextResponse.json({ url: session.url });

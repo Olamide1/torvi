@@ -40,16 +40,17 @@ export function TierCheckout({ role = null, location }: Props) {
     setLoading(tier);
     setError(null);
     trackEvent("checkout_tier_clicked", { tier, location, role: role ?? undefined });
+    const eventId = newEventId();
     trackMetaEvent(
       "InitiateCheckout",
       { value: TIERS[tier].price, currency: "EUR", content_name: TIERS[tier].label },
-      newEventId()
+      eventId
     );
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, role, tier, ...attributionPayload() }),
+        body: JSON.stringify({ email, role, tier, eventId, ...attributionPayload() }),
       });
       const data = await res.json();
       if (!res.ok) {

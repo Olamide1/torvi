@@ -6,7 +6,7 @@ import { useQuiz } from "@/context/QuizContext";
 import { ROLE_OPTIONS, GOAL_OPTIONS, TIME_OPTIONS, FORMAT_OPTIONS } from "@/lib/types/quiz";
 import { storeUserId } from "@/lib/api/client";
 import { trackEvent } from "@/lib/analytics";
-import { newEventId, trackMetaEvent } from "@/lib/meta-pixel";
+import { newEventId, trackLead } from "@/lib/meta-pixel";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -74,7 +74,7 @@ export function QuizResult() {
       }
       const { user } = await res.json();
       storeUserId(user._id);
-      trackMetaEvent("Lead", { content_name: "Role kit", role: state.role ?? undefined }, eventId);
+      trackLead(email, state.role, eventId);
       trackEvent("kit_sent", { role: state.role ?? undefined, goal: state.goal ?? undefined });
       setKitSent(true);
     } catch (err) {

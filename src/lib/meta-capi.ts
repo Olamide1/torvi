@@ -17,6 +17,8 @@ export interface MetaEventInput {
   email?: string;
   value?: number;
   currency?: string;
+  /** Extra custom_data fields, e.g. { role: "pm" } */
+  customData?: Record<string, string | number>;
   eventSourceUrl?: string;
   clientIp?: string;
   userAgent?: string;
@@ -47,7 +49,12 @@ export async function sendMetaEvent(input: MetaEventInput): Promise<boolean> {
       ...(input.fbp && { fbp: input.fbp }),
       ...(input.fbc && { fbc: input.fbc }),
     },
-    ...(input.value !== undefined && { custom_data: { value: input.value, currency: (input.currency ?? "EUR").toUpperCase() } }),
+    ...((input.value !== undefined || input.customData) && {
+      custom_data: {
+        ...input.customData,
+        ...(input.value !== undefined && { value: input.value, currency: (input.currency ?? "EUR").toUpperCase() }),
+      },
+    }),
   };
   const testCode = process.env.META_TEST_EVENT_CODE;
 
