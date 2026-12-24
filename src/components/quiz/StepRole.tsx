@@ -10,8 +10,9 @@ export function StepRole() {
   return (
     <div className="space-y-7 animate-slide-up">
       <div>
-        <h1 className="text-[2.25rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-[1.15]">What is your role?</h1>
-        <p className="text-[#78716C] mt-2 text-sm leading-[1.75]">We will tailor the path, examples, and templates to how you work.</p>
+        <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.06em] bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-sm mb-3">Free starter kit</span>
+        <h1 className="text-[2.25rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-[1.15]">Pick your role to get your free kit</h1>
+        <p className="text-[#78716C] mt-2 text-sm leading-[1.75]">Five Claude prompts, a tool brief template and a first-build worksheet, tailored to how you work and sent to your email.</p>
       </div>
 
       <div className="space-y-2">

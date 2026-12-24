@@ -1,7 +1,7 @@
 /**
  * Tags every link to our own site in a free-kit sequence email with UTM parameters,
  * so clicks show up in analytics per email. Unsubscribe links are left alone.
- * day: "day0", "day2", "day4", "day7".
+ * day: "day0", "day1", "day3", "day5", "day8".
  */
 export function tagKitLinks(html: string, day: string): string {
   const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";

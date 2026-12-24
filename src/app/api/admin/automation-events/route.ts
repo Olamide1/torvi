@@ -1,9 +1,13 @@
+import { isAdminSession } from "@/lib/auth/access";
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/mongodb";
 import { AutomationEvent } from "@/lib/db/models/AutomationEvent";
 import { User } from "@/lib/db/models/User";
 
 export async function GET() {
+  if (!(await isAdminSession())) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
   await connectDB();
   const events = await AutomationEvent.find()
     .sort({ createdAt: -1 })

@@ -3,6 +3,7 @@ import { makeUnsubToken } from "@/lib/unsubscribe";
 
 const appUrl = () => process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 import { tagKitLinks } from "./utm";
+import { BONUS_COPY, isBonusOpen } from "@/lib/bonus";
 
 /** quizRole ids (product_manager) to kit/landing slugs (product-manager) and labels. */
 const ROLES: Record<string, { slug: string; label: string }> = {
@@ -50,14 +51,19 @@ async function send(to: string, subject: string, html: string) {
 
 export interface NurtureTarget { email: string; quizRole?: string | null }
 
-const KIT_DAY = { 1: "day2", 2: "day4", 3: "day7" } as const; // matches DUE_DAYS in automation/nurture.ts
+const KIT_DAY = { 1: "day1", 2: "day3", 3: "day5", 4: "day8" } as const; // matches DUE_DAYS in automation/nurture.ts
 
-export function nurtureEmail(step: 1 | 2 | 3, u: NurtureTarget): { subject: string; html: string } {
+/** The early-buyer bonus line, only while the bonus is open at the moment the email is sent. */
+function bonusLine(): string {
+  return isBonusOpen(new Date()) ? `<p ${P}>${BONUS_COPY.emailLine}</p>` : "";
+}
+
+export function nurtureEmail(step: 1 | 2 | 3 | 4, u: NurtureTarget): { subject: string; html: string } {
   const e = nurtureEmailRaw(step, u);
   return { ...e, html: tagKitLinks(e.html, KIT_DAY[step]) };
 }
 
-function nurtureEmailRaw(step: 1 | 2 | 3, u: NurtureTarget): { subject: string; html: string } {
+function nurtureEmailRaw(step: 1 | 2 | 3 | 4, u: NurtureTarget): { subject: string; html: string } {
   const r = roleOf(u.quizRole);
   const url = appUrl();
   const isPM = r.slug === "product-manager";
@@ -92,10 +98,11 @@ function nurtureEmailRaw(step: 1 | 2 | 3, u: NurtureTarget): { subject: string; 
           <li ${LI}><strong>Test on real, messy inputs.</strong> Tidy examples hide the failures.</li>
         </ol>
         ${example}
+        <p ${P}>When you are ready to turn the brief into a working tool, <a href="${url}/enroll?role=${encodeURIComponent(u.quizRole ?? "")}" style="color:#2F5BFF;font-weight:500">the Torvi guides</a> take you through it step by step.</p>
         <a href="${url}/kit/tool-brief-template" ${BTN}>Fill in your tool brief</a>`, u.email),
     };
   }
-  return {
+  if (step === 3) return {
     subject: "Ready to build one?",
     html: layout("If the brief feels doable, build it", `
       <p ${P}>If you filled in the tool brief and it feels doable, the Torvi guides take you from that brief to a working tool, step by step, at your own pace.</p>
@@ -109,18 +116,46 @@ function nurtureEmailRaw(step: 1 | 2 | 3, u: NurtureTarget): { subject: string; 
       <p style="font-size:15px;font-weight:600;color:#16181D;margin:0 0 6px">Guides + support, €79</p>
       <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 16px">Everything above, plus email support with a reply within 2 working days, and peer matching on request.</p>
       <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 20px">One-time payment, lifetime access. If it is not for you, ask within 7 days and you get a full refund.</p>
+      ${bonusLine()}
+      <a href="${url}/enroll?role=${encodeURIComponent(u.quizRole ?? "")}" ${BTN}>See the guides</a>
+      <p style="font-size:13px;color:#7B8391;line-height:1.5;margin:20px 0 0">Not now? No problem. Your kit links keep working.</p>`, u.email),
+  };
+  return {
+    subject: "Last note about the guides",
+    html: layout("Not sure yet? The short version", `
+      <p ${P}>This is the last email in this series. If you are still weighing up the guides, these are the questions people usually have:</p>
+      <ul style="font-size:14px;color:#4A4F59;line-height:1.6;padding-left:20px;margin:0 0 16px">
+        <li ${LI}><strong>"I am not a developer."</strong> The guides are written for people in your role, not engineers. You build with Claude and Cursor, step by step.</li>
+        <li ${LI}><strong>"I do not have the time."</strong> Most guides are designed to fit around a full-time job: about four to six hours a week. Go at your own pace.</li>
+        <li ${LI}><strong>"What if it is not for me?"</strong> Ask within 7 days and you get a full refund.</li>
+      </ul>
+      <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 16px">Guides is €49, and Guides + support is €79. One-time payment, lifetime access.</p>
+      ${bonusLine()}
       <a href="${url}/enroll?role=${encodeURIComponent(u.quizRole ?? "")}" ${BTN}>See the guides</a>
       <p style="font-size:13px;color:#7B8391;line-height:1.5;margin:20px 0 0">Not now? No problem. Your kit links keep working.</p>`, u.email),
   };
 }
 
-export async function sendNurtureEmail(step: 1 | 2 | 3, u: NurtureTarget) {
+export async function sendNurtureEmail(step: 1 | 2 | 3 | 4, u: NurtureTarget) {
   const { subject, html } = nurtureEmail(step, u);
   await send(u.email, subject, html);
 }
 
-export function abandonEmail(u: NurtureTarget): { subject: string; html: string } {
+export function abandonEmail(u: NurtureTarget, which: 1 | 2 = 1): { subject: string; html: string } {
   const url = appUrl();
+  if (which === 2) {
+    return {
+      subject: "Still thinking about the Torvi guides?",
+      html: layout("Still thinking it over?", `
+        <p ${P}>You were part-way through checking out for the Torvi guides. No pressure. If a question is holding you back, ask us through the contact page and we will answer it.</p>
+        <ul style="font-size:14px;color:#4A4F59;line-height:1.6;padding-left:20px;margin:0 0 20px">
+          <li>One-time payment, lifetime access, no subscription.</li>
+          <li>Ask within 7 days and you get a full refund.</li>
+        </ul>
+        <a href="${url}/enroll?role=${encodeURIComponent(u.quizRole ?? "")}" ${BTN}>Back to the guides</a>
+        <p style="font-size:13px;color:#7B8391;line-height:1.5;margin:20px 0 0">Questions first? <a href="${url}/contact" style="color:#7B8391">Contact us</a>.</p>`, u.email),
+    };
+  }
   return {
     subject: "Your Torvi checkout is still open",
     html: layout("You didn't finish checking out", `
@@ -135,8 +170,8 @@ export function abandonEmail(u: NurtureTarget): { subject: string; html: string 
   };
 }
 
-export async function sendAbandonEmail(u: NurtureTarget) {
-  const { subject, html } = abandonEmail(u);
+export async function sendAbandonEmail(u: NurtureTarget, which: 1 | 2 = 1) {
+  const { subject, html } = abandonEmail(u, which);
   await send(u.email, subject, html);
 }
 

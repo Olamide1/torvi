@@ -60,9 +60,10 @@ export interface IUser extends Document {
     unsubscribed?: boolean;
     unsubscribedAt?: Date;
     nurtureStartAt?: Date; // set when a new lead is created; leads without it are never emailed
-    nurtureStep?: number;  // 0 = none sent yet, 1..3 = follow-up emails sent
+    nurtureStep?: number;  // 0 = none sent yet, 1..4 = follow-up emails sent
     nurtureSentAt?: Date;
     abandonSentAt?: Date;
+    abandonSecondSentAt?: Date;   // second checkout reminder, about a day after the first
     paidAt?: Date;                // set when the guides purchase completes
     upgradeOfferSentAt?: Date;    // support upgrade offer email, sent once
     supportUpgradedAt?: Date;     // set when the +support upgrade is paid
@@ -138,6 +139,7 @@ const UserSchema = new Schema<IUser>(
           nurtureStep: { type: Number, default: 0 },
           nurtureSentAt: Date,
           abandonSentAt: Date,
+          abandonSecondSentAt: Date,
           paidAt: Date,
           upgradeOfferSentAt: Date,
           supportUpgradedAt: Date,

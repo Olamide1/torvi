@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage eyebrow="LEGAL" title="Privacy policy" updated="2 October 2026">
+    <LegalPage eyebrow="LEGAL" title="Privacy policy" updated="24 December 2026">
       <Section title="Who we are">
         <p>
-          Torvi (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a product of Placeholder LLC (placeholderllc.name.ng), which operates torvilearning.online, a guided 4-week programme for senior professionals to build a work tool with AI. This policy explains what personal data we collect and what we do with it. You can reach us through our <Link href="/contact" className="text-[#1D4ED8] hover:underline">contact page</Link>.
+          Torvi (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a product of Placeholder LLC (placeholderllc.name.ng), which operates torvilearning.online, self-paced guides for working professionals to build a work tool with AI. This policy explains what personal data we collect and what we do with it. You can reach us through our <Link href="/contact" className="text-[#1D4ED8] hover:underline">contact page</Link>.
         </p>
       </Section>
 

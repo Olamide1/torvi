@@ -1,6 +1,7 @@
 import { Resend } from "resend";
 import { unsubscribeUrl } from "@/lib/unsubscribe";
 import { tagKitLinks } from "./utm";
+import { BONUS_COPY } from "@/lib/bonus";
 
 export function getResend() {
   return new Resend(process.env.RESEND_API_KEY);
@@ -213,7 +214,14 @@ export async function sendMembershipWelcomeEmail(to: string, name: string) {
   });
 }
 
-export async function sendWelcomeEmail(to: string, name: string, track: string, plan: "guides" | "guides_support" = "guides") {
+export async function sendWelcomeEmail(
+  to: string,
+  name: string,
+  track: string,
+  plan: "guides" | "guides_support" = "guides",
+  /** Early-buyer bonus. Pass only for purchases made before the deadline (see lib/bonus.ts). */
+  bonus: { url: string } | null = null
+) {
   const firstName = name?.split(" ")[0] ?? "there";
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
   await getResend().emails.send({
@@ -236,6 +244,15 @@ export async function sendWelcomeEmail(to: string, name: string, track: string, 
         <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 28px">
           Most guides are designed to fit around a full-time job: about four to six hours a week. Go at your own pace.
         </p>
+        ${bonus ? `
+        <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:16px 18px;margin:0 0 28px">
+          <p style="font-size:14px;font-weight:600;color:#16181D;margin:0 0 6px">${BONUS_COPY.title}</p>
+          <p style="font-size:14px;color:#16181D;margin:0 0 6px">${BONUS_COPY.when}</p>
+          <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 12px">${BONUS_COPY.what}</p>
+          ${bonus.url
+            ? `<a href="${bonus.url}" style="display:inline-block;background:#16181D;color:#fff;font-size:13px;font-weight:500;padding:10px 18px;border-radius:8px;text-decoration:none">${BONUS_COPY.cta}</a>`
+            : `<p style="font-size:14px;font-weight:600;color:#92400E;margin:0">${BONUS_COPY.noLink}</p>`}
+        </div>` : ""}
         <a href="${appUrl}/hub" style="display:inline-block;background:#2F5BFF;color:#fff;font-size:14px;font-weight:500;padding:12px 24px;border-radius:8px;text-decoration:none;letter-spacing:-0.01em;margin-bottom:20px">
           Go to your hub →
         </a>
@@ -269,6 +286,33 @@ export async function sendSupportUpgradeEmail(to: string, name: string) {
         <a href="${appUrl}/hub" style="display:inline-block;background:#2F5BFF;color:#fff;font-size:14px;font-weight:500;padding:12px 24px;border-radius:8px;text-decoration:none;margin-bottom:28px">
           Back to your hub →
         </a>
+        <p style="font-size:13px;color:#7B8391;margin:0">— The Torvi team</p>
+      </div>
+    `,
+  });
+}
+
+/** Sent once when a purchase is fully refunded. Access ends at the same moment. */
+export async function sendRefundEmail(to: string, name: string) {
+  const firstName = name?.split(" ")[0] || "there";
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  await getResend().emails.send({
+    from: FROM,
+    to,
+    subject: "Your Torvi refund",
+    html: `
+      <div style="font-family:Inter,system-ui,sans-serif;max-width:480px;margin:0 auto;padding:40px 24px;color:#16181D">
+        <p style="font-size:14px;color:#7B8391;margin:0 0 32px">Torvi</p>
+        <h1 style="font-size:22px;font-weight:600;margin:0 0 12px;letter-spacing:-0.02em">Your refund is on its way, ${firstName}.</h1>
+        <p style="font-size:15px;color:#4A4F59;line-height:1.6;margin:0 0 16px">
+          We have refunded your Torvi purchase in full. Depending on your bank, it can take 5 to 10 business days to show up on your statement.
+        </p>
+        <p style="font-size:15px;color:#4A4F59;line-height:1.6;margin:0 0 16px">
+          Your access to the guides has ended. The free starter kit links still work.
+        </p>
+        <p style="font-size:14px;color:#4A4F59;line-height:1.6;margin:0 0 24px">
+          If you have a minute, we would value hearing what we could have done better. You can tell us through <a href="${appUrl}/contact" style="color:#2F5BFF">the contact page</a>.
+        </p>
         <p style="font-size:13px;color:#7B8391;margin:0">— The Torvi team</p>
       </div>
     `,

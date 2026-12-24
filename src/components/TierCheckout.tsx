@@ -6,6 +6,7 @@ import { attributionPayload } from "@/lib/attribution";
 import { trackEvent, trackConversion } from "@/lib/analytics";
 import { newEventId, trackMetaEvent } from "@/lib/meta-pixel";
 import { TIERS, type Tier } from "@/lib/tiers";
+import { EarlyBuyerBonus } from "@/components/EarlyBuyerBonus";
 
 const FEATURES: Record<Tier, string[]> = {
   guides: [
@@ -97,7 +98,8 @@ export function TierCheckout({ role = null, location }: Props) {
               <p className="text-3xl font-semibold text-[#1C1917] tracking-[-0.03em] leading-none">
                 €{TIERS[tier].price}
               </p>
-              <p className="text-xs text-[#78716C] mt-1 mb-5">one-time · lifetime access</p>
+              <p className={`text-xs text-[#78716C] mt-1 ${tier === "guides" ? "mb-3" : "mb-5"}`}>one-time · lifetime access</p>
+              {tier === "guides" && <EarlyBuyerBonus />}
               <ul className="space-y-2 mb-6 text-sm text-[#1C1917] leading-[1.6] flex-1">
                 {FEATURES[tier].map((f) => (
                   <li key={f} className="flex gap-2.5">
@@ -125,6 +127,9 @@ export function TierCheckout({ role = null, location }: Props) {
       </div>
 
       {error && <p className="text-xs text-red-600 mt-3">{error}</p>}
+      <p className="text-xs text-[#57534E] leading-[1.6] mt-4 max-w-2xl">
+        <span className="font-semibold text-[#1C1917]">Not included in the price:</span> the tools you build with. Claude and Cursor both have free plans, but Cursor&apos;s free plan has limited usage, so a longer build may need a paid plan. You also create a Claude API key, which Anthropic bills by usage. Check each tool&apos;s current pricing before you start.
+      </p>
       <p className="text-xs text-[#78716C] mt-4">
         Secure checkout by Stripe · Invoice by email ·{" "}
         <Link href="/refund" className="underline underline-offset-2 hover:text-[#1C1917]">

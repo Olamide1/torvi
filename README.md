@@ -54,3 +54,11 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Early-buyer bonus
+
+Buyers before **31 January 2027, 23:59 Lisbon time** get a seat at a live group Q&A on **4 February 2027, 18:00 Lisbon time**.
+The dates and copy live in `src/lib/bonus.ts`. The session link is **not** in the code: set `BONUS_SESSION_URL` in the
+environment (Netlify, production). While it is empty, the success page and the welcome email say "We'll email you the link".
+After the deadline the bonus disappears by itself from the pricing section, new welcome emails and the follow-up emails,
+and the success page only shows it to people whose purchase was before the deadline.

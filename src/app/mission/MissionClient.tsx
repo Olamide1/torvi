@@ -9,7 +9,7 @@ import { trackEvent } from "@/lib/analytics";
 import Link from "next/link";
 
 
-export function MissionClient() {
+export function MissionClient({ bonus }: { bonus: { url: string } | null }) {
   const { user, status, reload } = useCurrentUser();
   const [week0Guide, setWeek0Guide] = useState<Guide | null>(null);
 
@@ -75,6 +75,30 @@ export function MissionClient() {
           Access starts immediately. Complete the setup below and begin Step 1.
         </p>
       </div>
+
+      {/* Early-buyer bonus: only passed in for purchases made before the deadline (see lib/bonus.ts) */}
+      {bonus && (
+        <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-lg p-6">
+          <p className="text-[11px] font-semibold text-[#92400E] uppercase tracking-[0.1em] mb-2">EARLY-BUYER BONUS</p>
+          <p className="font-semibold text-[#1C1917] mb-1">Live group Q&amp;A</p>
+          <p className="text-sm text-[#1C1917] mb-2">Thursday 4 February 2027 · 18:00 Lisbon time · 60 minutes, online</p>
+          <p className="text-sm text-[#57534E] leading-[1.7] mb-4">
+            Bring the problem you&apos;re stuck on with your build and we&apos;ll work through it together. The recording is sent to everyone who registers.
+          </p>
+          {bonus.url ? (
+            <a
+              href={bonus.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center h-10 px-5 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors"
+            >
+              Save your seat
+            </a>
+          ) : (
+            <p className="text-sm font-medium text-[#92400E]">We&apos;ll email you the link</p>
+          )}
+        </div>
+      )}
 
       {/* Archetype selection — tailors every guide from here on */}
       {user && trackId && (

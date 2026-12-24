@@ -1,9 +1,13 @@
+import { isAdminSession } from "@/lib/auth/access";
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/mongodb";
 import { ProgressEvent } from "@/lib/db/models/ProgressEvent";
 import { User } from "@/lib/db/models/User";
 
 export async function GET(req: Request) {
+  if (!(await isAdminSession())) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
   try {
     await connectDB();
     const { searchParams } = new URL(req.url);
@@ -17,6 +21,9 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  if (!(await isAdminSession())) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
   try {
     await connectDB();
     const body = await req.json();

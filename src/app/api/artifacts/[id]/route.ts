@@ -1,3 +1,4 @@
+import { isAdminSession } from "@/lib/auth/access";
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/mongodb";
 import { Artifact } from "@/lib/db/models/Artifact";
@@ -7,6 +8,9 @@ import {
 } from "@/lib/automation/progression";
 
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  if (!(await isAdminSession())) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
   try {
     await connectDB();
     const { id } = await params;

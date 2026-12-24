@@ -3,7 +3,8 @@ import Stripe from "stripe";
 import { connectDB } from "@/lib/db/mongodb";
 import { User } from "@/lib/db/models/User";
 import { Track } from "@/lib/db/models/Track";
-import { sendWelcomeEmail, sendMembershipWelcomeEmail } from "@/lib/email";
+import { sendWelcomeEmail, sendMembershipWelcomeEmail, sendRefundEmail } from "@/lib/email";
+import { bonusSessionUrl, isBonusOpen } from "@/lib/bonus";
 import { parseTier } from "@/lib/tiers";
 import { applySupportUpgrade } from "@/lib/billing/upgrade";
 import { sendMetaEventOnce } from "@/lib/meta-capi";
@@ -119,12 +120,57 @@ export async function POST(req: Request) {
 
       if (user) {
         const trackLabel = trackSlug?.replace("-", " / ") ?? "your role";
-        await sendWelcomeEmail(email, user.fullName ?? "", trackLabel, parseTier(session.metadata?.tier));
+        // Early-buyer bonus: judged by when the purchase happened, not when this webhook ran.
+        const bonus = isBonusOpen(session.created * 1000) ? { url: bonusSessionUrl() } : null;
+        await sendWelcomeEmail(email, user.fullName ?? "", trackLabel, parseTier(session.metadata?.tier), bonus).catch((e) =>
+          console.error("welcome email failed:", e instanceof Error ? e.message : e)
+        );
       }
     } catch {
       console.error("Failed to update user after payment:", email);
       return NextResponse.json({ error: "DB update failed" }, { status: 500 });
     }
+  }
+
+  // --- Refund: a fully refunded Torvi purchase ends access (the 7-day refund promise) ---
+  if (event.type === "charge.refunded") {
+    const charge = event.data.object as Stripe.Charge;
+    // Only full refunds end access. Partial refunds are left for a person to handle.
+    if (!charge.refunded) return NextResponse.json({ ok: true });
+    const paymentIntent = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
+    if (!paymentIntent) return NextResponse.json({ ok: true });
+
+    try {
+      // Torvi checkouts do not create a Stripe customer, so find the purchase through its checkout session.
+      const found = await getStripe().checkout.sessions.list({ payment_intent: paymentIntent, limit: 1 });
+      const refunded = found.data[0];
+      // Ignore refunds for other products on this Stripe account.
+      if (!refunded || (!refunded.metadata?.tier && refunded.metadata?.upgrade !== "support")) {
+        return NextResponse.json({ ok: true });
+      }
+      const email = (refunded.metadata?.email ?? refunded.customer_details?.email ?? "").toLowerCase();
+      if (!email) return NextResponse.json({ ok: true });
+
+      if (refunded.metadata?.upgrade === "support") {
+        // The +support add-on was refunded: back to Guides, access stays.
+        await User.updateOne({ email, plan: "guides_support" }, { $set: { plan: "guides" }, $unset: { "marketing.supportUpgradedAt": "" } });
+        return NextResponse.json({ ok: true });
+      }
+
+      // Idempotent: only a currently-paid account changes, so a repeated event sends no second email.
+      const user = await User.findOneAndUpdate(
+        { email, billingStatus: "paid" },
+        { $set: { billingStatus: "refunded", plan: null } },
+        { new: true }
+      );
+      if (user) {
+        await sendRefundEmail(email, user.fullName ?? "").catch((e) => console.error("refund email failed:", e instanceof Error ? e.message : e));
+      }
+    } catch (e) {
+      console.error("Failed to process refund:", e instanceof Error ? e.message : e);
+      return NextResponse.json({ error: "Refund handling failed" }, { status: 500 }); // Stripe retries
+    }
+    return NextResponse.json({ ok: true });
   }
 
   // --- Membership subscription created ---

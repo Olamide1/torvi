@@ -52,7 +52,7 @@ export function Footer() {
             <div className="text-[11px] font-semibold text-[#44403C] uppercase tracking-[0.1em]">Self-paced</div>
             <div className="text-sm text-[#78716C]">Start immediately. From €49, one-time.</div>
             <Link
-              href="/quiz"
+              href="/enroll"
               className="inline-flex items-center justify-center h-9 px-4 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-[#1e40af] transition-colors"
             >
               Enrol now
@@ -60,9 +60,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-[#292524] mt-12 pt-6 flex items-center justify-between text-xs text-[#57534E]">
-          <div>© {new Date().getFullYear()} Torvi, a product of Placeholder LLC.</div>
-          <div className="flex items-center gap-5">
+        <div className="border-t border-[#292524] mt-12 pt-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 text-xs text-[#57534E]">
+          <div className="space-y-1.5 max-w-xl">
+            <div>© {new Date().getFullYear()} Torvi, a product of Placeholder LLC.</div>
+            <div className="leading-[1.6]">
+              Prices are in euros. The tools you build with (Claude, Cursor) are billed separately by their makers: they have free plans, but a longer build can need a paid plan, and the Claude API key is billed by usage. Torvi is independent and is not affiliated with Anthropic or Cursor.
+            </div>
+          </div>
+          <div className="flex items-center gap-5 shrink-0">
+            <Link href="/refund" className="hover:text-white transition-colors">Refunds</Link>
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
             <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
           </div>
