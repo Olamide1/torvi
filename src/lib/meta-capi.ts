@@ -71,6 +71,13 @@ export async function sendMetaEvent(input: MetaEventInput): Promise<boolean> {
       console.error(`[meta-capi] ${input.eventName} failed: HTTP ${res.status} ${msg}`);
       return false;
     }
+    // Log Meta's reply (never the URL or token): how many events it accepted, its trace id for support,
+    // and any warnings, e.g. a test_event_code that matches no open Test Events session.
+    const reply = await res.json().catch(() => ({}));
+    const warn = Array.isArray(reply?.messages) ? ` messages=${JSON.stringify(reply.messages).slice(0, 300)}` : "";
+    console.log(
+      `[meta-capi] ${input.eventName} sent: event_id=${input.eventId ?? "-"} events_received=${reply?.events_received ?? "?"} fbtrace_id=${reply?.fbtrace_id ?? "-"} test=${testCode ? "yes" : "no"}${warn}`
+    );
     return true;
   } catch (err) {
     console.error(`[meta-capi] ${input.eventName} failed:`, err instanceof Error ? err.message : "unknown error");
