@@ -50,6 +50,13 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true });
     }
 
+    // This Stripe account also takes payments for other products, and Stripe sends every payment event
+    // to every endpoint. Only handle sessions that Torvi's own checkout created (they carry a tier,
+    // or the support-upgrade flag). Anything else must not become a Torvi Purchase or email.
+    if (!session.metadata?.tier && session.metadata?.upgrade !== "support") {
+      return NextResponse.json({ ok: true });
+    }
+
     // Server-side Purchase to Meta. The webhook is the only source (never the browser), once per session id.
     {
       const m = session.metadata ?? {};
