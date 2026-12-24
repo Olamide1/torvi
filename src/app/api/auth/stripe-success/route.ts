@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import Stripe from "stripe";
 import { connectDB } from "@/lib/db/mongodb";
 import { User } from "@/lib/db/models/User";
@@ -51,6 +52,14 @@ export async function GET(req: Request) {
 
     // Server-side purchase conversion (value comes from the Stripe session)
     const amountTotal = stripeSession.amount_total ? stripeSession.amount_total / 100 : 49;
+
+    // Hand the confirmed purchase to the browser so the pixel can send its half of the Meta Purchase
+    // (same event id as the webhook's server event: the Stripe session id). Short-lived, not httpOnly.
+    (await cookies()).set(
+      "torvi_purchase",
+      JSON.stringify({ id: stripeSession.id, value: amountTotal, currency: (stripeSession.currency ?? "eur").toUpperCase() }), // Next URL-encodes cookie values itself
+      { maxAge: 600, path: "/", sameSite: "lax", secure: process.env.NODE_ENV === "production" }
+    );
     serverTrackPurchase(email, amountTotal, stripeSession.id, `${appUrl}/mission`).catch(() => {});
 
     const doneUrl = new URL("/auth/done", appUrl);

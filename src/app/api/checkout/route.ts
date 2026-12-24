@@ -5,7 +5,6 @@ import { User } from "@/lib/db/models/User";
 import { sanitizeAttribution } from "@/lib/attribution-server";
 import { TIERS, parseTier } from "@/lib/tiers";
 import { metaContextFromRequest, sendMetaEvent } from "@/lib/meta-capi";
-import { randomUUID } from "crypto";
 
 function getStripe() {
   return new Stripe(process.env.STRIPE_SECRET_KEY!);
@@ -50,7 +49,6 @@ export async function POST(req: Request) {
     // Facts the webhook needs to send a server-side Purchase to Meta (read back from session metadata).
     const ctx = metaContextFromRequest(req);
     const metaMeta: Record<string, string> = {
-      meta_event_id: randomUUID(),
       ...(ctx.fbp && { meta_fbp: ctx.fbp }),
       ...(ctx.fbc && { meta_fbc: ctx.fbc }),
       ...(ctx.clientIp && { meta_ip: ctx.clientIp }),

@@ -55,7 +55,7 @@ export async function POST(req: Request) {
       const m = session.metadata ?? {};
       await sendMetaEventOnce(`Purchase:${session.id}`, {
         eventName: "Purchase",
-        eventId: m.meta_event_id || session.id,
+        eventId: session.id, // same id the browser Purchase uses (see PurchaseTracker), so Meta deduplicates
         email: session.customer_details?.email ?? m.email,
         value: (session.amount_total ?? 0) / 100,
         currency: (session.currency ?? "eur").toUpperCase(),

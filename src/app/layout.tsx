@@ -4,7 +4,7 @@ import "./globals.css";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { MetaPixel } from "@/components/MetaPixel";
 import { CookieBanner } from "@/components/CookieBanner";
-import { PricingViewTracker } from "@/components/MetaPageTrackers";
+import { PricingViewTracker, PurchaseTracker } from "@/components/MetaPageTrackers";
 import { TikTokPixel } from "@/components/TikTokPixel";
 import { AttributionCapture } from "@/components/AttributionCapture";
 
@@ -50,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GoogleAnalytics />
         <MetaPixel />
         <PricingViewTracker />
+        <PurchaseTracker />
         <CookieBanner />
         <TikTokPixel />
         <AttributionCapture />

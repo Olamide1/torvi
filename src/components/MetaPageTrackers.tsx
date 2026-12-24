@@ -45,3 +45,34 @@ export function SampleGuideTracker() {
 
   return null;
 }
+
+const PURCHASE_COOKIE = "torvi_purchase";
+
+/**
+ * Browser Purchase, sent once, only after Stripe has confirmed the payment. The success route
+ * (/api/auth/stripe-success) leaves a 10-minute cookie with the Stripe session id and the amount
+ * Stripe charged. The event id is that session id, the same id the webhook uses for the server-side
+ * Purchase, so Meta counts the two as one. Waits for cookie consent; the cookie is cleared once sent.
+ */
+export function PurchaseTracker() {
+  const consent = useConsent();
+  const sent = useRef(false);
+
+  useEffect(() => {
+    if (consent !== "granted" || sent.current) return;
+    const m = document.cookie.match(new RegExp(`(?:^|; )${PURCHASE_COOKIE}=([^;]*)`));
+    if (!m) return;
+    sent.current = true;
+    try {
+      const p = JSON.parse(decodeURIComponent(m[1])) as { id?: string; value?: number; currency?: string };
+      const done = `torvi_meta_purchase_${p.id}`;
+      if (typeof p.id === "string" && p.id.startsWith("cs_") && Number.isFinite(p.value) && !localStorage.getItem(done)) {
+        trackMetaEvent("Purchase", { value: p.value, currency: (p.currency ?? "EUR").toUpperCase() }, p.id);
+        localStorage.setItem(done, "1");
+      }
+    } catch { /* malformed cookie: ignore */ }
+    document.cookie = `${PURCHASE_COOKIE}=; Max-Age=0; Path=/`;
+  }, [consent]);
+
+  return null;
+}
