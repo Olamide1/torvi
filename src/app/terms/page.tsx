@@ -4,12 +4,12 @@ import { LegalPage, Section } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Terms of Service — Torvi",
-  description: "The terms that apply when you use torvilearning.online and buy Torvi guides or membership.",
+  description: "The terms that apply when you use torvilearning.online and buy Torvi guides.",
 };
 
 export default function TermsPage() {
   return (
-    <LegalPage eyebrow="LEGAL" title="Terms of service" updated="2 October 2026">
+    <LegalPage eyebrow="LEGAL" title="Terms of service" updated="25 December 2026">
       <Section title="Agreement">
         <p>
           Torvi is a product of Placeholder LLC (placeholderllc.name.ng). By using torvilearning.online or buying a Torvi product you agree to these terms and our <Link href="/privacy" className="text-[#1D4ED8] hover:underline">Privacy policy</Link>. If you do not agree, please do not use the service.
@@ -28,9 +28,9 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section title="Payments, refunds and membership">
+      <Section title="Payments and refunds">
         <p>
-          Prices are shown at checkout and payments are processed by Stripe. Refunds and cancellation are governed by our <Link href="/refund" className="text-[#1D4ED8] hover:underline">Refund policy</Link>. Membership renews monthly until you cancel through the Stripe billing portal.
+          Prices are shown at checkout and payments are processed by Stripe. Refunds and cancellation are governed by our <Link href="/refund" className="text-[#1D4ED8] hover:underline">Refund policy</Link>.
         </p>
       </Section>
 

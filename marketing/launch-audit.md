@@ -34,7 +34,7 @@ Scope: tracking, email, access control, wording and purchase flow, before ad spe
 | 3.2 | A failed welcome email made the Stripe webhook return an error after the buyer was already marked paid (Stripe would retry). | **Fixed.** The email failure is now logged and does not fail the webhook. |
 | 3.3 | Refunds changed nothing: a refunded buyer kept access and got the support upsell. | **Fixed.** `charge.refunded` ends access for full refunds, reverts a refunded +support upgrade, ignores partial refunds and other products, and sends one refund email. **Open:** the live Stripe endpoint must be subscribed to `charge.refunded`, or none of this runs. |
 | 3.4 | First pitch email came on day 7; one abandoned-checkout reminder. | **Fixed.** Sequence is now day 1, 3, 5 (pitch), 8 (last note); two checkout reminders. |
-| 3.5 | Sender is `hello@placeholderllc.name.ng` (verified in Resend), not a Torvi domain. | **Open.** Moving to `torvilearning.online` needs SPF/DKIM/DMARC records at the DNS host (Whogohost). |
+| 3.5 | Sender is `hello@placeholderllc.name.ng` (verified in Resend), the company's own domain. | **Verified, accepted.** Placeholder LLC owns the domain, so no change. A Torvi-branded sender would need SPF/DKIM/DMARC records at the DNS host (Whogohost) if wanted later. |
 
 ## 4. Wording and offer
 
@@ -44,7 +44,7 @@ Scope: tracking, email, access control, wording and purchase flow, before ad spe
 | 4.2 | Footer "Enrol now" led to the free-kit quiz. | **Fixed.** Leads to checkout. |
 | 4.3 | Extra costs (Claude, Cursor, API key billed by usage) were disclosed only in the FAQ. | **Fixed.** Also shown under the prices, and in the footer. |
 | 4.4 | Privacy page described a "guided 4-week programme". | **Fixed.** Updated and re-dated. |
-| 4.5 | Terms page says membership renews monthly; Refund page has a Membership section. No membership is sold. | **Open.** Legal wording, left for the owner to decide. |
+| 4.5 | Terms page said membership renews monthly; Refund page had a Membership section; the quiz asked "Run only, or run plus membership?". No membership is sold. | **Fixed.** Removed from terms and refund pages; quiz step now reads "Which plan fits you?". The unused membership checkout code remains in the backend. |
 | 4.6 | No registered address, company number or VAT number appears anywhere. | **Open.** Not invented. Add if required. |
 | 4.7 | Early-buyer bonus (Q&A on 4 February) built to spec; deadline enforced in code. See `src/lib/bonus.ts` and the README. | **Fixed.** Needs `BONUS_SESSION_URL` set in Netlify. |
 

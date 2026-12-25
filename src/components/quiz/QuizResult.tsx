@@ -105,7 +105,7 @@ export function QuizResult() {
           { label: "Your role", value: role?.label },
           { label: "What you will build", value: goal?.label },
           { label: "Weekly time", value: time?.label },
-          { label: "Format", value: format?.label },
+          { label: "Plan", value: format?.label },
         ].map((row) => (
           <div key={row.label} className="flex items-center justify-between px-5 py-3.5">
             <span className="text-xs text-[#78716C]">{row.label}</span>

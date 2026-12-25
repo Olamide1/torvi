@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Refund Policy — Torvi",
-  description: "Torvi's refund policy for guide purchases and membership.",
+  description: "Torvi's refund policy for guide purchases.",
 };
 
 export default function RefundPage() {
@@ -41,13 +41,6 @@ export default function RefundPage() {
             <h2 className="font-semibold mb-2">After 7 days</h2>
             <p className="text-[#78716C]">
               After 7 days, refunds are no longer available. If something is wrong with your access or the guides, contact us and we will fix it.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-semibold mb-2">Membership</h2>
-            <p className="text-[#78716C]">
-              Membership is a month-to-month subscription. You can cancel at any time from your Stripe billing portal. Access continues until the end of your current billing period. No partial-month refunds.
             </p>
           </section>
 

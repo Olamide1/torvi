@@ -14,7 +14,7 @@ import { QuizResult } from "./QuizResult";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
-const STEPS = ["Role", "Goal", "Time", "Format"];
+const STEPS = ["Role", "Goal", "Time", "Plan"];
 const STEP_MAP: Record<string, number> = {
   role: 0,
   email_capture: 0, // sub-step of Role — Role shows as active, not yet done

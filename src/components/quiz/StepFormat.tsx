@@ -10,8 +10,8 @@ export function StepFormat() {
   return (
     <div className="space-y-7 animate-slide-up">
       <div>
-        <h1 className="text-[2.25rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-[1.15]">Run only, or run plus membership?</h1>
-        <p className="text-[#78716C] mt-2 text-sm leading-[1.75]">You can add membership after you finish. Both options include the full guided run experience.</p>
+        <h1 className="text-[2.25rem] font-semibold text-[#1C1917] tracking-[-0.03em] leading-[1.15]">Which plan fits you?</h1>
+        <p className="text-[#78716C] mt-2 text-sm leading-[1.75]">Both are a one-time payment with lifetime access and a 7-day full refund.</p>
       </div>
 
       <div className="space-y-3">
